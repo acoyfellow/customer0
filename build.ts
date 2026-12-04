@@ -80,7 +80,7 @@ const featured = top3Names.map((name) => spikes.find((s) => s.name === name)).fi
 
 const plateOf = (s: Spike, slot: "feat" | "row") => buildAnimatedPlate(s, slot) ?? compiledPlates.get(s.name) ?? "";
 
-const ssrFeaturedCard = (s: Spike) => `<a class="feat-card" href="${escape(s.url)}" target="_blank" rel="noreferrer">
+const ssrFeaturedCard = (s: Spike) => `<a class="feat-card" href="${escape(s.url)}">
   <div class="plate">${plateOf(s, "feat")}</div>
   <div class="feat-head">
     <h2 class="feat-title"><span class="num">${String(s.n).padStart(2, "0")}</span><span class="nm">${escape(s.name)}</span></h2>
@@ -90,15 +90,15 @@ const ssrFeaturedCard = (s: Spike) => `<a class="feat-card" href="${escape(s.url
 </a>`;
 
 const ssrLedgerRow = (s: Spike) => `<li>
-  <a class="thumb" href="${escape(s.url)}" target="_blank" rel="noreferrer">${plateOf(s, "row")}</a>
+  <a class="thumb" href="${escape(s.url)}">${plateOf(s, "row")}</a>
   <div>
     <div class="row-top">
-      <h2><span class="num">${String(s.n).padStart(2, "0")}</span><a href="${escape(s.url)}" target="_blank" rel="noreferrer">${escape(s.name)}</a></h2>
+      <h2><span class="num">${String(s.n).padStart(2, "0")}</span><a href="${escape(s.url)}">${escape(s.name)}</a></h2>
       <span class="num">${escape(s.shipped)}</span>
     </div>
     <p>${escape(s.line)}</p>
     <p class="ev">${escape(s.evidence)}</p>
-    <p class="links">${s.repo ? `<a href="${escape(s.repo)}" target="_blank" rel="noreferrer">source</a> · ` : ""}<a href="${escape(s.url)}/llms.txt" target="_blank" rel="noreferrer">llms.txt</a></p>
+    <p class="links">${s.repo ? `<a href="${escape(s.repo)}">source</a> · ` : ""}<a href="${escape(s.url)}/llms.txt">llms.txt</a></p>
   </div>
 </li>`;
 
@@ -527,7 +527,7 @@ ${ordered.map(ssrLedgerRow).join("\n")}
       <p><strong>OSS experiments, not officially endorsed by Cloudflare.</strong> Here be dragons.${DRAGON_SVG}</p>
     </div>
     <div class="footer-meta">
-      <a href="https://x.com/acoyfellow" target="_blank" rel="noreferrer">@acoyfellow</a> · <a href="/spikes.json">spikes.json</a> · <a href="/rss.xml">rss</a> · <a href="/llms.txt">llms.txt</a>
+      <a href="https://x.com/acoyfellow">@acoyfellow</a> · <a href="/spikes.json">spikes.json</a> · <a href="/rss.xml">rss</a> · <a href="/llms.txt">llms.txt</a>
     </div>
   </footer>
 </div>
