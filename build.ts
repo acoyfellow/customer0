@@ -10,6 +10,8 @@ const spikes: Spike[] = JSON.parse(readFileSync(join(root, "spikes.json"), "utf8
 const site = ["https:", "", "customer0.dev"].join("/");
 
 const escape = (text: string) => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+const escapeXml = (text: string) => escape(text).replaceAll("'", "&apos;");
+const rfc822 = (date: string) => new Date(`${date}T12:00:00Z`).toUTCString();
 
 const item = (spike: Spike) => `<li>
 <h2><span class="n">${String(spike.n).padStart(2, "0")}</span><a href="${escape(spike.url)}">${escape(spike.name)}</a></h2>
@@ -30,6 +32,7 @@ const html = `<!doctype html>
 <link rel="canonical" href="${site}/">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="alternate" type="application/json" href="/spikes.json">
+<link rel="alternate" type="application/rss+xml" title="customer0 · spikes" href="/rss.xml">
 <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/brand/png/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/brand/png/apple-touch-icon.png">
@@ -79,7 +82,7 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 <ol>
 ${spikes.map(item).join("\n")}
 </ol>
-<footer><a href="/spikes.json">spikes.json</a> · <a href="/llms.txt">llms.txt</a> · <a href="/brand/">brand</a></footer>
+<footer><a href="/rss.xml">rss</a> · <a href="/spikes.json">spikes.json</a> · <a href="/llms.txt">llms.txt</a></footer>
 </div>
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js")</script>
 </body>
@@ -97,6 +100,36 @@ ${spikes.map((spike) => `- [${spike.name}](${spike.url}/llms.txt): ${spike.line}
 ## Data
 
 - [spikes.json](${site}/spikes.json)
+- [rss.xml](${site}/rss.xml)
+`;
+
+const sortedSpikes = [...spikes].sort((a, b) => b.n - a.n);
+const latestShipped = sortedSpikes[0]?.shipped ?? "2026-10-28";
+const rssItem = (spike: Spike) => {
+  const summary = `${spike.line} Verdict: ${spike.verdict}. ${spike.evidence}${spike.repo ? ` Source: ${spike.repo}` : ""}`;
+  return `<item>
+<title>${escapeXml(`${String(spike.n).padStart(2, "0")} ${spike.name} (${spike.verdict})`)}</title>
+<link>${escapeXml(spike.url)}</link>
+<guid isPermaLink="true">${escapeXml(spike.url)}</guid>
+<pubDate>${rfc822(spike.shipped)}</pubDate>
+<category>${escapeXml(spike.verdict)}</category>
+<description>${escapeXml(summary)}</description>
+</item>`;
+};
+
+const atomNs = ["http:", "", "www.w3.org", "2005", "Atom"].join("/");
+const rss = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="${atomNs}">
+<channel>
+<title>customer0 · spikes</title>
+<link>${site}/</link>
+<atom:link href="${site}/rss.xml" rel="self" type="application/rss+xml"/>
+<description>Small public experiments on Cloudflare. Each one ships with a frozen eval and says plainly whether it worked.</description>
+<language>en-us</language>
+<lastBuildDate>${rfc822(latestShipped)}</lastBuildDate>
+${sortedSpikes.map(rssItem).join("\n")}
+</channel>
+</rss>
 `;
 
 const manifest = {
@@ -117,11 +150,11 @@ const manifest = {
 };
 
 
-const files = { "index.html": html, "llms.txt": llms, "spikes.json": `${JSON.stringify(spikes, null, 1)}\n`, "manifest.webmanifest": `${JSON.stringify(manifest, null, 1)}\n` };
+const files = { "index.html": html, "llms.txt": llms, "rss.xml": rss, "spikes.json": `${JSON.stringify(spikes, null, 1)}\n`, "manifest.webmanifest": `${JSON.stringify(manifest, null, 1)}\n` };
 const version = createHash("sha256").update(Object.values(files).join("")).digest("hex").slice(0, 12);
 
 const worker = `const CACHE = "c0-${version}";
-const FILES = ["/", "/llms.txt", "/spikes.json", "/manifest.webmanifest", "/brand/mark.svg", "/brand/mark-dark.svg", "/brand/favicon.svg", "/brand/png/icon-192.png"];
+const FILES = ["/", "/llms.txt", "/rss.xml", "/spikes.json", "/manifest.webmanifest", "/brand/mark.svg", "/brand/mark-dark.svg", "/brand/favicon.svg", "/brand/png/icon-192.png"];
 self.addEventListener("install", (event) => event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener("activate", (event) => event.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", (event) => {

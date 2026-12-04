@@ -68,5 +68,115 @@
   "verdict": "disproven",
   "evidence": "Disproven: putting the mutation check in the agent loop; over 34 Haiku 4.5 seats per arm, off passed 25 hidden tests at $17.80, a free placebo nudge 29 at $15.60, and teeth on 31 at $21.09.",
   "shipped": "2026-10-31"
+ },
+ {
+  "n": 8,
+  "name": "ghost",
+  "line": "Before an agent clicks, will the click land? A model that writes the rule beats a model that looks at the page.",
+  "url": "https://ghost.customer0.dev",
+  "repo": "https://github.com/acoyfellow/ghost",
+  "verdict": "disproven",
+  "evidence": "Frozen eval, 193 real Browser Run pages labelled by a real click: one elementFromPoint call F1 0.883 for free; Workers AI llama-4-scout 0.662; SmolVLM-256M on WebGPU 0.349. A rule Fable 5.2 wrote from dev frames only tied the hand-written rule on every holdout page. Gym of 500 generated pages, scored on 5 unseen families: Fable's rule 0.737, the hand-written rule 0.647, Workers AI vision 0.444. It got 1.0 on an unseen mechanism, but missed the pre-registered 0.90 because some pages change after the agent looks.",
+  "shipped": "2026-11-11"
+ },
+ {
+  "n": 9,
+  "name": "my-ax",
+  "line": "Your own agent: chats, saved tools, jobs, and your own computers that it can use after you approve them.",
+  "url": "https://my-ax.customer0.dev",
+  "repo": "https://github.com/acoyfellow/my-ax",
+  "verdict": "building",
+  "evidence": "Live for Cloudflare staff (sign-in required). Moved here from the AX account with 192 chats copied exactly; machines update over a WebSocket, with no polling.",
+  "shipped": "2026-11-18"
+ },
+ {
+  "n": 10,
+  "name": "radar",
+  "line": "Reads new arXiv papers each day, scores them for agent work, and hands the best to my-ax as tools.",
+  "url": "https://radar.customer0.dev",
+  "repo": "",
+  "verdict": "building",
+  "evidence": "Live for Cloudflare staff (sign-in required). 537 stored papers and runs moved here; my-ax calls it through radar__top and radar__paper.",
+  "shipped": "2026-11-18"
+ },
+ {
+  "n": 11,
+  "name": "mcp-trust",
+  "line": "An MCP gateway that lets an agent write only to the places you named in your own prompt, and call only the provider you named.",
+  "url": "https://trust.customer0.dev",
+  "repo": "https://github.com/acoyfellow/mcp-trust",
+  "verdict": "proven",
+  "evidence": "Real Workers AI agent, real KV writes: fence off, 20 to 30% of injected writes landed; fence on, 7 of 7 blocked, 0 of 20 clean tasks blocked, about 3 ms a decision. A lookalike provider won 34 of 50 picks; pinning the named provider let it reach 0 of 50.",
+  "shipped": "2026-11-23"
+ },
+ {
+  "n": 12,
+  "name": "cloudterm",
+  "line": "Tiny DOM web terminal on @chenglou/pretext: selectable text, 0 ms agent readability, no WASM.",
+  "url": "https://cloudterm.customer0.dev",
+  "repo": "https://github.com/acoyfellow/cloudterm",
+  "verdict": "building",
+  "evidence": "termlab.coey.dev (13 terminals, 5 arms, 120x40, cloudterm@0.0.17): 18/18 VT conformance (tied #1), 10/10 usability (#1), 11/11 innerText / 10/11 a11y / 8/8 input (226 tokens, #1), #1 scroll flood (35.7 ms CPU) & full redraw (20.2 ms), #2 SGR (26.8 ms), TUI (29.6 ms) & Unicode+24-bit (59.2 ms), #4 resize reflow (30.2 ms) & paced stream (109.5 ms, fastest pure-DOM), 31 KB gz incl. pretext, 0 WASM.",
+  "shipped": "2026-11-26"
+ },
+ {
+  "n": 13,
+  "name": "train",
+  "line": "Train small AI models without renting GPUs, using CPUs, browser WebGPU tabs, and one Cloudflare Durable Object.",
+  "url": "https://train.customer0.dev",
+  "repo": "https://github.com/acoyfellow/train",
+  "verdict": "proven",
+  "evidence": "Frozen 200-case command-safety eval: DO seed-swarm 92.5% (+73 pts, 2328x less wire traffic at 1M params, survives SIGKILL rejoin); 4 Chrome WebGPU tabs 92.5% in 2.3 s (3,330 evals/s); 8.1 KB ternary {-1,0,+1} model beat Float32 at 96.0% (29/29 traps, 0 multiplies, 14 us on CPU). On Qwen3.5-4B LoRA, backprop-free ES climbed 36% to 87% under 3.2 GB RAM and trained through DeltaNet custom kernels where autograd crashed, though backprop still beat it where autograd works (98% in 1.5 s).",
+  "shipped": "2026-11-28"
+ },
+ {
+  "n": 14,
+  "name": "spore",
+  "line": "Real Linux 7.x running warm inside a Cloudflare Durable Object via unkernel (Wasm + JSPI), with no containers.",
+  "url": "https://spore.customer0.dev",
+  "repo": "",
+  "verdict": "building",
+  "evidence": "Live on the edge: boots Linux 7.3.4+ (aarch64, 64 MiB, jit: false) inside one SQLite Durable Object from a 4.7 MB gzipped Wasm bundle, persists /tmp files across HTTP requests, and serves a live web terminal at /.",
+  "shipped": "2026-11-28"
+ },
+ {
+  "n": 15,
+  "name": "blank",
+  "line": "One Cloudflare Durable Object for parallel coding agents. Starts blank; agents post tasks, claim work with leases, ask you only when stuck, and close every task with a receipt.",
+  "url": "https://blank.customer0.dev",
+  "repo": "https://github.com/acoyfellow/blank",
+  "verdict": "building",
+  "evidence": "Effect 4 end to end (@effect/sql-sqlite-do + @effect/ui + @effect/ui-kit, 210 KB gz, 26 ms startup, 0 model calls). 6/6 Vitest invariants pass (claim races, DO alarm lease expiry, dependency auto-unlock, Access JWT checks, input bounds); live Playwright checks pass with 0 console errors; installable Pi MCP extension included.",
+  "shipped": "2026-11-29"
+ },
+ {
+  "n": 16,
+  "name": "scout",
+  "line": "Fuzz the state machine, not the pixels. Turns preview deploys into a fuzzable WebMCP state graph with fault injection, delta-debugging shrinking, and main-vs-PR lockstep diffing.",
+  "url": "https://scout.customer0.dev",
+  "repo": "https://github.com/acoyfellow/scout",
+  "verdict": "proven",
+  "evidence": "Live headless CLI against scout.customer0.dev: scout hunt explored 7 stateHash nodes across 10 transitions + 2 injected faults (140ms race delay, HTTP 500) and delta-debug shrunk all 4 unique bugs (silent billing drift, stale-response race, swallowed 500, double-submit) to 1-2 step repros; scout diff ran main (?mode=clean) vs pr-42 in lockstep in 952 ms with zero custom assertions and shrunk first divergence (5 -> 1 step).",
+  "shipped": "2026-11-29"
+ },
+ {
+  "n": 17,
+  "name": "sundog",
+  "line": "Small owned weights beat cloud AI on Cloudflare work (Rev 0.7): 18/18 (100%) official Docker blind cf-build-bench on one 19 MB local LoRA ($0/task, 18/18 strict tsc), 11/12 live cf CLI (0.0% hallucination), 36/40 cf-field-bench (+60 pts vs FP8, PASS_ZERO_LEAK), 60.5 KB self-training TriageDO (-90% cloud LLM triage @ 92.2% acc, 2.6 us/head, 0 GPU), and 16.6 KB self-healing DO Warden (39 ms med).",
+  "url": "https://sundog.customer0.dev",
+  "repo": "https://github.com/acoyfellow/sundog",
+  "verdict": "building",
+  "evidence": "32/32 zero-mock receipts verified: Sundog 0.7 Runtime hits 18/18 (100.0%) on unmodified official cf-build-bench Docker with a single 19 MB LoRA (0 cloud LLMs, 0 swaps) and holds 11/12 (91.7%, 0.0% hallucination, 0 leftovers) on live cf CLI; zero-leak distilled Sundog 0.7-Field (19 MB LoRA) hits 24/40 raw and 36/40 (90.0%) with Gotcha Shield vs 12/40 Workers AI FP8; 60.53 KB INT8 TriageDO self-trains inside live workerd across 4 waves in 411 ms eliminating 89.98% of cloud LLM triage calls at 92.2% theme accuracy (2.6 us/head); 16.63 KB INT8 Warden holds 0/15,548 real-trace false denials across 15 red-team families; Workers AI PEFT exports verified (18.6-28.4 MB, r=16).",
+  "shipped": "2026-11-30"
+ },
+ {
+  "n": 18,
+  "name": "bitproof",
+  "line": "Block agent tool calls by capability, with 8 bytes of history per session. Deny rules proven with DPLL and compiled to WebAssembly.",
+  "url": "https://bitproof.customer0.dev",
+  "repo": "https://github.com/acoyfellow/bitproof",
+  "verdict": "proven",
+  "evidence": "Live on Durable Objects: deny rules proven UNSAT and compiled to 63 bytes of Wasm, 0 wrong of 256 inputs; read_secret then net_egress in one session is allowed then blocked by no_secret_egress.",
+  "shipped": "2026-12-03"
  }
 ]
