@@ -13,7 +13,7 @@
 <guid isPermaLink="true">https://bitproof.customer0.dev</guid>
 <pubDate>Thu, 03 Dec 2026 12:00:00 GMT</pubDate>
 <category>proven</category>
-<description>Block agent tool calls by capability, with 8 bytes of history per session. Deny rules proven with DPLL and compiled to WebAssembly. Verdict: proven. Live on Durable Objects: deny rules proven UNSAT and compiled to 63 bytes of Wasm, 0 wrong of 256 inputs; read_secret then net_egress in one session is allowed then blocked by no_secret_egress. Source: https://github.com/acoyfellow/bitproof</description>
+<description>Block agent tool calls by capability, with 8 bytes of history per session. Deny rules proven with DPLL and compiled to WebAssembly. Verdict: proven. Live on Durable Objects: 3 deny rules proven UNSAT (plus 2 denyAfter rules tested, not proven), 63 bytes of Wasm, 0 wrong of 256 inputs; read_secret then net_egress in one session is allowed then blocked by no_secret_egress. Source: https://github.com/acoyfellow/bitproof</description>
 </item>
 <item>
 <title>17 sundog (building)</title>
@@ -78,14 +78,6 @@
 <pubDate>Wed, 18 Nov 2026 12:00:00 GMT</pubDate>
 <category>building</category>
 <description>Reads new arXiv papers each day, scores them for agent work, and hands the best to my-ax as tools. Verdict: building. Live for Cloudflare staff (sign-in required). 537 stored papers and runs moved here; my-ax calls it through radar__top and radar__paper.</description>
-</item>
-<item>
-<title>09 my-ax (building)</title>
-<link>https://my-ax.customer0.dev</link>
-<guid isPermaLink="true">https://my-ax.customer0.dev</guid>
-<pubDate>Wed, 18 Nov 2026 12:00:00 GMT</pubDate>
-<category>building</category>
-<description>Your own agent: chats, saved tools, jobs, and your own computers that it can use after you approve them. Verdict: building. Live for Cloudflare staff (sign-in required). Moved here from the AX account with 192 chats copied exactly; machines update over a WebSocket, with no polling. Source: https://github.com/acoyfellow/my-ax</description>
 </item>
 <item>
 <title>08 ghost (disproven)</title>

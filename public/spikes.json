@@ -80,16 +80,6 @@
   "shipped": "2026-11-11"
  },
  {
-  "n": 9,
-  "name": "my-ax",
-  "line": "Your own agent: chats, saved tools, jobs, and your own computers that it can use after you approve them.",
-  "url": "https://my-ax.customer0.dev",
-  "repo": "https://github.com/acoyfellow/my-ax",
-  "verdict": "building",
-  "evidence": "Live for Cloudflare staff (sign-in required). Moved here from the AX account with 192 chats copied exactly; machines update over a WebSocket, with no polling.",
-  "shipped": "2026-11-18"
- },
- {
   "n": 10,
   "name": "radar",
   "line": "Reads new arXiv papers each day, scores them for agent work, and hands the best to my-ax as tools.",
@@ -176,7 +166,7 @@
   "url": "https://bitproof.customer0.dev",
   "repo": "https://github.com/acoyfellow/bitproof",
   "verdict": "proven",
-  "evidence": "Live on Durable Objects: deny rules proven UNSAT and compiled to 63 bytes of Wasm, 0 wrong of 256 inputs; read_secret then net_egress in one session is allowed then blocked by no_secret_egress.",
+  "evidence": "Live on Durable Objects: 3 deny rules proven UNSAT (plus 2 denyAfter rules tested, not proven), 63 bytes of Wasm, 0 wrong of 256 inputs; read_secret then net_egress in one session is allowed then blocked by no_secret_egress.",
   "shipped": "2026-12-03"
  }
 ]
