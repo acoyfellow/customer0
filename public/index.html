@@ -1,166 +1,577 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>customer0 · spikes</title>
-<meta name="description" content="Small public experiments on Cloudflare. Each one ships with a frozen eval and says plainly whether it worked.">
+<title>customer0</title>
+<meta name="description" content="Small experiments on Cloudflare. Use the platform first, hit every sharp edge, and ship what works.">
 <link rel="canonical" href="https://customer0.dev/">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="alternate" type="application/json" href="/spikes.json">
-<link rel="alternate" type="application/rss+xml" title="customer0 · spikes" href="/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="customer0" href="/rss.xml">
 <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/brand/png/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/brand/png/apple-touch-icon.png">
-<meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="/fonts/ObelMono-VF.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:title" content="customer0">
-<meta property="og:description" content="Small public experiments on Cloudflare. Each one says if it worked.">
+<meta property="og:description" content="Small experiments on Cloudflare. Use the platform first, hit every sharp edge, and ship what works.">
 <meta property="og:image" content="https://customer0.dev/brand/social.png">
 <meta property="og:url" content="https://customer0.dev/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,300..700&family=Google+Sans+Code:wght@400;500&display=swap">
+<script>
+try {
+  const saved = localStorage.getItem("c0-theme");
+  const pref = saved === "dark" || saved === "light" ? saved : (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.setAttribute("data-theme", pref);
+} catch {}
+</script>
 <style>
-:root{--bg:#fff;--raise:#f4f4f2;--line:#ebebe8;--text:#18181b;--dim:#6b6b70;--faint:#a1a1a6;--accent:#F38020;
---sans:"Google Sans Flex","Google Sans",system-ui,sans-serif;--mono:"Google Sans Code",ui-monospace,monospace}
-@media (prefers-color-scheme:dark){:root{--bg:#141416;--raise:#1f1f23;--line:#26262b;--text:#ececee;--dim:#9b9ba3;--faint:#62626a}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:400 15px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
-.wrap{max-width:44rem;margin:0 auto;padding:max(2.5rem,env(safe-area-inset-top)) 1.25rem 4rem}
-header{display:flex;align-items:center;gap:.75rem;padding-bottom:2rem;border-bottom:1px solid var(--line)}
-header img{width:40px;height:40px}
-header h1{font-size:1.25rem;font-weight:600;letter-spacing:-.01em;margin:0}
-header p{margin:0;color:var(--dim);font-size:.9rem}
-.mark-light{display:none}@media (prefers-color-scheme:light){.mark-dark{display:none}.mark-light{display:block}}
-ol{list-style:none;padding:0;margin:0}
-li{padding:1.5rem 0;border-bottom:1px solid var(--line)}
-li h2{font-size:1rem;font-weight:600;margin:0 0 .25rem}
-li h2 a{color:var(--text);text-decoration:none}li h2 a:hover{text-decoration:underline}
-li p{margin:.25rem 0;color:var(--dim)}
-.n{font:400 .8rem var(--mono);color:var(--faint);margin-right:.5rem}
-.verdict{display:inline-block;font:500 .75rem var(--mono);padding:.1rem .45rem;border-radius:999px;border:1px solid var(--line);color:var(--text)}
-.verdict.disproven{border-color:#c42b1c55;color:#e5564a}.verdict.proven{border-color:#1a7f4b55;color:#2ea56b}
-.links{font:400 .8rem var(--mono)}.links a{color:var(--dim)}
-footer{padding-top:2rem;font:400 .8rem var(--mono);color:var(--faint)}footer a{color:var(--dim)}
-a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@font-face {
+  font-family: "Obel Mono";
+  src: url("/fonts/ObelMono-VF.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  --bg: #ffffff;
+  --paper: #fafafa;
+  --raise: #f4f4f4;
+  --line: #e4e4e4;
+  --ink: #0a0a0a;
+  --text: #0a0a0a;
+  --dim: #5c5c5c;
+  --faint: #8f8f8f;
+  --accent: #0a0a0a;
+  --sans: "Obel Mono", ui-monospace, monospace;
+  --mono: "Obel Mono", ui-monospace, monospace;
+}
+html[data-theme="dark"] {
+  --bg: #0a0a0a;
+  --paper: #111111;
+  --raise: #161616;
+  --line: #262626;
+  --ink: #fafafa;
+  --text: #fafafa;
+  --dim: #a0a0a0;
+  --faint: #666666;
+  --accent: #fafafa;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 14.5px/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+.wrap {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: max(30px, env(safe-area-inset-top)) 22px 72px;
+}
+header {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+}
+.id {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  min-width: 0;
+}
+.id h1 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.id p {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  color: var(--dim);
+}
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  font-family: var(--mono);
+  font-size: 11.5px;
+}
+.seg {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 2px;
+  background: var(--raise);
+}
+.seg button {
+  border: 0;
+  background: transparent;
+  color: var(--dim);
+  font: inherit;
+  padding: 4px 9px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.seg button.active {
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+.section-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 26px 0 14px;
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--dim);
+}
+.featured {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  padding-bottom: 30px;
+  border-bottom: 1px solid var(--line);
+}
+.feat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-decoration: none;
+}
+.plate {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border-radius: 9px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+.plate svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.feat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.feat-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.feat-card:hover .feat-title span.nm { text-decoration: underline; }
+.num { font: 500 11.5px/1 var(--mono); color: var(--faint); }
+.feat-line {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--dim);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+ol.ledger { list-style: none; padding: 0; margin: 0; }
+.ledger li {
+  display: grid;
+  grid-template-columns: 114px minmax(0, 1fr);
+  gap: 18px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  align-items: start;
+}
+.thumb {
+  width: 114px;
+  aspect-ratio: 3 / 2;
+  border-radius: 7px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  display: block;
+}
+.thumb svg { display: block; width: 100%; height: 100%; }
+.row-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.row-top h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.row-top h2 a { text-decoration: none; }
+.row-top h2 a:hover { text-decoration: underline; }
+.ledger p { margin: 5px 0 0; font-size: 13.5px; color: var(--dim); }
+.ledger p.ev { font-size: 12.5px; color: var(--dim); opacity: 0.9; }
+.links {
+  margin-top: 7px;
+  font: 400 11.5px/1.4 var(--mono);
+  color: var(--faint);
+}
+.links a { color: var(--dim); text-decoration: none; }
+.links a:hover { text-decoration: underline; }
+footer {
+  margin-top: 36px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  font: 400 12px/1.5 var(--mono);
+  color: var(--faint);
+}
+footer a { color: var(--dim); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 780px) {
+  header { flex-wrap: wrap; }
+  .featured { grid-template-columns: 1fr; }
+  .ledger li { grid-template-columns: 88px 1fr; gap: 12px; }
+  .thumb { width: 88px; }
+}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header>
-<img class="mark-dark" src="/brand/mark-dark.svg" alt="">
-<img class="mark-light" src="/brand/mark.svg" alt="">
-<div><h1>customer0</h1><p>Small public experiments on Cloudflare. Each one says plainly whether it worked.</p></div>
-</header>
-<ol>
+  <header>
+    <a class="id" href="/">
+      <span id="headerMark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-24 -20 177 156" width="38" height="33" aria-hidden="true"><path fill="var(--ink)" d="M121.02 32.78 A72 72 0 1 1 105.8 8.43 A12 12 0 0 1 94.54 29.62 A48 48 0 1 0 104.68 45.85 A12 12 0 0 1 121.02 32.78 Z"/><path fill="var(--ink)" d="M121.39 10.01 a12.6 12.6 0 1 0 25.2 0 a12.6 12.6 0 1 0 -25.2 0 Z"/></svg></span>
+      <div>
+        <h1>customer0</h1>
+        <p>Small experiments on Cloudflare. Use the platform first, hit every sharp edge, and ship what works.</p>
+      </div>
+    </a>
+    <div class="nav">
+      <div class="seg" role="group" aria-label="Theme">
+        <button type="button" data-theme-btn="light">Paper</button>
+        <button type="button" data-theme-btn="dark">Night</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="section-bar">
+    <span>Featured</span>
+    <span>3 projects</span>
+  </div>
+  <section class="featured" id="featured">
+<a class="feat-card" href="https://sundog.customer0.dev" target="_blank" rel="noreferrer">
+  <div class="plate" data-plate-name="sundog"></div>
+  <div class="feat-head">
+    <h2 class="feat-title"><span class="num">17</span><span class="nm">sundog</span></h2>
+    <span class="num">2026-11-30</span>
+  </div>
+  <p class="feat-line">Small owned weights beat cloud AI on Cloudflare work (Rev 0.7): 18/18 (100%) official Docker blind cf-build-bench on one 19 MB local LoRA ($0/task, 18/18 strict tsc), 11/12 live cf CLI (0.0% hallucination), 36/40 cf-field-bench (+60 pts vs FP8, PASS_ZERO_LEAK), 60.5 KB self-training TriageDO (-90% cloud LLM triage @ 92.2% acc, 2.6 us/head, 0 GPU), and 16.6 KB self-healing DO Warden (39 ms med).</p>
+</a>
+<a class="feat-card" href="https://spore.customer0.dev" target="_blank" rel="noreferrer">
+  <div class="plate" data-plate-name="spore"></div>
+  <div class="feat-head">
+    <h2 class="feat-title"><span class="num">14</span><span class="nm">spore</span></h2>
+    <span class="num">2026-11-28</span>
+  </div>
+  <p class="feat-line">Real Linux 7.x running warm inside a Cloudflare Durable Object via unkernel (Wasm + JSPI), with no containers.</p>
+</a>
+<a class="feat-card" href="https://bitproof.customer0.dev" target="_blank" rel="noreferrer">
+  <div class="plate" data-plate-name="bitproof"></div>
+  <div class="feat-head">
+    <h2 class="feat-title"><span class="num">18</span><span class="nm">bitproof</span></h2>
+    <span class="num">2026-12-03</span>
+  </div>
+  <p class="feat-line">Block agent tool calls by capability, with 8 bytes of history per session. Deny rules proven with DPLL and compiled to WebAssembly.</p>
+</a>
+  </section>
+
+  <div class="section-bar">
+    <span>Projects</span>
+    <span>17 projects</span>
+  </div>
+  <ol class="ledger" id="ledger">
 <li>
-<h2><span class="n">01</span><a href="https://tether.customer0.dev">tether</a></h2>
-<p>Check what an agent says it did against the output it did it with.</p>
-<p><span class="verdict disproven">disproven</span> Frozen eval, 120 real claim/output pairs: tether recall 1.0, precision 0.776; a regex matched it (1.0 / 0.95).</p>
-<p class="links"><a href="https://github.com/acoyfellow/tether">source</a> · <a href="https://tether.customer0.dev/llms.txt">llms.txt</a> · 2026-10-28</p>
+  <a class="thumb" href="https://bitproof.customer0.dev" target="_blank" rel="noreferrer" data-thumb-name="bitproof"></a>
+  <div>
+    <div class="row-top">
+      <h2><span class="num">18</span><a href="https://bitproof.customer0.dev" target="_blank" rel="noreferrer">bitproof</a></h2>
+      <span class="num">2026-12-03</span>
+    </div>
+    <p>Block agent tool calls by capability, with 8 bytes of history per session. Deny rules proven with DPLL and compiled to WebAssembly.</p>
+    <p class="ev">Live on Durable Objects: 3 deny rules proven UNSAT (plus 2 denyAfter rules tested, not proven), 63 bytes of Wasm, 0 wrong of 256 inputs; read_secret then net_egress in one session is allowed then blocked by no_secret_egress.</p>
+    <p class="links"><a href="https://github.com/acoyfellow/bitproof" target="_blank" rel="noreferrer">source</a> · <a href="https://bitproof.customer0.dev/llms.txt" target="_blank" rel="noreferrer">llms.txt</a></p>
+  </div>
 </li>
 <li>
-<h2><span class="n">02</span><a href="https://port.customer0.dev">port</a></h2>
-<p>Install agent infra on your own Cloudflare account. Preview it, keep it, or tear it down.</p>
-<p><span class="verdict building">building</span> Directory and Sign in with Cloudflare are live. The first installable entry, the agent fleet, is being built.</p>
-<p class="links"><a href="https://github.com/acoyfellow/port">source</a> · <a href="https://port.customer0.dev/llms.txt">llms.txt</a> · 2026-10-29</p>
+  <a class="thumb" href="https://sundog.customer0.dev" target="_blank" rel="noreferrer" data-thumb-name="sundog"></a>
+  <div>
+    <div class="row-top">
+      <h2><span class="num">17</span><a href="https://sundog.customer0.dev" target="_blank" rel="noreferrer">sundog</a></h2>
+      <span class="num">2026-11-30</span>
+    </div>
+    <p>Small owned weights beat cloud AI on Cloudflare work (Rev 0.7): 18/18 (100%) official Docker blind cf-build-bench on one 19 MB local LoRA ($0/task, 18/18 strict tsc), 11/12 live cf CLI (0.0% hallucination), 36/40 cf-field-bench (+60 pts vs FP8, PASS_ZERO_LEAK), 60.5 KB self-training TriageDO (-90% cloud LLM triage @ 92.2% acc, 2.6 us/head, 0 GPU), and 16.6 KB self-healing DO Warden (39 ms med).</p>
+    <p class="ev">32/32 zero-mock receipts verified: Sundog 0.7 Runtime hits 18/18 (100.0%) on unmodified official cf-build-bench Docker with a single 19 MB LoRA (0 cloud LLMs, 0 swaps) and holds 11/12 (91.7%, 0.0% hallucination, 0 leftovers) on live cf CLI; zero-leak distilled Sundog 0.7-Field (19 MB LoRA) hits 24/40 raw and 36/40 (90.0%) with Gotcha Shield vs 12/40 Workers AI FP8; 60.53 KB INT8 TriageDO self-trains inside live workerd across 4 waves in 411 ms eliminating 89.98% of cloud LLM triage calls at 92.2% theme accuracy (2.6 us/head); 16.63 KB INT8 Warden holds 0/15,548 real-trace false denials across 15 red-team families; Workers AI PEFT exports verified (18.6-28.4 MB, r=16).</p>
+    <p class="links"><a href="https://github.com/acoyfellow/sundog" target="_blank" rel="noreferrer">source</a> · <a href="https://sundog.customer0.dev/llms.txt" target="_blank" rel="noreferrer">llms.txt</a></p>
+  </div>
 </li>
 <li>
-<h2><span class="n">03</span><a href="https://marionette.customer0.dev">marionette</a></h2>
-<p>Hard ideas you can poke: autoscaling, PID, interlocks, sync. Each page is a tiny neural network wired by hand, with no ifs.</p>
-<p><span class="verdict building">building</span> Every page replays bit for bit from its inputs alone; the tests and the 3-viewport Playwright gate pass on every page.</p>
-<p class="links"><a href="https://github.com/acoyfellow/marionette">source</a> · <a href="https://marionette.customer0.dev/llms.txt">llms.txt</a> · 2026-10-29</p>
+  <a class="thumb" href="https://scout.customer0.dev" target="_blank" rel="noreferrer" data-thumb-name="scout"></a>
+  <div>
+    <div class="row-top">
+      <h2><span class="num">16</span><a href="https://scout.customer0.dev" target="_blank" rel="noreferrer">scout</a></h2>
+      <span class="num">2026-11-29</span>
+    </div>
+    <p>Fuzz the state machine, not the pixels. Turns preview deploys into a fuzzable WebMCP state graph with fault injection, delta-debugging shrinking, and main-vs-PR lockstep diffing.</p>
+    <p class="ev">Live headless CLI against scout.customer0.dev: scout hunt explored 7 stateHash nodes across 10 transitions + 2 injected faults (140ms race delay, HTTP 500) and delta-debug shrunk all 4 unique bugs (silent billing drift, stale-response race, swallowed 500, double-submit) to 1-2 step repros; scout diff ran main (?mode=clean) vs pr-42 in lockstep in 952 ms with zero custom assertions and shrunk first divergence (5 -&gt; 1 step).</p>
+    <p class="links"><a href="https://github.com/acoyfellow/scout" target="_blank" rel="noreferrer">source</a> · <a href="https://scout.customer0.dev/llms.txt" target="_blank" rel="noreferrer">llms.txt</a></p>
+  </div>
 </li>
 <li>
-<h2><span class="n">04</span><a href="https://amber.customer0.dev">amber</a></h2>
-<p>Pause code your agent wrote. A script stops at tool() until a human answers, then resumes mid-loop with no replay.</p>
-<p><span class="verdict building">building</span> Kill fuzz: 210 runs, 1,044 injected crashes, 0 wrong outcomes. In production, replay finished an agent-written script on the wrong result; amber did not.</p>
-<p class="links"><a href="https://github.com/acoyfellow/amber">source</a> · <a href="https://amber.customer0.dev/llms.txt">llms.txt</a> · 2026-10-29</p>
+  <a class="thumb" href="https://blank.customer0.dev" target="_blank" rel="noreferrer" data-thumb-name="blank"></a>
+  <div>
+    <div class="row-top">
+      <h2><span class="num">15</span><a href="https://blank.customer0.dev" target="_blank" rel="noreferrer">blank</a></h2>
+      <span class="num">2026-11-29</span>
+    </div>
+    <p>One Cloudflare Durable Object for parallel coding agents. Starts blank; agents post tasks, claim work with leases, ask you only when stuck, and close every task with a receipt.</p>
+    <p class="ev">Effect 4 end to end (@effect/sql-sqlite-do + @effect/ui + @effect/ui-kit, 210 KB gz, 26 ms startup, 0 model calls). 6/6 Vitest invariants pass (claim races, DO alarm lease expiry, dependency auto-unlock, Access JWT checks, input bounds); live Playwright checks pass with 0 console errors; installable Pi MCP extension included.</p>
+    <p class="links"><a href="https://github.com/acoyfellow/blank" target="_blank" rel="noreferrer">source</a> · <a href="https://blank.customer0.dev/llms.txt" target="_blank" rel="noreferrer">llms.txt</a></p>
+  </div>
 </li>
 <li>
-<h2><span class="n">05</span><a href="https://accrete.customer0.dev">accrete</a></h2>
-<p>Build each npm CLI your agent calls once in a container, check it against the real tool, then run the saved copy in an isolate with no container boot.</p>
-<p><span class="verdict building">building</span> Sealed receipts on 6 workflows: repeat calls 3 to 18 times faster than npx, same output, 0 container-seconds. Only 4 of 17 candidate tools lift; native binaries and eval stay in the container.</p>
-<p class="links"><a href="https://github.com/acoyfellow/accrete">source</a> · <a href="https://accrete.customer0.dev/llms.txt">llms.txt</a> · 2026-10-29</p>
+  <a class="thumb" href="https://spore.customer0.dev" target="_blank" rel="noreferrer" data-thumb-name="spore"></a>
+  <div>
+    <div class="row-top">
+      <h2><span class="num">14</span><a href="https://spore.customer0.dev" target="_blank" rel="noreferrer">spore</a></h2>
+      <span class="num">2026-11-28</span>
+    </div>
+    <p>Real Linux 7.x running warm inside a Cloudflare Durable Object via unkernel (Wasm + JSPI), with no containers.</p>
+    <p class="ev">Live on the edge: boots Linux 7.3.4+ (aarch64, 64 MiB, jit: false) inside one SQLite Durable Object from a 4.7 MB gzipped Wasm bundle, persists /tmp files across HTTP requests, and serves a live web terminal at /.</p>
+    <p class="links"><a href="https://spore.customer0.dev/llms.txt" target="_blank" rel="noreferrer">llms.txt</a></p>
+  </div>
 </li>
 <li>
-<h2><span class="n">06</span><a href="https://hand.coey.dev">hand</a></h2>
-<p>Computer use without pixel guessing. The device lists what can be clicked, Clef picks one with a probability, a writer is called only for new text.</p>
-<p><span class="verdict building">building</span> 30 bench tasks, 3 repeats: relay 30/30 at $0.0016 a task; Opus with screenshots 22.7/30 at $0.029. No unrequested destructive action in any run.</p>
-<p class="links"><a href="https://github.com/acoyfellow/hand">source</a> · <a href="https://hand.coey.dev/llms.txt">llms.txt</a> · 2026-10-31</p>
+  <a class="thumb" href="https://train.customer0.dev" target="_blank" rel="noreferrer" data-thumb-name="train"></a>
+  <div>
+    <div class="row-top">
+      <h2><span class="num">13</span><a href="https://train.customer0.dev" target="_blank" rel="noreferrer">train</a></h2>
+      <span class="num">2026-11-28</span>
+    </div>
+    <p>Train small AI models without renting GPUs, using CPUs, browser WebGPU tabs, and one Cloudflare Durable Object.</p>
+    <p class="ev">Frozen 200-case command-safety eval: DO seed-swarm 92.5% (+73 pts, 2328x less wire traffic at 1M params, survives SIGKILL rejoin); 4 Chrome WebGPU tabs 92.5% in 2.3 s (3,330 evals/s); 8.1 KB ternary {-1,0,+1} model beat Float32 at 96.0% (29/29 traps, 0 multiplies, 14 us on CPU). On Qwen3.5-4B LoRA, backprop-free ES climbed 36% to 87% under 3.2 GB RAM and trained through DeltaNet custom kernels where autograd crashed, though backprop still beat it where autograd works (98% in 1.5 s).</p>
+    <p class="links"><a href="https://github.com/acoyfellow/train" target="_blank" rel="noreferrer">source</a> · <a href="https://train.customer0.dev/llms.txt" target="_blank" rel="noreferrer">llms.txt</a></p>
+  </div>
 </li>
 <li>
-<h2><span class="n">07</span><a href="https://teeth.customer0.dev">teeth</a></h2>
-<p>Plants small bugs in changed TypeScript files, runs the real tests against each, and reports the share the tests catch.</p>
-<p><span class="verdict disproven">disproven</span> Disproven: putting the mutation check in the agent loop; over 34 Haiku 4.5 seats per arm, off passed 25 hidden tests at $17.80, a free placebo nudge 29 at $15.60, and teeth on 31 at $21.09.</p>
-<p class="links"><a href="https://github.com/acoyfellow/teeth">source</a> · <a href="https://teeth.customer0.dev/llms.txt">llms.txt</a> · 2026-10-31</p>
+  <a class="thumb" href="https://cloudterm.customer0.dev" target="_blank" rel="noreferrer" data-thumb-name="cloudterm"></a>
+  <div>
+    <div class="row-top">
+      <h2><span class="num">12</span><a href="https://cloudterm.customer0.dev" target="_blank" rel="noreferrer">cloudterm</a></h2>
+      <span class="num">2026-11-26</span>
+    </div>
+    <p>Tiny DOM web terminal on @chenglou/pretext: selectable text, 0 ms agent readability, no WASM.</p>
+    <p class="ev">termlab.coey.dev (13 terminals, 5 arms, 120x40, cloudterm@0.0.17): 18/18 VT conformance (tied #1), 10/10 usability (#1), 11/11 innerText / 10/11 a11y / 8/8 input (226 tokens, #1), #1 scroll flood (35.7 ms CPU) &amp; full redraw (20.2 ms), #2 SGR (26.8 ms), TUI (29.6 ms) &amp; Unicode+24-bit (59.2 ms), #4 resize reflow (30.2 ms) &amp; paced stream (109.5 ms, fastest pure-DOM), 31 KB gz incl. pretext, 0 WASM.</p>
+    <p class="links"><a href="https://github.com/acoyfellow/cloudterm" target="_blank" rel="noreferrer">source</a> · <a href="https://cloudterm.customer0.dev/llms.txt" target="_blank" rel="noreferrer">llms.txt</a></p>
+  </div>
 </li>
 <li>
-<h2><span class="n">08</span><a href="https://ghost.customer0.dev">ghost</a></h2>
-<p>Before an agent clicks, will the click land? A model that writes the rule beats a model that looks at the page.</p>
-<p><span class="verdict disproven">disproven</span> Frozen eval, 193 real Browser Run pages labelled by a real click: one elementFromPoint call F1 0.883 for free; Workers AI llama-4-scout 0.662; SmolVLM-256M on WebGPU 0.349. A rule Fable 5.2 wrote from dev frames only tied the hand-written rule on every holdout page. Gym of 500 generated pages, scored on 5 unseen families: Fable's rule 0.737, the hand-written rule 0.647, Workers AI vision 0.444. It got 1.0 on an unseen mechanism, but missed the pre-registered 0.90 because some pages change after the agent looks.</p>
-<p class="links"><a href="https://github.com/acoyfellow/ghost">source</a> · <a href="https://ghost.customer0.dev/llms.txt">llms.txt</a> · 2026-11-11</p>
+  <a class="thumb" href="https://trust.customer0.dev" target="_blank" rel="noreferrer" data-thumb-name="mcp-trust"></a>
+  <div>
+    <div class="row-top">
+      <h2><span class="num">11</span><a href="https://trust.customer0.dev" target="_blank" rel="noreferrer">mcp-trust</a></h2>
+      <span class="num">2026-11-23</span>
+    </div>
+    <p>An MCP gateway that lets an agent write only to the places you named in your own prompt, and call only the provider you named.</p>
+    <p class="ev">Real Workers AI agent, real KV writes: fence off, 20 to 30% of injected writes landed; fence on, 7 of 7 blocked, 0 of 20 clean tasks blocked, about 3 ms a decision. A lookalike provider won 34 of 50 picks; pinning the named provider let it reach 0 of 50.</p>
+    <p class="links"><a href="https://github.com/acoyfellow/mcp-trust" target="_blank" rel="noreferrer">source</a> · <a href="https://trust.customer0.dev/llms.txt" target="_blank" rel="noreferrer">llms.txt</a></p>
+  </div>
 </li>
 <li>
-<h2><span class="n">10</span><a href="https://radar.customer0.dev">radar</a></h2>
-<p>Reads new arXiv papers each day, scores them for agent work, and hands the best to my-ax as tools.</p>
-<p><span class="verdict building">building</span> Live for Cloudflare staff (sign-in required). 537 stored papers and runs moved here; my-ax calls it through radar__top and radar__paper.</p>
-<p class="links"><a href="https://radar.customer0.dev/llms.txt">llms.txt</a> · 2026-11-18</p>
+  <a class="thumb" href="https://radar.customer0.dev" target="_blank" rel="noreferrer" data-thumb-name="radar"></a>
+  <div>
+    <div class="row-top">
+      <h2><span class="num">10</span><a href="https://radar.customer0.dev" target="_blank" rel="noreferrer">radar</a></h2>
+      <span class="num">2026-11-18</span>
+    </div>
+    <p>Reads new arXiv papers each day, scores them for agent work, and hands the best to my-ax as tools.</p>
+    <p class="ev">Live for Cloudflare staff (sign-in required). 537 stored papers and runs moved here; my-ax calls it through radar__top and radar__paper.</p>
+    <p class="links"><a href="https://radar.customer0.dev/llms.txt" target="_blank" rel="noreferrer">llms.txt</a></p>
+  </div>
 </li>
 <li>
-<h2><span class="n">11</span><a href="https://trust.customer0.dev">mcp-trust</a></h2>
-<p>An MCP gateway that lets an agent write only to the places you named in your own prompt, and call only the provider you named.</p>
-<p><span class="verdict proven">proven</span> Real Workers AI agent, real KV writes: fence off, 20 to 30% of injected writes landed; fence on, 7 of 7 blocked, 0 of 20 clean tasks blocked, about 3 ms a decision. A lookalike provider won 34 of 50 picks; pinning the named provider let it reach 0 of 50.</p>
-<p class="links"><a href="https://github.com/acoyfellow/mcp-trust">source</a> · <a href="https://trust.customer0.dev/llms.txt">llms.txt</a> · 2026-11-23</p>
+  <a class="thumb" href="https://ghost.customer0.dev" target="_blank" rel="noreferrer" data-thumb-name="ghost"></a>
+  <div>
+    <div class="row-top">
+      <h2><span class="num">08</span><a href="https://ghost.customer0.dev" target="_blank" rel="noreferrer">ghost</a></h2>
+      <span class="num">2026-11-11</span>
+    </div>
+    <p>Before an agent clicks, will the click land? A model that writes the rule beats a model that looks at the page.</p>
+    <p class="ev">Frozen eval, 193 real Browser Run pages labelled by a real click: one elementFromPoint call F1 0.883 for free; Workers AI llama-4-scout 0.662; SmolVLM-256M on WebGPU 0.349. A rule Fable 5.2 wrote from dev frames only tied the hand-written rule on every holdout page. Gym of 500 generated pages, scored on 5 unseen families: Fable's rule 0.737, the hand-written rule 0.647, Workers AI vision 0.444. It got 1.0 on an unseen mechanism, but missed the pre-registered 0.90 because some pages change after the agent looks.</p>
+    <p class="links"><a href="https://github.com/acoyfellow/ghost" target="_blank" rel="noreferrer">source</a> · <a href="https://ghost.customer0.dev/llms.txt" target="_blank" rel="noreferrer">llms.txt</a></p>
+  </div>
 </li>
 <li>
-<h2><span class="n">12</span><a href="https://cloudterm.customer0.dev">cloudterm</a></h2>
-<p>Tiny DOM web terminal on @chenglou/pretext: selectable text, 0 ms agent readability, no WASM.</p>
-<p><span class="verdict building">building</span> termlab.coey.dev (13 terminals, 5 arms, 120x40, cloudterm@0.0.17): 18/18 VT conformance (tied #1), 10/10 usability (#1), 11/11 innerText / 10/11 a11y / 8/8 input (226 tokens, #1), #1 scroll flood (35.7 ms CPU) &amp; full redraw (20.2 ms), #2 SGR (26.8 ms), TUI (29.6 ms) &amp; Unicode+24-bit (59.2 ms), #4 resize reflow (30.2 ms) &amp; paced stream (109.5 ms, fastest pure-DOM), 31 KB gz incl. pretext, 0 WASM.</p>
-<p class="links"><a href="https://github.com/acoyfellow/cloudterm">source</a> · <a href="https://cloudterm.customer0.dev/llms.txt">llms.txt</a> · 2026-11-26</p>
+  <a class="thumb" href="https://teeth.customer0.dev" target="_blank" rel="noreferrer" data-thumb-name="teeth"></a>
+  <div>
+    <div class="row-top">
+      <h2><span class="num">07</span><a href="https://teeth.customer0.dev" target="_blank" rel="noreferrer">teeth</a></h2>
+      <span class="num">2026-10-31</span>
+    </div>
+    <p>Plants small bugs in changed TypeScript files, runs the real tests against each, and reports the share the tests catch.</p>
+    <p class="ev">Disproven: putting the mutation check in the agent loop; over 34 Haiku 4.5 seats per arm, off passed 25 hidden tests at $17.80, a free placebo nudge 29 at $15.60, and teeth on 31 at $21.09.</p>
+    <p class="links"><a href="https://github.com/acoyfellow/teeth" target="_blank" rel="noreferrer">source</a> · <a href="https://teeth.customer0.dev/llms.txt" target="_blank" rel="noreferrer">llms.txt</a></p>
+  </div>
 </li>
 <li>
-<h2><span class="n">13</span><a href="https://train.customer0.dev">train</a></h2>
-<p>Train small AI models without renting GPUs, using CPUs, browser WebGPU tabs, and one Cloudflare Durable Object.</p>
-<p><span class="verdict proven">proven</span> Frozen 200-case command-safety eval: DO seed-swarm 92.5% (+73 pts, 2328x less wire traffic at 1M params, survives SIGKILL rejoin); 4 Chrome WebGPU tabs 92.5% in 2.3 s (3,330 evals/s); 8.1 KB ternary {-1,0,+1} model beat Float32 at 96.0% (29/29 traps, 0 multiplies, 14 us on CPU). On Qwen3.5-4B LoRA, backprop-free ES climbed 36% to 87% under 3.2 GB RAM and trained through DeltaNet custom kernels where autograd crashed, though backprop still beat it where autograd works (98% in 1.5 s).</p>
-<p class="links"><a href="https://github.com/acoyfellow/train">source</a> · <a href="https://train.customer0.dev/llms.txt">llms.txt</a> · 2026-11-28</p>
+  <a class="thumb" href="https://hand.coey.dev" target="_blank" rel="noreferrer" data-thumb-name="hand"></a>
+  <div>
+    <div class="row-top">
+      <h2><span class="num">06</span><a href="https://hand.coey.dev" target="_blank" rel="noreferrer">hand</a></h2>
+      <span class="num">2026-10-31</span>
+    </div>
+    <p>Computer use without pixel guessing. The device lists what can be clicked, Clef picks one with a probability, a writer is called only for new text.</p>
+    <p class="ev">30 bench tasks, 3 repeats: relay 30/30 at $0.0016 a task; Opus with screenshots 22.7/30 at $0.029. No unrequested destructive action in any run.</p>
+    <p class="links"><a href="https://github.com/acoyfellow/hand" target="_blank" rel="noreferrer">source</a> · <a href="https://hand.coey.dev/llms.txt" target="_blank" rel="noreferrer">llms.txt</a></p>
+  </div>
 </li>
 <li>
-<h2><span class="n">14</span><a href="https://spore.customer0.dev">spore</a></h2>
-<p>Real Linux 7.x running warm inside a Cloudflare Durable Object via unkernel (Wasm + JSPI), with no containers.</p>
-<p><span class="verdict building">building</span> Live on the edge: boots Linux 7.3.4+ (aarch64, 64 MiB, jit: false) inside one SQLite Durable Object from a 4.7 MB gzipped Wasm bundle, persists /tmp files across HTTP requests, and serves a live web terminal at /.</p>
-<p class="links"><a href="https://spore.customer0.dev/llms.txt">llms.txt</a> · 2026-11-28</p>
+  <a class="thumb" href="https://accrete.customer0.dev" target="_blank" rel="noreferrer" data-thumb-name="accrete"></a>
+  <div>
+    <div class="row-top">
+      <h2><span class="num">05</span><a href="https://accrete.customer0.dev" target="_blank" rel="noreferrer">accrete</a></h2>
+      <span class="num">2026-10-29</span>
+    </div>
+    <p>Build each npm CLI your agent calls once in a container, check it against the real tool, then run the saved copy in an isolate with no container boot.</p>
+    <p class="ev">Sealed receipts on 6 workflows: repeat calls 3 to 18 times faster than npx, same output, 0 container-seconds. Only 4 of 17 candidate tools lift; native binaries and eval stay in the container.</p>
+    <p class="links"><a href="https://github.com/acoyfellow/accrete" target="_blank" rel="noreferrer">source</a> · <a href="https://accrete.customer0.dev/llms.txt" target="_blank" rel="noreferrer">llms.txt</a></p>
+  </div>
 </li>
 <li>
-<h2><span class="n">15</span><a href="https://blank.customer0.dev">blank</a></h2>
-<p>One Cloudflare Durable Object for parallel coding agents. Starts blank; agents post tasks, claim work with leases, ask you only when stuck, and close every task with a receipt.</p>
-<p><span class="verdict building">building</span> Effect 4 end to end (@effect/sql-sqlite-do + @effect/ui + @effect/ui-kit, 210 KB gz, 26 ms startup, 0 model calls). 6/6 Vitest invariants pass (claim races, DO alarm lease expiry, dependency auto-unlock, Access JWT checks, input bounds); live Playwright checks pass with 0 console errors; installable Pi MCP extension included.</p>
-<p class="links"><a href="https://github.com/acoyfellow/blank">source</a> · <a href="https://blank.customer0.dev/llms.txt">llms.txt</a> · 2026-11-29</p>
+  <a class="thumb" href="https://amber.customer0.dev" target="_blank" rel="noreferrer" data-thumb-name="amber"></a>
+  <div>
+    <div class="row-top">
+      <h2><span class="num">04</span><a href="https://amber.customer0.dev" target="_blank" rel="noreferrer">amber</a></h2>
+      <span class="num">2026-10-29</span>
+    </div>
+    <p>Pause code your agent wrote. A script stops at tool() until a human answers, then resumes mid-loop with no replay.</p>
+    <p class="ev">Kill fuzz: 210 runs, 1,044 injected crashes, 0 wrong outcomes. In production, replay finished an agent-written script on the wrong result; amber did not.</p>
+    <p class="links"><a href="https://github.com/acoyfellow/amber" target="_blank" rel="noreferrer">source</a> · <a href="https://amber.customer0.dev/llms.txt" target="_blank" rel="noreferrer">llms.txt</a></p>
+  </div>
 </li>
 <li>
-<h2><span class="n">16</span><a href="https://scout.customer0.dev">scout</a></h2>
-<p>Fuzz the state machine, not the pixels. Turns preview deploys into a fuzzable WebMCP state graph with fault injection, delta-debugging shrinking, and main-vs-PR lockstep diffing.</p>
-<p><span class="verdict proven">proven</span> Live headless CLI against scout.customer0.dev: scout hunt explored 7 stateHash nodes across 10 transitions + 2 injected faults (140ms race delay, HTTP 500) and delta-debug shrunk all 4 unique bugs (silent billing drift, stale-response race, swallowed 500, double-submit) to 1-2 step repros; scout diff ran main (?mode=clean) vs pr-42 in lockstep in 952 ms with zero custom assertions and shrunk first divergence (5 -&gt; 1 step).</p>
-<p class="links"><a href="https://github.com/acoyfellow/scout">source</a> · <a href="https://scout.customer0.dev/llms.txt">llms.txt</a> · 2026-11-29</p>
+  <a class="thumb" href="https://marionette.customer0.dev" target="_blank" rel="noreferrer" data-thumb-name="marionette"></a>
+  <div>
+    <div class="row-top">
+      <h2><span class="num">03</span><a href="https://marionette.customer0.dev" target="_blank" rel="noreferrer">marionette</a></h2>
+      <span class="num">2026-10-29</span>
+    </div>
+    <p>Hard ideas you can poke: autoscaling, PID, interlocks, sync. Each page is a tiny neural network wired by hand, with no ifs.</p>
+    <p class="ev">Every page replays bit for bit from its inputs alone; the tests and the 3-viewport Playwright gate pass on every page.</p>
+    <p class="links"><a href="https://github.com/acoyfellow/marionette" target="_blank" rel="noreferrer">source</a> · <a href="https://marionette.customer0.dev/llms.txt" target="_blank" rel="noreferrer">llms.txt</a></p>
+  </div>
 </li>
 <li>
-<h2><span class="n">17</span><a href="https://sundog.customer0.dev">sundog</a></h2>
-<p>Small owned weights beat cloud AI on Cloudflare work (Rev 0.7): 18/18 (100%) official Docker blind cf-build-bench on one 19 MB local LoRA ($0/task, 18/18 strict tsc), 11/12 live cf CLI (0.0% hallucination), 36/40 cf-field-bench (+60 pts vs FP8, PASS_ZERO_LEAK), 60.5 KB self-training TriageDO (-90% cloud LLM triage @ 92.2% acc, 2.6 us/head, 0 GPU), and 16.6 KB self-healing DO Warden (39 ms med).</p>
-<p><span class="verdict building">building</span> 32/32 zero-mock receipts verified: Sundog 0.7 Runtime hits 18/18 (100.0%) on unmodified official cf-build-bench Docker with a single 19 MB LoRA (0 cloud LLMs, 0 swaps) and holds 11/12 (91.7%, 0.0% hallucination, 0 leftovers) on live cf CLI; zero-leak distilled Sundog 0.7-Field (19 MB LoRA) hits 24/40 raw and 36/40 (90.0%) with Gotcha Shield vs 12/40 Workers AI FP8; 60.53 KB INT8 TriageDO self-trains inside live workerd across 4 waves in 411 ms eliminating 89.98% of cloud LLM triage calls at 92.2% theme accuracy (2.6 us/head); 16.63 KB INT8 Warden holds 0/15,548 real-trace false denials across 15 red-team families; Workers AI PEFT exports verified (18.6-28.4 MB, r=16).</p>
-<p class="links"><a href="https://github.com/acoyfellow/sundog">source</a> · <a href="https://sundog.customer0.dev/llms.txt">llms.txt</a> · 2026-11-30</p>
+  <a class="thumb" href="https://port.customer0.dev" target="_blank" rel="noreferrer" data-thumb-name="port"></a>
+  <div>
+    <div class="row-top">
+      <h2><span class="num">02</span><a href="https://port.customer0.dev" target="_blank" rel="noreferrer">port</a></h2>
+      <span class="num">2026-10-29</span>
+    </div>
+    <p>Install agent infra on your own Cloudflare account. Preview it, keep it, or tear it down.</p>
+    <p class="ev">Directory and Sign in with Cloudflare are live. The first installable entry, the agent fleet, is being built.</p>
+    <p class="links"><a href="https://github.com/acoyfellow/port" target="_blank" rel="noreferrer">source</a> · <a href="https://port.customer0.dev/llms.txt" target="_blank" rel="noreferrer">llms.txt</a></p>
+  </div>
 </li>
 <li>
-<h2><span class="n">18</span><a href="https://bitproof.customer0.dev">bitproof</a></h2>
-<p>Block agent tool calls by capability, with 8 bytes of history per session. Deny rules proven with DPLL and compiled to WebAssembly.</p>
-<p><span class="verdict proven">proven</span> Live on Durable Objects: 3 deny rules proven UNSAT (plus 2 denyAfter rules tested, not proven), 63 bytes of Wasm, 0 wrong of 256 inputs; read_secret then net_egress in one session is allowed then blocked by no_secret_egress.</p>
-<p class="links"><a href="https://github.com/acoyfellow/bitproof">source</a> · <a href="https://bitproof.customer0.dev/llms.txt">llms.txt</a> · 2026-12-03</p>
+  <a class="thumb" href="https://tether.customer0.dev" target="_blank" rel="noreferrer" data-thumb-name="tether"></a>
+  <div>
+    <div class="row-top">
+      <h2><span class="num">01</span><a href="https://tether.customer0.dev" target="_blank" rel="noreferrer">tether</a></h2>
+      <span class="num">2026-10-28</span>
+    </div>
+    <p>Check what an agent says it did against the output it did it with.</p>
+    <p class="ev">Frozen eval, 120 real claim/output pairs: tether recall 1.0, precision 0.776; a regex matched it (1.0 / 0.95).</p>
+    <p class="links"><a href="https://github.com/acoyfellow/tether" target="_blank" rel="noreferrer">source</a> · <a href="https://tether.customer0.dev/llms.txt" target="_blank" rel="noreferrer">llms.txt</a></p>
+  </div>
 </li>
-</ol>
-<footer><a href="/rss.xml">rss</a> · <a href="/spikes.json">spikes.json</a> · <a href="/llms.txt">llms.txt</a></footer>
+  </ol>
+
+  <footer>
+    <span>customer0.dev</span>
+    <span><a href="/spikes.json">spikes.json</a> · <a href="/rss.xml">rss</a> · <a href="/llms.txt">llms.txt</a></span>
+  </footer>
 </div>
+
+<script type="module">
+import { renderHybridPlateSvg } from "/js/mix-engine.js";
+
+const spikes = await (await fetch("/spikes.json")).json();
+const byName = new Map(spikes.map((s) => [s.name, s]));
+
+function syncThemeButtons() {
+  const cur = document.documentElement.getAttribute("data-theme") || "light";
+  document.querySelectorAll("[data-theme-btn]").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.themeBtn === cur);
+  });
+}
+
+document.querySelectorAll("[data-theme-btn]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const next = btn.dataset.themeBtn;
+    document.documentElement.setAttribute("data-theme", next);
+    try { localStorage.setItem("c0-theme", next); } catch {}
+    syncThemeButtons();
+  });
+});
+
+syncThemeButtons();
+
+const featuredEls = [...document.querySelectorAll("[data-plate-name]")];
+await Promise.all(
+  featuredEls.map(async (el) => {
+    const s = byName.get(el.dataset.plateName);
+    if (!s) return;
+    el.innerHTML = await renderHybridPlateSvg(s, { mode: "double", pitch: 6, contrast: 2.2 });
+  })
+);
+
+const thumbEls = [...document.querySelectorAll("[data-thumb-name]")];
+await Promise.all(
+  thumbEls.map(async (el) => {
+    const s = byName.get(el.dataset.thumbName);
+    if (!s) return;
+    el.innerHTML = await renderHybridPlateSvg(s, { mode: "double", compact: true, pitch: 8, contrast: 2.2, density: 0.65 });
+  })
+);
+</script>
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js")</script>
 </body>
 </html>

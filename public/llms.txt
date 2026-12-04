@@ -1,26 +1,26 @@
 # customer0
 
-> Index of customer0 spikes. Each spike has its own site, source, llms.txt and eval verdict.
+> Small experiments on Cloudflare. Use the platform first, hit every sharp edge, and ship what works.
 
-## Spikes
+## Projects
 
-- [tether](https://tether.customer0.dev/llms.txt): Check what an agent says it did against the output it did it with. Verdict: disproven.
-- [port](https://port.customer0.dev/llms.txt): Install agent infra on your own Cloudflare account. Preview it, keep it, or tear it down. Verdict: building.
-- [marionette](https://marionette.customer0.dev/llms.txt): Hard ideas you can poke: autoscaling, PID, interlocks, sync. Each page is a tiny neural network wired by hand, with no ifs. Verdict: building.
-- [amber](https://amber.customer0.dev/llms.txt): Pause code your agent wrote. A script stops at tool() until a human answers, then resumes mid-loop with no replay. Verdict: building.
-- [accrete](https://accrete.customer0.dev/llms.txt): Build each npm CLI your agent calls once in a container, check it against the real tool, then run the saved copy in an isolate with no container boot. Verdict: building.
-- [hand](https://hand.coey.dev/llms.txt): Computer use without pixel guessing. The device lists what can be clicked, Clef picks one with a probability, a writer is called only for new text. Verdict: building.
-- [teeth](https://teeth.customer0.dev/llms.txt): Plants small bugs in changed TypeScript files, runs the real tests against each, and reports the share the tests catch. Verdict: disproven.
-- [ghost](https://ghost.customer0.dev/llms.txt): Before an agent clicks, will the click land? A model that writes the rule beats a model that looks at the page. Verdict: disproven.
-- [radar](https://radar.customer0.dev/llms.txt): Reads new arXiv papers each day, scores them for agent work, and hands the best to my-ax as tools. Verdict: building.
-- [mcp-trust](https://trust.customer0.dev/llms.txt): An MCP gateway that lets an agent write only to the places you named in your own prompt, and call only the provider you named. Verdict: proven.
-- [cloudterm](https://cloudterm.customer0.dev/llms.txt): Tiny DOM web terminal on @chenglou/pretext: selectable text, 0 ms agent readability, no WASM. Verdict: building.
-- [train](https://train.customer0.dev/llms.txt): Train small AI models without renting GPUs, using CPUs, browser WebGPU tabs, and one Cloudflare Durable Object. Verdict: proven.
-- [spore](https://spore.customer0.dev/llms.txt): Real Linux 7.x running warm inside a Cloudflare Durable Object via unkernel (Wasm + JSPI), with no containers. Verdict: building.
-- [blank](https://blank.customer0.dev/llms.txt): One Cloudflare Durable Object for parallel coding agents. Starts blank; agents post tasks, claim work with leases, ask you only when stuck, and close every task with a receipt. Verdict: building.
-- [scout](https://scout.customer0.dev/llms.txt): Fuzz the state machine, not the pixels. Turns preview deploys into a fuzzable WebMCP state graph with fault injection, delta-debugging shrinking, and main-vs-PR lockstep diffing. Verdict: proven.
-- [sundog](https://sundog.customer0.dev/llms.txt): Small owned weights beat cloud AI on Cloudflare work (Rev 0.7): 18/18 (100%) official Docker blind cf-build-bench on one 19 MB local LoRA ($0/task, 18/18 strict tsc), 11/12 live cf CLI (0.0% hallucination), 36/40 cf-field-bench (+60 pts vs FP8, PASS_ZERO_LEAK), 60.5 KB self-training TriageDO (-90% cloud LLM triage @ 92.2% acc, 2.6 us/head, 0 GPU), and 16.6 KB self-healing DO Warden (39 ms med). Verdict: building.
-- [bitproof](https://bitproof.customer0.dev/llms.txt): Block agent tool calls by capability, with 8 bytes of history per session. Deny rules proven with DPLL and compiled to WebAssembly. Verdict: proven.
+- [bitproof](https://bitproof.customer0.dev/llms.txt): Block agent tool calls by capability, with 8 bytes of history per session. Deny rules proven with DPLL and compiled to WebAssembly.
+- [sundog](https://sundog.customer0.dev/llms.txt): Small owned weights beat cloud AI on Cloudflare work (Rev 0.7): 18/18 (100%) official Docker blind cf-build-bench on one 19 MB local LoRA ($0/task, 18/18 strict tsc), 11/12 live cf CLI (0.0% hallucination), 36/40 cf-field-bench (+60 pts vs FP8, PASS_ZERO_LEAK), 60.5 KB self-training TriageDO (-90% cloud LLM triage @ 92.2% acc, 2.6 us/head, 0 GPU), and 16.6 KB self-healing DO Warden (39 ms med).
+- [scout](https://scout.customer0.dev/llms.txt): Fuzz the state machine, not the pixels. Turns preview deploys into a fuzzable WebMCP state graph with fault injection, delta-debugging shrinking, and main-vs-PR lockstep diffing.
+- [blank](https://blank.customer0.dev/llms.txt): One Cloudflare Durable Object for parallel coding agents. Starts blank; agents post tasks, claim work with leases, ask you only when stuck, and close every task with a receipt.
+- [spore](https://spore.customer0.dev/llms.txt): Real Linux 7.x running warm inside a Cloudflare Durable Object via unkernel (Wasm + JSPI), with no containers.
+- [train](https://train.customer0.dev/llms.txt): Train small AI models without renting GPUs, using CPUs, browser WebGPU tabs, and one Cloudflare Durable Object.
+- [cloudterm](https://cloudterm.customer0.dev/llms.txt): Tiny DOM web terminal on @chenglou/pretext: selectable text, 0 ms agent readability, no WASM.
+- [mcp-trust](https://trust.customer0.dev/llms.txt): An MCP gateway that lets an agent write only to the places you named in your own prompt, and call only the provider you named.
+- [radar](https://radar.customer0.dev/llms.txt): Reads new arXiv papers each day, scores them for agent work, and hands the best to my-ax as tools.
+- [ghost](https://ghost.customer0.dev/llms.txt): Before an agent clicks, will the click land? A model that writes the rule beats a model that looks at the page.
+- [teeth](https://teeth.customer0.dev/llms.txt): Plants small bugs in changed TypeScript files, runs the real tests against each, and reports the share the tests catch.
+- [hand](https://hand.coey.dev/llms.txt): Computer use without pixel guessing. The device lists what can be clicked, Clef picks one with a probability, a writer is called only for new text.
+- [accrete](https://accrete.customer0.dev/llms.txt): Build each npm CLI your agent calls once in a container, check it against the real tool, then run the saved copy in an isolate with no container boot.
+- [amber](https://amber.customer0.dev/llms.txt): Pause code your agent wrote. A script stops at tool() until a human answers, then resumes mid-loop with no replay.
+- [marionette](https://marionette.customer0.dev/llms.txt): Hard ideas you can poke: autoscaling, PID, interlocks, sync. Each page is a tiny neural network wired by hand, with no ifs.
+- [port](https://port.customer0.dev/llms.txt): Install agent infra on your own Cloudflare account. Preview it, keep it, or tear it down.
+- [tether](https://tether.customer0.dev/llms.txt): Check what an agent says it did against the output it did it with.
 
 ## Data
 

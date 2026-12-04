@@ -1,147 +1,130 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
-<title>customer0 · spikes</title>
+<title>customer0</title>
 <link>https://customer0.dev/</link>
 <atom:link href="https://customer0.dev/rss.xml" rel="self" type="application/rss+xml"/>
-<description>Small public experiments on Cloudflare. Each one ships with a frozen eval and says plainly whether it worked.</description>
+<description>Small experiments on Cloudflare. Use the platform first, hit every sharp edge, and ship what works.</description>
 <language>en-us</language>
 <lastBuildDate>Thu, 03 Dec 2026 12:00:00 GMT</lastBuildDate>
 <item>
-<title>18 bitproof (proven)</title>
+<title>18 bitproof</title>
 <link>https://bitproof.customer0.dev</link>
 <guid isPermaLink="true">https://bitproof.customer0.dev</guid>
 <pubDate>Thu, 03 Dec 2026 12:00:00 GMT</pubDate>
-<category>proven</category>
-<description>Block agent tool calls by capability, with 8 bytes of history per session. Deny rules proven with DPLL and compiled to WebAssembly. Verdict: proven. Live on Durable Objects: 3 deny rules proven UNSAT (plus 2 denyAfter rules tested, not proven), 63 bytes of Wasm, 0 wrong of 256 inputs; read_secret then net_egress in one session is allowed then blocked by no_secret_egress. Source: https://github.com/acoyfellow/bitproof</description>
+<description>Block agent tool calls by capability, with 8 bytes of history per session. Deny rules proven with DPLL and compiled to WebAssembly. Live on Durable Objects: 3 deny rules proven UNSAT (plus 2 denyAfter rules tested, not proven), 63 bytes of Wasm, 0 wrong of 256 inputs; read_secret then net_egress in one session is allowed then blocked by no_secret_egress. Source: https://github.com/acoyfellow/bitproof</description>
 </item>
 <item>
-<title>17 sundog (building)</title>
+<title>17 sundog</title>
 <link>https://sundog.customer0.dev</link>
 <guid isPermaLink="true">https://sundog.customer0.dev</guid>
 <pubDate>Mon, 30 Nov 2026 12:00:00 GMT</pubDate>
-<category>building</category>
-<description>Small owned weights beat cloud AI on Cloudflare work (Rev 0.7): 18/18 (100%) official Docker blind cf-build-bench on one 19 MB local LoRA ($0/task, 18/18 strict tsc), 11/12 live cf CLI (0.0% hallucination), 36/40 cf-field-bench (+60 pts vs FP8, PASS_ZERO_LEAK), 60.5 KB self-training TriageDO (-90% cloud LLM triage @ 92.2% acc, 2.6 us/head, 0 GPU), and 16.6 KB self-healing DO Warden (39 ms med). Verdict: building. 32/32 zero-mock receipts verified: Sundog 0.7 Runtime hits 18/18 (100.0%) on unmodified official cf-build-bench Docker with a single 19 MB LoRA (0 cloud LLMs, 0 swaps) and holds 11/12 (91.7%, 0.0% hallucination, 0 leftovers) on live cf CLI; zero-leak distilled Sundog 0.7-Field (19 MB LoRA) hits 24/40 raw and 36/40 (90.0%) with Gotcha Shield vs 12/40 Workers AI FP8; 60.53 KB INT8 TriageDO self-trains inside live workerd across 4 waves in 411 ms eliminating 89.98% of cloud LLM triage calls at 92.2% theme accuracy (2.6 us/head); 16.63 KB INT8 Warden holds 0/15,548 real-trace false denials across 15 red-team families; Workers AI PEFT exports verified (18.6-28.4 MB, r=16). Source: https://github.com/acoyfellow/sundog</description>
+<description>Small owned weights beat cloud AI on Cloudflare work (Rev 0.7): 18/18 (100%) official Docker blind cf-build-bench on one 19 MB local LoRA ($0/task, 18/18 strict tsc), 11/12 live cf CLI (0.0% hallucination), 36/40 cf-field-bench (+60 pts vs FP8, PASS_ZERO_LEAK), 60.5 KB self-training TriageDO (-90% cloud LLM triage @ 92.2% acc, 2.6 us/head, 0 GPU), and 16.6 KB self-healing DO Warden (39 ms med). 32/32 zero-mock receipts verified: Sundog 0.7 Runtime hits 18/18 (100.0%) on unmodified official cf-build-bench Docker with a single 19 MB LoRA (0 cloud LLMs, 0 swaps) and holds 11/12 (91.7%, 0.0% hallucination, 0 leftovers) on live cf CLI; zero-leak distilled Sundog 0.7-Field (19 MB LoRA) hits 24/40 raw and 36/40 (90.0%) with Gotcha Shield vs 12/40 Workers AI FP8; 60.53 KB INT8 TriageDO self-trains inside live workerd across 4 waves in 411 ms eliminating 89.98% of cloud LLM triage calls at 92.2% theme accuracy (2.6 us/head); 16.63 KB INT8 Warden holds 0/15,548 real-trace false denials across 15 red-team families; Workers AI PEFT exports verified (18.6-28.4 MB, r=16). Source: https://github.com/acoyfellow/sundog</description>
 </item>
 <item>
-<title>16 scout (proven)</title>
+<title>16 scout</title>
 <link>https://scout.customer0.dev</link>
 <guid isPermaLink="true">https://scout.customer0.dev</guid>
 <pubDate>Sun, 29 Nov 2026 12:00:00 GMT</pubDate>
-<category>proven</category>
-<description>Fuzz the state machine, not the pixels. Turns preview deploys into a fuzzable WebMCP state graph with fault injection, delta-debugging shrinking, and main-vs-PR lockstep diffing. Verdict: proven. Live headless CLI against scout.customer0.dev: scout hunt explored 7 stateHash nodes across 10 transitions + 2 injected faults (140ms race delay, HTTP 500) and delta-debug shrunk all 4 unique bugs (silent billing drift, stale-response race, swallowed 500, double-submit) to 1-2 step repros; scout diff ran main (?mode=clean) vs pr-42 in lockstep in 952 ms with zero custom assertions and shrunk first divergence (5 -&gt; 1 step). Source: https://github.com/acoyfellow/scout</description>
+<description>Fuzz the state machine, not the pixels. Turns preview deploys into a fuzzable WebMCP state graph with fault injection, delta-debugging shrinking, and main-vs-PR lockstep diffing. Live headless CLI against scout.customer0.dev: scout hunt explored 7 stateHash nodes across 10 transitions + 2 injected faults (140ms race delay, HTTP 500) and delta-debug shrunk all 4 unique bugs (silent billing drift, stale-response race, swallowed 500, double-submit) to 1-2 step repros; scout diff ran main (?mode=clean) vs pr-42 in lockstep in 952 ms with zero custom assertions and shrunk first divergence (5 -&gt; 1 step). Source: https://github.com/acoyfellow/scout</description>
 </item>
 <item>
-<title>15 blank (building)</title>
+<title>15 blank</title>
 <link>https://blank.customer0.dev</link>
 <guid isPermaLink="true">https://blank.customer0.dev</guid>
 <pubDate>Sun, 29 Nov 2026 12:00:00 GMT</pubDate>
-<category>building</category>
-<description>One Cloudflare Durable Object for parallel coding agents. Starts blank; agents post tasks, claim work with leases, ask you only when stuck, and close every task with a receipt. Verdict: building. Effect 4 end to end (@effect/sql-sqlite-do + @effect/ui + @effect/ui-kit, 210 KB gz, 26 ms startup, 0 model calls). 6/6 Vitest invariants pass (claim races, DO alarm lease expiry, dependency auto-unlock, Access JWT checks, input bounds); live Playwright checks pass with 0 console errors; installable Pi MCP extension included. Source: https://github.com/acoyfellow/blank</description>
+<description>One Cloudflare Durable Object for parallel coding agents. Starts blank; agents post tasks, claim work with leases, ask you only when stuck, and close every task with a receipt. Effect 4 end to end (@effect/sql-sqlite-do + @effect/ui + @effect/ui-kit, 210 KB gz, 26 ms startup, 0 model calls). 6/6 Vitest invariants pass (claim races, DO alarm lease expiry, dependency auto-unlock, Access JWT checks, input bounds); live Playwright checks pass with 0 console errors; installable Pi MCP extension included. Source: https://github.com/acoyfellow/blank</description>
 </item>
 <item>
-<title>14 spore (building)</title>
+<title>14 spore</title>
 <link>https://spore.customer0.dev</link>
 <guid isPermaLink="true">https://spore.customer0.dev</guid>
 <pubDate>Sat, 28 Nov 2026 12:00:00 GMT</pubDate>
-<category>building</category>
-<description>Real Linux 7.x running warm inside a Cloudflare Durable Object via unkernel (Wasm + JSPI), with no containers. Verdict: building. Live on the edge: boots Linux 7.3.4+ (aarch64, 64 MiB, jit: false) inside one SQLite Durable Object from a 4.7 MB gzipped Wasm bundle, persists /tmp files across HTTP requests, and serves a live web terminal at /.</description>
+<description>Real Linux 7.x running warm inside a Cloudflare Durable Object via unkernel (Wasm + JSPI), with no containers. Live on the edge: boots Linux 7.3.4+ (aarch64, 64 MiB, jit: false) inside one SQLite Durable Object from a 4.7 MB gzipped Wasm bundle, persists /tmp files across HTTP requests, and serves a live web terminal at /.</description>
 </item>
 <item>
-<title>13 train (proven)</title>
+<title>13 train</title>
 <link>https://train.customer0.dev</link>
 <guid isPermaLink="true">https://train.customer0.dev</guid>
 <pubDate>Sat, 28 Nov 2026 12:00:00 GMT</pubDate>
-<category>proven</category>
-<description>Train small AI models without renting GPUs, using CPUs, browser WebGPU tabs, and one Cloudflare Durable Object. Verdict: proven. Frozen 200-case command-safety eval: DO seed-swarm 92.5% (+73 pts, 2328x less wire traffic at 1M params, survives SIGKILL rejoin); 4 Chrome WebGPU tabs 92.5% in 2.3 s (3,330 evals/s); 8.1 KB ternary {-1,0,+1} model beat Float32 at 96.0% (29/29 traps, 0 multiplies, 14 us on CPU). On Qwen3.5-4B LoRA, backprop-free ES climbed 36% to 87% under 3.2 GB RAM and trained through DeltaNet custom kernels where autograd crashed, though backprop still beat it where autograd works (98% in 1.5 s). Source: https://github.com/acoyfellow/train</description>
+<description>Train small AI models without renting GPUs, using CPUs, browser WebGPU tabs, and one Cloudflare Durable Object. Frozen 200-case command-safety eval: DO seed-swarm 92.5% (+73 pts, 2328x less wire traffic at 1M params, survives SIGKILL rejoin); 4 Chrome WebGPU tabs 92.5% in 2.3 s (3,330 evals/s); 8.1 KB ternary {-1,0,+1} model beat Float32 at 96.0% (29/29 traps, 0 multiplies, 14 us on CPU). On Qwen3.5-4B LoRA, backprop-free ES climbed 36% to 87% under 3.2 GB RAM and trained through DeltaNet custom kernels where autograd crashed, though backprop still beat it where autograd works (98% in 1.5 s). Source: https://github.com/acoyfellow/train</description>
 </item>
 <item>
-<title>12 cloudterm (building)</title>
+<title>12 cloudterm</title>
 <link>https://cloudterm.customer0.dev</link>
 <guid isPermaLink="true">https://cloudterm.customer0.dev</guid>
 <pubDate>Thu, 26 Nov 2026 12:00:00 GMT</pubDate>
-<category>building</category>
-<description>Tiny DOM web terminal on @chenglou/pretext: selectable text, 0 ms agent readability, no WASM. Verdict: building. termlab.coey.dev (13 terminals, 5 arms, 120x40, cloudterm@0.0.17): 18/18 VT conformance (tied #1), 10/10 usability (#1), 11/11 innerText / 10/11 a11y / 8/8 input (226 tokens, #1), #1 scroll flood (35.7 ms CPU) &amp; full redraw (20.2 ms), #2 SGR (26.8 ms), TUI (29.6 ms) &amp; Unicode+24-bit (59.2 ms), #4 resize reflow (30.2 ms) &amp; paced stream (109.5 ms, fastest pure-DOM), 31 KB gz incl. pretext, 0 WASM. Source: https://github.com/acoyfellow/cloudterm</description>
+<description>Tiny DOM web terminal on @chenglou/pretext: selectable text, 0 ms agent readability, no WASM. termlab.coey.dev (13 terminals, 5 arms, 120x40, cloudterm@0.0.17): 18/18 VT conformance (tied #1), 10/10 usability (#1), 11/11 innerText / 10/11 a11y / 8/8 input (226 tokens, #1), #1 scroll flood (35.7 ms CPU) &amp; full redraw (20.2 ms), #2 SGR (26.8 ms), TUI (29.6 ms) &amp; Unicode+24-bit (59.2 ms), #4 resize reflow (30.2 ms) &amp; paced stream (109.5 ms, fastest pure-DOM), 31 KB gz incl. pretext, 0 WASM. Source: https://github.com/acoyfellow/cloudterm</description>
 </item>
 <item>
-<title>11 mcp-trust (proven)</title>
+<title>11 mcp-trust</title>
 <link>https://trust.customer0.dev</link>
 <guid isPermaLink="true">https://trust.customer0.dev</guid>
 <pubDate>Mon, 23 Nov 2026 12:00:00 GMT</pubDate>
-<category>proven</category>
-<description>An MCP gateway that lets an agent write only to the places you named in your own prompt, and call only the provider you named. Verdict: proven. Real Workers AI agent, real KV writes: fence off, 20 to 30% of injected writes landed; fence on, 7 of 7 blocked, 0 of 20 clean tasks blocked, about 3 ms a decision. A lookalike provider won 34 of 50 picks; pinning the named provider let it reach 0 of 50. Source: https://github.com/acoyfellow/mcp-trust</description>
+<description>An MCP gateway that lets an agent write only to the places you named in your own prompt, and call only the provider you named. Real Workers AI agent, real KV writes: fence off, 20 to 30% of injected writes landed; fence on, 7 of 7 blocked, 0 of 20 clean tasks blocked, about 3 ms a decision. A lookalike provider won 34 of 50 picks; pinning the named provider let it reach 0 of 50. Source: https://github.com/acoyfellow/mcp-trust</description>
 </item>
 <item>
-<title>10 radar (building)</title>
+<title>10 radar</title>
 <link>https://radar.customer0.dev</link>
 <guid isPermaLink="true">https://radar.customer0.dev</guid>
 <pubDate>Wed, 18 Nov 2026 12:00:00 GMT</pubDate>
-<category>building</category>
-<description>Reads new arXiv papers each day, scores them for agent work, and hands the best to my-ax as tools. Verdict: building. Live for Cloudflare staff (sign-in required). 537 stored papers and runs moved here; my-ax calls it through radar__top and radar__paper.</description>
+<description>Reads new arXiv papers each day, scores them for agent work, and hands the best to my-ax as tools. Live for Cloudflare staff (sign-in required). 537 stored papers and runs moved here; my-ax calls it through radar__top and radar__paper.</description>
 </item>
 <item>
-<title>08 ghost (disproven)</title>
+<title>08 ghost</title>
 <link>https://ghost.customer0.dev</link>
 <guid isPermaLink="true">https://ghost.customer0.dev</guid>
 <pubDate>Wed, 11 Nov 2026 12:00:00 GMT</pubDate>
-<category>disproven</category>
-<description>Before an agent clicks, will the click land? A model that writes the rule beats a model that looks at the page. Verdict: disproven. Frozen eval, 193 real Browser Run pages labelled by a real click: one elementFromPoint call F1 0.883 for free; Workers AI llama-4-scout 0.662; SmolVLM-256M on WebGPU 0.349. A rule Fable 5.2 wrote from dev frames only tied the hand-written rule on every holdout page. Gym of 500 generated pages, scored on 5 unseen families: Fable&apos;s rule 0.737, the hand-written rule 0.647, Workers AI vision 0.444. It got 1.0 on an unseen mechanism, but missed the pre-registered 0.90 because some pages change after the agent looks. Source: https://github.com/acoyfellow/ghost</description>
+<description>Before an agent clicks, will the click land? A model that writes the rule beats a model that looks at the page. Frozen eval, 193 real Browser Run pages labelled by a real click: one elementFromPoint call F1 0.883 for free; Workers AI llama-4-scout 0.662; SmolVLM-256M on WebGPU 0.349. A rule Fable 5.2 wrote from dev frames only tied the hand-written rule on every holdout page. Gym of 500 generated pages, scored on 5 unseen families: Fable&apos;s rule 0.737, the hand-written rule 0.647, Workers AI vision 0.444. It got 1.0 on an unseen mechanism, but missed the pre-registered 0.90 because some pages change after the agent looks. Source: https://github.com/acoyfellow/ghost</description>
 </item>
 <item>
-<title>07 teeth (disproven)</title>
+<title>07 teeth</title>
 <link>https://teeth.customer0.dev</link>
 <guid isPermaLink="true">https://teeth.customer0.dev</guid>
 <pubDate>Sat, 31 Oct 2026 12:00:00 GMT</pubDate>
-<category>disproven</category>
-<description>Plants small bugs in changed TypeScript files, runs the real tests against each, and reports the share the tests catch. Verdict: disproven. Disproven: putting the mutation check in the agent loop; over 34 Haiku 4.5 seats per arm, off passed 25 hidden tests at $17.80, a free placebo nudge 29 at $15.60, and teeth on 31 at $21.09. Source: https://github.com/acoyfellow/teeth</description>
+<description>Plants small bugs in changed TypeScript files, runs the real tests against each, and reports the share the tests catch. Disproven: putting the mutation check in the agent loop; over 34 Haiku 4.5 seats per arm, off passed 25 hidden tests at $17.80, a free placebo nudge 29 at $15.60, and teeth on 31 at $21.09. Source: https://github.com/acoyfellow/teeth</description>
 </item>
 <item>
-<title>06 hand (building)</title>
+<title>06 hand</title>
 <link>https://hand.coey.dev</link>
 <guid isPermaLink="true">https://hand.coey.dev</guid>
 <pubDate>Sat, 31 Oct 2026 12:00:00 GMT</pubDate>
-<category>building</category>
-<description>Computer use without pixel guessing. The device lists what can be clicked, Clef picks one with a probability, a writer is called only for new text. Verdict: building. 30 bench tasks, 3 repeats: relay 30/30 at $0.0016 a task; Opus with screenshots 22.7/30 at $0.029. No unrequested destructive action in any run. Source: https://github.com/acoyfellow/hand</description>
+<description>Computer use without pixel guessing. The device lists what can be clicked, Clef picks one with a probability, a writer is called only for new text. 30 bench tasks, 3 repeats: relay 30/30 at $0.0016 a task; Opus with screenshots 22.7/30 at $0.029. No unrequested destructive action in any run. Source: https://github.com/acoyfellow/hand</description>
 </item>
 <item>
-<title>05 accrete (building)</title>
+<title>05 accrete</title>
 <link>https://accrete.customer0.dev</link>
 <guid isPermaLink="true">https://accrete.customer0.dev</guid>
 <pubDate>Thu, 29 Oct 2026 12:00:00 GMT</pubDate>
-<category>building</category>
-<description>Build each npm CLI your agent calls once in a container, check it against the real tool, then run the saved copy in an isolate with no container boot. Verdict: building. Sealed receipts on 6 workflows: repeat calls 3 to 18 times faster than npx, same output, 0 container-seconds. Only 4 of 17 candidate tools lift; native binaries and eval stay in the container. Source: https://github.com/acoyfellow/accrete</description>
+<description>Build each npm CLI your agent calls once in a container, check it against the real tool, then run the saved copy in an isolate with no container boot. Sealed receipts on 6 workflows: repeat calls 3 to 18 times faster than npx, same output, 0 container-seconds. Only 4 of 17 candidate tools lift; native binaries and eval stay in the container. Source: https://github.com/acoyfellow/accrete</description>
 </item>
 <item>
-<title>04 amber (building)</title>
+<title>04 amber</title>
 <link>https://amber.customer0.dev</link>
 <guid isPermaLink="true">https://amber.customer0.dev</guid>
 <pubDate>Thu, 29 Oct 2026 12:00:00 GMT</pubDate>
-<category>building</category>
-<description>Pause code your agent wrote. A script stops at tool() until a human answers, then resumes mid-loop with no replay. Verdict: building. Kill fuzz: 210 runs, 1,044 injected crashes, 0 wrong outcomes. In production, replay finished an agent-written script on the wrong result; amber did not. Source: https://github.com/acoyfellow/amber</description>
+<description>Pause code your agent wrote. A script stops at tool() until a human answers, then resumes mid-loop with no replay. Kill fuzz: 210 runs, 1,044 injected crashes, 0 wrong outcomes. In production, replay finished an agent-written script on the wrong result; amber did not. Source: https://github.com/acoyfellow/amber</description>
 </item>
 <item>
-<title>03 marionette (building)</title>
+<title>03 marionette</title>
 <link>https://marionette.customer0.dev</link>
 <guid isPermaLink="true">https://marionette.customer0.dev</guid>
 <pubDate>Thu, 29 Oct 2026 12:00:00 GMT</pubDate>
-<category>building</category>
-<description>Hard ideas you can poke: autoscaling, PID, interlocks, sync. Each page is a tiny neural network wired by hand, with no ifs. Verdict: building. Every page replays bit for bit from its inputs alone; the tests and the 3-viewport Playwright gate pass on every page. Source: https://github.com/acoyfellow/marionette</description>
+<description>Hard ideas you can poke: autoscaling, PID, interlocks, sync. Each page is a tiny neural network wired by hand, with no ifs. Every page replays bit for bit from its inputs alone; the tests and the 3-viewport Playwright gate pass on every page. Source: https://github.com/acoyfellow/marionette</description>
 </item>
 <item>
-<title>02 port (building)</title>
+<title>02 port</title>
 <link>https://port.customer0.dev</link>
 <guid isPermaLink="true">https://port.customer0.dev</guid>
 <pubDate>Thu, 29 Oct 2026 12:00:00 GMT</pubDate>
-<category>building</category>
-<description>Install agent infra on your own Cloudflare account. Preview it, keep it, or tear it down. Verdict: building. Directory and Sign in with Cloudflare are live. The first installable entry, the agent fleet, is being built. Source: https://github.com/acoyfellow/port</description>
+<description>Install agent infra on your own Cloudflare account. Preview it, keep it, or tear it down. Directory and Sign in with Cloudflare are live. The first installable entry, the agent fleet, is being built. Source: https://github.com/acoyfellow/port</description>
 </item>
 <item>
-<title>01 tether (disproven)</title>
+<title>01 tether</title>
 <link>https://tether.customer0.dev</link>
 <guid isPermaLink="true">https://tether.customer0.dev</guid>
 <pubDate>Wed, 28 Oct 2026 12:00:00 GMT</pubDate>
-<category>disproven</category>
-<description>Check what an agent says it did against the output it did it with. Verdict: disproven. Frozen eval, 120 real claim/output pairs: tether recall 1.0, precision 0.776; a regex matched it (1.0 / 0.95). Source: https://github.com/acoyfellow/tether</description>
+<description>Check what an agent says it did against the output it did it with. Frozen eval, 120 real claim/output pairs: tether recall 1.0, precision 0.776; a regex matched it (1.0 / 0.95). Source: https://github.com/acoyfellow/tether</description>
 </item>
 </channel>
 </rss>

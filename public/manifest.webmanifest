@@ -1,11 +1,11 @@
 {
- "name": "customer0 spikes",
+ "name": "customer0",
  "short_name": "customer0",
  "start_url": "/",
  "display": "standalone",
- "description": "Small public experiments on Cloudflare. Each one says if it worked.",
- "background_color": "#141416",
- "theme_color": "#141416",
+ "description": "Small experiments on Cloudflare. Use the platform first, hit every sharp edge, and ship what works.",
+ "background_color": "#0a0a0a",
+ "theme_color": "#0a0a0a",
  "icons": [
   {
    "src": "/brand/png/icon-192.png",

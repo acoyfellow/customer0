@@ -1,151 +1,673 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>customer0 brand</title>
-<meta name="description" content="customer0 brand: mark, icons, colour and type. The base other customer0 products build on.">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,300..700&family=Google+Sans+Code:wght@400;500&display=swap">
+<title>customer0 · brand system</title>
 <style>
-:root{--bg:#141416;--raise:#1f1f23;--line:#26262b;--text:#ececee;--dim:#9b9ba3;--faint:#62626a;--accent:#F38020;
---sans:"Google Sans Flex","Google Sans",system-ui,sans-serif;--mono:"Google Sans Code",ui-monospace,monospace}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:400 14px/1.5 var(--sans)}
-.wrap{max-width:1040px;margin:0 auto;padding:56px 28px 80px}
-header{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-bottom:40px;border-bottom:1px solid var(--line)}
-header p{margin:4px 0 0;color:var(--dim)}
-h1{font-size:20px;font-weight:600;margin:0}
-h2{font-size:16px;font-weight:600;margin:0 0 4px}
-section{padding:44px 0;border-bottom:1px solid var(--line)}
-.lede{color:var(--dim);margin:0 0 22px;max-width:62ch}
-.grid{display:grid;gap:16px}
-.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
-@media(max-width:760px){.g2,.g3,.g4{grid-template-columns:1fr 1fr}}
-.tile{border-radius:12px;padding:28px;display:grid;place-items:center;min-height:180px;position:relative;box-shadow:inset 0 0 0 1px var(--line)}
-.tile.paper{background:#fff;box-shadow:none}.tile.ink{background:#141416}.tile.raise{background:var(--raise)}.tile.accent{background:var(--accent)}
-.tile small{position:absolute;left:12px;bottom:10px;font:400 12px var(--mono);color:var(--faint)}
-.tile.paper small{color:#a1a1a6}.tile.accent small{color:#5a2a05}
-.tile img{max-width:100%}
-.sizes{display:flex;align-items:flex-end;gap:28px;flex-wrap:wrap}
-.sizes figure{margin:0;display:grid;gap:8px;justify-items:center}figcaption{font:400 12px var(--mono);color:var(--faint)}
-.sw{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
-.sw i{width:28px;height:28px;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(127,127,127,.25)}
-.sw b{font-weight:500}.sw code{color:var(--dim);font:400 12px var(--mono)}
-.type .row{display:grid;grid-template-columns:160px 1fr;gap:20px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
-.type .row>span{color:var(--faint);font:400 12px var(--mono)}
-.files{width:100%;border-collapse:collapse}.files td{padding:8px 0;border-bottom:1px solid var(--line);vertical-align:top}.files td:first-child{width:260px}
-.files a{color:var(--text);font:400 13px var(--mono)}
-.family{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.family .tile{min-height:150px;gap:10px}
-.family b{font-weight:500}
+@font-face {
+  font-family: "Obel Mono";
+  src: url("/fonts/ObelMono-VF.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  --bg: #ffffff;
+  --paper: #fafafa;
+  --raise: #f4f4f4;
+  --line: #e4e4e4;
+  --ink: #0a0a0a;
+  --text: #0a0a0a;
+  --dim: #5c5c5c;
+  --faint: #8f8f8f;
+  --accent: #0a0a0a;
+  --sans: "Obel Mono", ui-monospace, monospace;
+  --mono: "Obel Mono", ui-monospace, monospace;
+}
+html[data-theme="dark"] {
+  --bg: #0a0a0a;
+  --paper: #111111;
+  --raise: #161616;
+  --line: #262626;
+  --ink: #fafafa;
+  --text: #fafafa;
+  --dim: #a0a0a0;
+  --faint: #666666;
+  --accent: #fafafa;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 14.5px/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+.layout {
+  display: grid;
+  grid-template-columns: 204px minmax(0, 1fr);
+  max-width: 1180px;
+  margin: 0 auto;
+}
+.rail {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  padding: 28px 18px;
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 11.5px;
+}
+.rail-top { display: flex; flex-direction: column; gap: 22px; }
+.rail-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+  font-weight: 500;
+}
+.rail nav { display: flex; flex-direction: column; gap: 3px; }
+.rail nav a {
+  display: flex;
+  gap: 10px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  text-decoration: none;
+  color: var(--dim);
+}
+.rail nav a:hover { background: var(--raise); color: var(--text); }
+.rail nav a span { color: var(--faint); }
+.rail-foot { display: flex; flex-direction: column; gap: 8px; color: var(--faint); }
+.rail-foot a { color: var(--dim); text-decoration: none; }
+.rail-foot a:hover { text-decoration: underline; }
+
+.seg {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 2px;
+  background: var(--raise);
+  font-family: var(--mono);
+  font-size: 11px;
+}
+.seg button {
+  border: 0;
+  background: transparent;
+  color: var(--dim);
+  font: inherit;
+  padding: 4px 8px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.seg button.active {
+  background: var(--bg);
+  color: var(--text);
+}
+
+main { padding: 36px 40px 96px; min-width: 0; }
+section { padding: 44px 0; border-bottom: 1px solid var(--line); }
+section:first-child { padding-top: 0; }
+section:last-child { border-bottom: 0; }
+.meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font: 400 11px/1 var(--mono);
+  color: var(--faint);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+h1 { font-size: clamp(28px, 4vw, 42px); line-height: 1.08; letter-spacing: -0.025em; margin: 0 0 12px; font-weight: 600; }
+h2 { font-size: 18px; font-weight: 600; margin: 0 0 6px; letter-spacing: -0.015em; }
+.lede { color: var(--dim); margin: 0 0 24px; max-width: 64ch; }
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 28px;
+  align-items: center;
+}
+.frame {
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  overflow: hidden;
+}
+.frame svg { display: block; width: 100%; height: auto; }
+.principles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 26px;
+}
+.principles article {
+  padding: 16px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--raise);
+}
+.principles span { font: 500 11px/1 var(--mono); color: var(--accent); }
+.principles h3 { font-size: 14.5px; margin: 8px 0 4px; font-weight: 600; }
+.principles p { margin: 0; font-size: 13px; color: var(--dim); }
+
+.g2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.tile {
+  border-radius: 11px;
+  padding: 26px;
+  min-height: 156px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  border: 1px solid var(--line);
+}
+.tile.ink { background: #0a0a0a; color: #fafafa; }
+.tile.paper { background: #ffffff; color: #0a0a0a; }
+.tile.accent { background: #f4f4f4; color: #0a0a0a; border-style: dashed; }
+.tile.raise { background: var(--raise); }
+.tile small {
+  position: absolute;
+  left: 12px;
+  bottom: 9px;
+  font: 400 11px/1 var(--mono);
+  opacity: 0.6;
+}
+
+.family-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+  gap: 10px;
+}
+.fam {
+  padding: 14px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--raise);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+.fam b { font-size: 13px; font-weight: 500; }
+.fam code { font: 400 10.5px/1 var(--mono); color: var(--faint); }
+
+/* Live Plate Lab */
+.lab {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.lab-panel {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--raise);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+}
+.lab-panel label { display: flex; flex-direction: column; gap: 5px; color: var(--dim); }
+.lab-panel input[type="text"],
+.lab-panel select {
+  width: 100%;
+  padding: 7px 9px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+.lab-panel input[type="range"] { width: 100%; accent-color: var(--accent); }
+.lab-panel .btn-row { display: flex; gap: 8px; }
+.lab-panel button.action {
+  flex: 1;
+  padding: 7px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+.lab-panel button.action:hover { border-color: var(--dim); }
+.swatches-mini { display: flex; gap: 6px; flex-wrap: wrap; }
+.swatches-mini button {
+  width: 22px; height: 22px; border-radius: 99px; border: 2px solid transparent; cursor: pointer;
+}
+.swatches-mini button.active { border-color: var(--text); }
+
+/* Territories */
+.terr {
+  border-radius: 10px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.terr code { font: 500 10.5px/1 var(--mono); opacity: 0.72; }
+.terr h3 { margin: 0; font-size: 16px; font-weight: 600; }
+.terr p { margin: 0; font-size: 13px; opacity: 0.85; }
+
+/* Patterns */
+.pat-tile {
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+  background: var(--paper);
+}
+.pat-tile .pat-vis { height: 112px; width: 100%; }
+.pat-tile .pat-foot {
+  padding: 8px 11px;
+  border-top: 1px solid var(--line);
+  background: var(--raise);
+  display: flex;
+  justify-content: space-between;
+  font: 400 11px/1 var(--mono);
+  color: var(--dim);
+}
+
+/* Color swatches */
+.sw {
+  display: grid;
+  grid-template-columns: 30px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+}
+.sw i { width: 30px; height: 30px; border-radius: 6px; border: 1px solid rgba(127,127,127,0.25); }
+.sw b { font-weight: 500; }
+.sw span { color: var(--dim); font-weight: 400; }
+.sw code { font: 400 12px/1 var(--mono); color: var(--dim); }
+
+/* Type scale */
+.type-row {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 18px;
+  align-items: baseline;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+}
+.type-row > span { font: 400 11.5px/1 var(--mono); color: var(--faint); }
+
+/* Voice */
+.voice-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.voice-card {
+  padding: 16px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--raise);
+}
+.voice-card small { font: 500 10.5px/1 var(--mono); text-transform: uppercase; letter-spacing: 0.06em; }
+.voice-card p { margin: 8px 0 0; font-size: 13.5px; }
+
+@media (max-width: 920px) {
+  .layout { grid-template-columns: 1fr; }
+  .rail { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .rail nav { flex-direction: row; flex-wrap: wrap; }
+  main { padding: 24px 18px 64px; }
+  .hero-grid, .principles, .lab, .g3, .g4, .voice-pair { grid-template-columns: 1fr; }
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-  <div><h1>customer0 brand</h1><p>Mark, icons, colour and type. Generated by <code>brand/build.ts</code>. Products inherit this and change one colour.</p></div>
-  <img src="wordmark-dark.svg" alt="customer0" style="height:44px">
-</header>
+<div class="layout">
+  <aside class="rail">
+    <div class="rail-top">
+      <a class="rail-brand" href="/">
+        <span id="railMark"></span>
+        <span>customer0</span>
+      </a>
+      <nav>
+        <a href="#premise"><span>00</span>Premise</a>
+        <a href="#mark"><span>01</span>Mark</a>
+        <a href="#plates"><span>02</span>Hybrid Lab</a>
+        <a href="#territories"><span>03</span>Variance</a>
+        <a href="#patterns"><span>04</span>Patterns</a>
+        <a href="#colour"><span>05</span>Colour</a>
+        <a href="#type"><span>06</span>Type</a>
+        <a href="#voice"><span>07</span>Voice</a>
+        <a href="#in-use"><span>08</span>In use</a>
+      </nav>
+    </div>
+    <div class="rail-foot">
+      <div class="seg" role="group" aria-label="Theme">
+        <button type="button" data-theme-btn="dark" class="active">Night</button>
+        <button type="button" data-theme-btn="light">Paper</button>
+      </div>
+      <a href="/">← homepage preview</a>
+      <span>C0 · ATLAS 02</span>
+    </div>
+  </aside>
 
-<section>
-  <h2>Mark</h2>
-  <p class="lede">A ring with one gap, and a dot that has just left it. The ring is the 0 in customer0. The dot is the experiment going out. Same stroke, round ends.</p>
-  <div class="grid g3">
-    <div class="tile ink"><img src="mark-dark.svg" alt="" style="width:46%"><small>mark-dark.svg</small></div>
-    <div class="tile paper"><img src="mark.svg" alt="" style="width:46%"><small>mark.svg</small></div>
-    <div class="tile accent"><img src="mark-mono.svg" alt="" style="width:46%"><small>mark-mono.svg (currentColor)</small></div>
-  </div>
-</section>
+  <main>
+    <section id="premise">
+      <div class="meta"><span>CUSTOMER0 / BRAND SYSTEM</span><span>EVOLVED FROM /BRAND + ATLAS 02</span></div>
+      <div class="hero-grid">
+        <div>
+          <h1>One ring.<br>One escaping dot.</h1>
+          <p class="lede">
+            Public experiments on Cloudflare. Pure black and white, Obel Mono, and 1-bit hybrid plates where each project gets its own distinct visual grammar.
+          </p>
+        </div>
+        <div class="frame" id="constructionHero"></div>
+      </div>
+      <div class="principles">
+        <article>
+          <span>01 · MARK</span>
+          <h3>The dot goes out.</h3>
+          <p>The ring is the 0 in customer0. The dot leaving at -45° is the spike shipping into the world.</p>
+        </article>
+        <article>
+          <span>02 · HYBRID PLATES</span>
+          <h3>Model draws. Code frames.</h3>
+          <p>Flux-2 draws the 1-bit sculptural object; procedural SVG extracts its ink mask, rescreens halftone dots, and owns paper, polarity, ticks, and stamps.</p>
+        </article>
+        <article>
+          <span>03 · VARIANCE</span>
+          <h3>Same ink, different worlds.</h3>
+          <p>Never repeat the same centered dial. Every project picks its own composition, framing marks, and 1-bit screen (stipple, stochastic woodcut, or Swiss bars).</p>
+        </article>
+      </div>
+    </section>
 
-<section>
-  <h2>Wordmark</h2>
-  <p class="lede">The mark, then <b>customer0</b> in Google Sans Flex 500, slightly tightened. Below 120px wide, use the mark alone.</p>
-  <div class="grid g2">
-    <div class="tile ink"><img src="wordmark-dark.svg" alt="" style="width:80%"><small>wordmark-dark.svg</small></div>
-    <div class="tile paper"><img src="wordmark-light.svg" alt="" style="width:80%"><small>wordmark-light.svg</small></div>
-  </div>
-</section>
+    <section id="mark">
+      <div class="meta"><span>01 / MARK &amp; LOCKUPS</span><span>TAPERED ORBIT RING · ESCAPING DOT</span></div>
+      <h2>Mark</h2>
+      <p class="lede">A tapered open ring with one dot leaving at -45°. Works down to 16 px favicon and scales cleanly to drafting plates. Below 120 px wide, use the mark alone.</p>
+      <div class="g3" id="markTiles"></div>
+    </section>
 
-<section>
-  <h2>App icons</h2>
-  <p class="lede">The dark tile is the default. The maskable icon keeps the mark inside Android's safe zone. iOS rounds the square tile itself.</p>
-  <div class="grid g4">
-    <div class="tile raise"><img src="icon.svg" alt="" style="width:80%"><small>icon.svg</small></div>
-    <div class="tile raise"><img src="icon-light.svg" alt="" style="width:80%"><small>icon-light.svg</small></div>
-    <div class="tile raise"><img src="icon-maskable.svg" alt="" style="width:80%"><small>icon-maskable.svg</small></div>
-    <div class="tile raise"><img src="icon-apple.svg" alt="" style="width:80%"><small>icon-apple.svg</small></div>
-  </div>
-  <div class="sizes" style="margin-top:28px">
-    <figure><img src="png/icon-512.png" width="128" alt=""><figcaption>512</figcaption></figure>
-    <figure><img src="png/icon-192.png" width="72" alt=""><figcaption>192</figcaption></figure>
-    <figure><img src="png/apple-touch-icon.png" width="60" alt="" style="border-radius:22%"><figcaption>180 apple</figcaption></figure>
-    <figure><img src="png/maskable-192.png" width="60" alt="" style="border-radius:50%"><figcaption>maskable</figcaption></figure>
-    <figure><img src="png/favicon-32.png" width="32" alt=""><figcaption>32</figcaption></figure>
-    <figure><img src="png/favicon-16.png" width="16" alt=""><figcaption>16</figcaption></figure>
-  </div>
-</section>
+    <section id="plates">
+      <div class="meta"><span>02 / HYBRID MIX LAB</span><span>FLUX-2 1-BIT INK + PROCEDURAL DOTTED SVG</span></div>
+      <h2>Hybrid Plate Workbench</h2>
+      <p class="lede">No opaque JPEG boxes. Switch between Double-Pass (ink mask + halftone dots), 1-Bit Risograph, Pure Halftone Re-Screen, or Pure Procedural SVG — all rendered natively in <code>var(--ink)</code> on <code>var(--paper)</code>.</p>
+      <div class="lab">
+        <div class="lab-panel">
+          <label>
+            Mix engine
+            <select id="labMode">
+              <option value="double" selected>Double-Pass (Riso + Halftone)</option>
+              <option value="riso">1-Bit Risograph Ink Mask</option>
+              <option value="halftone">Halftone Stipple SVG Dots</option>
+              <option value="procedural">Pure Procedural SVG</option>
+            </select>
+          </label>
+          <label>
+            Spike preset
+            <select id="labPreset"></select>
+          </label>
+          <label>
+            Custom spike name
+            <input id="labName" type="text" value="sundog" maxlength="24">
+          </label>
+          <label>
+            Halftone pitch <span id="labPitchVal">6px</span>
+            <input id="labPitch" type="range" min="4" max="9" step="1" value="6">
+          </label>
+          <label>
+            Ink contrast <span id="labContrastVal">2.2</span>
+            <input id="labContrast" type="range" min="1.2" max="3.2" step="0.2" value="2.2">
+          </label>
+          <label>
+            Seed / stipple <span id="labSeedVal">0</span>
+            <input id="labSeed" type="range" min="0" max="9" step="1" value="0">
+          </label>
+          <div class="btn-row">
+            <button type="button" class="action" id="labDownload">Download SVG</button>
+            <button type="button" class="action" id="labCopy">Copy SVG</button>
+          </div>
+        </div>
+        <div class="frame" id="labStage"></div>
+      </div>
+      <div class="g3" id="mixTriptych" style="margin-top:18px"></div>
+    </section>
 
-<section>
-  <h2>Family</h2>
-  <p class="lede">Every product keeps the ink tile, the ring and the type. It changes only the dot's colour. That makes the set read as one maker at a glance.</p>
-  <svg width="0" height="0" style="position:absolute"><defs>
-    <path id="orbit-ring" d="M0 0"/><path id="orbit-dot" d="M0 0"/>
-  </defs></svg>
-  <div class="family">
-    <div class="tile ink" style="--accent:#F38020"><svg viewBox="0 0 160 144" width="64" aria-hidden="true"><use href="#orbit-ring" fill="#ececee"/><use href="#orbit-dot" fill="#F38020"/></svg><b>customer0</b><small>#F38020</small></div>
-    <div class="tile ink" style="--accent:#7C5CFF"><svg viewBox="0 0 160 144" width="64" aria-hidden="true"><use href="#orbit-ring" fill="#ececee"/><use href="#orbit-dot" fill="#7C5CFF"/></svg><b>port</b><small>#7C5CFF</small></div>
-    <div class="tile ink" style="--accent:#2EB67D"><svg viewBox="0 0 160 144" width="64" aria-hidden="true"><use href="#orbit-ring" fill="#ececee"/><use href="#orbit-dot" fill="#2EB67D"/></svg><b>tether</b><small>#2EB67D</small></div>
-    <div class="tile ink" style="--accent:#3B82F6"><svg viewBox="0 0 160 144" width="64" aria-hidden="true"><use href="#orbit-ring" fill="#ececee"/><use href="#orbit-dot" fill="#3B82F6"/></svg><b>next spike</b><small>#3B82F6</small></div>
-  </div>
-</section>
+    <section id="territories">
+      <div class="meta"><span>03 / VISUAL VARIANCE</span><span>THREE DISTINCT 1-BIT COMPOSITIONS</span></div>
+      <h2>Same Ink, Different Worlds</h2>
+      <p class="lede">The index shares pure black/white polarity and Obel Mono — never the same circular template. Each project chooses the composition and 1-bit screen that fits its mechanism.</p>
+      <div class="g3">
+        <div class="terr" style="background:#0a0a0a;color:#fafafa;border-color:#262626">
+          <code>01 · ELEVATION + STIPPLE</code>
+          <h3>Architectural Horizon</h3>
+          <p>Scale contrast, open sky, vertical margin ticks, hexagonal halftone dots (e.g. sundog).</p>
+        </div>
+        <div class="terr" style="background:#ffffff;color:#0a0a0a;border-color:#d4d4d4">
+          <code>02 · BOTANICAL + STOCHASTIC</code>
+          <h3>Field Woodcut</h3>
+          <p>Ernst Haeckel organic etching, corner L-brackets, jittered non-grid stipple (e.g. spore).</p>
+        </div>
+        <div class="terr" style="background:#f4f4f4;color:#0a0a0a;border:1px solid #d4d4d4">
+          <code>03 · SWISS + SCANLINE BARS</code>
+          <h3>Rectilinear Loom</h3>
+          <p>Hard 90° isometric geometry, bit-index rulers, square engraving bars, zero circles (e.g. bitproof).</p>
+        </div>
+      </div>
+    </section>
 
-<section>
-  <h2>Colour</h2>
-  <p class="lede">Ink and paper are fixed. The accent is Cloudflare orange for customer0 itself; a product swaps only the accent.</p>
-  <div class="sw"><i style="background:#141416"></i><b>Ink <span style="color:var(--dim);font-weight:400">· tile, dark background</span></b><code>#141416</code></div>
-  <div class="sw"><i style="background:#ffffff"></i><b>Paper <span style="color:var(--dim);font-weight:400">· light background</span></b><code>#ffffff</code></div>
-  <div class="sw"><i style="background:#F38020"></i><b>Accent <span style="color:var(--dim);font-weight:400">· the dot; links and focus</span></b><code>#F38020</code></div>
-  <div class="sw"><i style="background:#ececee"></i><b>Text on ink <span style="color:var(--dim);font-weight:400">· ring and body text on dark</span></b><code>#ececee</code></div>
-  <div class="sw"><i style="background:#18181b"></i><b>Text on paper <span style="color:var(--dim);font-weight:400">· ring and body text on light</span></b><code>#18181b</code></div>
-</section>
+    <section id="patterns">
+      <div class="meta"><span>04 / SURFACE PATTERNS</span><span>PURE INLINE SVG · 1-BIT MONOCHROME</span></div>
+      <h2>Dotted Textures</h2>
+      <p class="lede">Four pure black-and-white hairline patterns shared by the homepage plates, spike headers, and social cards.</p>
+      <div class="g4" id="patternGrid"></div>
+    </section>
 
-<section class="type">
-  <h2>Type</h2>
-  <p class="lede">Google Sans Flex for everything, Google Sans Code for code and numbers.</p>
-  <div class="row"><span>Heading 600</span><div style="font-size:28px;font-weight:600;letter-spacing:-.5px">Each one says if it worked</div></div>
-  <div class="row"><span>Body 400</span><div>Small public experiments on Cloudflare, with a frozen eval and an honest verdict.</div></div>
-  <div class="row"><span>Code</span><div style="font-family:var(--mono)">verdict: disproven · recall 1.0 · precision 0.776</div></div>
-</section>
+    <section id="colour">
+      <div class="meta"><span>05 / COLOUR &amp; POLARITY</span><span>STRICT BLACK &amp; WHITE</span></div>
+      <h2>Colour</h2>
+      <p class="lede">Pure black and white, inverted cleanly between Paper and Night. customer0 stays quiet so the experiments stand out.</p>
+      <div class="g2">
+        <div>
+          <div class="sw"><i style="background:#0a0a0a"></i><b>Black <span>· ink &amp; night ground</span></b><code>#0A0A0A</code></div>
+          <div class="sw"><i style="background:#161616"></i><b>Raise Dark <span>· night surface</span></b><code>#161616</code></div>
+          <div class="sw"><i style="background:#262626"></i><b>Rule Dark <span>· night hairline</span></b><code>#262626</code></div>
+          <div class="sw"><i style="background:#666666"></i><b>Faint <span>· stamps &amp; ticks</span></b><code>#666666</code></div>
+        </div>
+        <div>
+          <div class="sw"><i style="background:#ffffff"></i><b>White <span>· paper ground</span></b><code>#FFFFFF</code></div>
+          <div class="sw"><i style="background:#f4f4f4"></i><b>Raise Light <span>· light surface</span></b><code>#F4F4F4</code></div>
+          <div class="sw"><i style="background:#e4e4e4"></i><b>Rule Light <span>· light hairline</span></b><code>#E4E4E4</code></div>
+          <div class="sw"><i style="background:#fafafa"></i><b>Chalk <span>· night ink</span></b><code>#FAFAFA</code></div>
+        </div>
+      </div>
+    </section>
 
-<section>
-  <h2>Alternatives considered</h2>
-  <p class="lede">Kept here so the choice can be argued with.</p>
-  <div class="grid g3">
-    <div class="tile ink"><img src="alt-orbit.svg" alt="" style="width:40%"><small>orbit (chosen)</small></div>
-    <div class="tile ink"><img src="alt-pair.svg" alt="" style="width:60%"><small>c + 0</small></div>
-    <div class="tile ink"><img src="alt-notch.svg" alt="" style="width:40%"><small>notched 0</small></div>
-  </div>
-</section>
+    <section id="type">
+      <div class="meta"><span>06 / TYPOGRAPHY</span><span>OBEL MONO · VARIABLE · SIL OFL 1.1</span></div>
+      <h2>Type</h2>
+      <p class="lede">One self-hosted variable monospace face (<a href="https://typographic.systems/obel-mono" target="_blank" rel="noreferrer">Obel Mono</a>) for display, ledger copy, evidence numbers, and SVG plate stamps. Zero external font calls.</p>
+      <div class="type-row"><span>Display · 34/600</span><div style="font-size:32px;font-weight:600;letter-spacing:-0.03em;line-height:1.1">One ring. One dot.</div></div>
+      <div class="type-row"><span>Spike title · 15/600</span><div style="font-size:15px;font-weight:600">18 · bitproof — capability security in 8 bytes</div></div>
+      <div class="type-row"><span>Evidence · 13.5/400</span><div style="font-size:13.5px">Frozen eval, 193 real pages: one elementFromPoint call beat the vision model.</div></div>
+      <div class="type-row"><span>Plate stamp · 11/500</span><div style="font-size:11px;letter-spacing:0.06em;color:var(--dim)">PLATE 17 · 19MB LORA · 18/18 BLIND CF-BUILD-BENCH · $0/TASK</div></div>
+    </section>
 
-<section>
-  <h2>Files</h2>
-  <table class="files"><tr><td><a href="mark.svg">mark.svg</a></td><td></td></tr><tr><td><a href="mark-dark.svg">mark-dark.svg</a></td><td></td></tr><tr><td><a href="mark-mono.svg">mark-mono.svg</a></td><td></td></tr><tr><td><a href="wordmark-light.svg">wordmark-light.svg</a></td><td></td></tr><tr><td><a href="wordmark-dark.svg">wordmark-dark.svg</a></td><td></td></tr><tr><td><a href="icon.svg">icon.svg</a></td><td></td></tr><tr><td><a href="icon-light.svg">icon-light.svg</a></td><td></td></tr><tr><td><a href="icon-maskable.svg">icon-maskable.svg</a></td><td></td></tr><tr><td><a href="icon-apple.svg">icon-apple.svg</a></td><td></td></tr><tr><td><a href="favicon.svg">favicon.svg</a></td><td></td></tr><tr><td><a href="social.svg">social.svg</a></td><td></td></tr><tr><td><a href="alt-pair.svg">alt-pair.svg</a></td><td></td></tr><tr><td><a href="alt-notch.svg">alt-notch.svg</a></td><td></td></tr><tr><td><a href="alt-orbit.svg">alt-orbit.svg</a></td><td></td></tr>
-  <tr><td><a href="social.png">social.png</a></td><td>1200×630 link preview</td></tr>
-  <tr><td><a href="tokens.json">tokens.json</a></td><td>Colours, geometry and fonts as data</td></tr>
-  </table>
-</section>
+    <section id="voice">
+      <div class="meta"><span>07 / VOICE</span><span>PLAIN ENGLISH · NO HYPE</span></div>
+      <h2>Voice</h2>
+      <div class="voice-pair">
+        <div class="voice-card">
+          <small style="color:var(--text)">Do · Plain &amp; measured</small>
+          <p>"Block agent tool calls by capability, with 8 bytes of history per session. Deny rules proven with DPLL and compiled to WebAssembly."</p>
+        </div>
+        <div class="voice-card" style="border-style:dashed">
+          <small style="color:var(--faint)">Don't · Hype</small>
+          <p>"Next-generation autonomous AI security platform unleashing revolutionary zero-trust agentic guardrails at planetary scale."</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="in-use">
+      <div class="meta"><span>08 / IN USE</span><span>DOUBLE-PASS · RISO · HALFTONE ACROSS TOP 3</span></div>
+      <h2>In use</h2>
+      <p class="lede">The same 1-bit hybrid plate engine powers the homepage cards, OG social previews, and archive thumbnails — inverting natively between Paper and Night.</p>
+      <div class="g3" id="inUseGrid"></div>
+    </section>
+  </main>
 </div>
-<script>
-fetch('alt-orbit.svg').then((r) => r.text()).then((text) => {
-  const doc = new DOMParser().parseFromString(text, 'image/svg+xml');
-  const [ring, dot] = doc.querySelectorAll('path');
-  const box = doc.documentElement.getAttribute('viewBox');
-  document.getElementById('orbit-ring').setAttribute('d', ring.getAttribute('d'));
-  document.getElementById('orbit-dot').setAttribute('d', dot.getAttribute('d'));
-  for (const svg of document.querySelectorAll('.family svg')) svg.setAttribute('viewBox', box);
+
+<script type="module">
+import {
+  buildOrbitConstructionSvg,
+  orbitMarkSvg,
+} from "/js/plates.js";
+import { renderHybridPlateSvg } from "/js/mix-engine.js";
+
+const spikes = await (await fetch("/spikes.json")).json();
+
+document.getElementById("railMark").innerHTML = orbitMarkSvg("var(--ink)", "var(--ink)", 24);
+document.getElementById("constructionHero").innerHTML = buildOrbitConstructionSvg();
+
+document.getElementById("markTiles").innerHTML = `
+  <div class="tile ink">${orbitMarkSvg("#fafafa", "#fafafa", 86)}<small>mark-dark.svg · white on black</small></div>
+  <div class="tile paper">${orbitMarkSvg("#0a0a0a", "#0a0a0a", 86)}<small>mark-light.svg · black on white</small></div>
+  <div class="tile accent">${orbitMarkSvg("#0a0a0a", "#0a0a0a", 86)}<small>mark-mono.svg · 1-bit currentColor</small></div>
+`;
+
+const presetSel = document.getElementById("labPreset");
+presetSel.innerHTML = [...spikes].reverse().map((s) => `<option value="${s.name}">${String(s.n).padStart(2, "0")} · ${s.name}</option>`).join("");
+presetSel.value = "sundog";
+
+let lab = { mode: "double", name: "sundog", n: 17, verdict: "building", pitch: 6, contrast: 2.2, seedOffset: 0 };
+
+let lastSvg = "";
+let labSeq = 0;
+async function renderLab() {
+  const seq = ++labSeq;
+  document.getElementById("labPitchVal").textContent = `${lab.pitch}px`;
+  document.getElementById("labContrastVal").textContent = lab.contrast.toFixed(1);
+  document.getElementById("labSeedVal").textContent = String(lab.seedOffset);
+  const svg = await renderHybridPlateSvg(
+    { name: lab.name || "spike", n: lab.n, verdict: lab.verdict },
+    { mode: lab.mode, pitch: lab.pitch, contrast: lab.contrast, seedOffset: lab.seedOffset }
+  );
+  if (seq !== labSeq) return;
+  lastSvg = svg;
+  document.getElementById("labStage").innerHTML = lastSvg;
+}
+
+const sundog = spikes.find((s) => s.name === "sundog");
+const spore = spikes.find((s) => s.name === "spore");
+const bitproof = spikes.find((s) => s.name === "bitproof");
+
+async function renderMixShowcases() {
+  const [t1, t2, t3] = await Promise.all([
+    renderHybridPlateSvg(sundog, { mode: "riso", pitch: 6, contrast: 2.2 }),
+    renderHybridPlateSvg(sundog, { mode: "double", pitch: 6, contrast: 2.2 }),
+    renderHybridPlateSvg(sundog, { mode: "halftone", pitch: 6, contrast: 2.2 }),
+  ]);
+  document.getElementById("mixTriptych").innerHTML = [
+    ["01 · 1-Bit Risograph Ink Mask", t1],
+    ["02 · Double-Pass (Ink + Halftone)", t2],
+    ["03 · Pure Halftone SVG Dots", t3],
+  ].map(([cap, svg]) => `<div><div class="frame">${svg}</div><div style="margin-top:6px;font-size:11px;color:var(--dim)">${cap}</div></div>`).join("");
+
+  const [u1, u2, u3] = await Promise.all([
+    renderHybridPlateSvg(sundog, { mode: "double", pitch: 6, contrast: 2.2 }),
+    renderHybridPlateSvg(spore, { mode: "double", pitch: 6, contrast: 2.2 }),
+    renderHybridPlateSvg(bitproof, { mode: "double", pitch: 6, contrast: 2.2 }),
+  ]);
+  document.getElementById("inUseGrid").innerHTML = [
+    ["17 · sundog (Double-Pass)", u1],
+    ["14 · spore (Double-Pass)", u2],
+    ["18 · bitproof (Double-Pass)", u3],
+  ].map(([cap, svg]) => `<div><div class="frame">${svg}</div><div style="margin-top:6px;font-size:11px;color:var(--dim)">${cap}</div></div>`).join("");
+}
+
+document.getElementById("labMode").addEventListener("change", (e) => {
+  lab.mode = e.target.value;
+  void renderLab();
 });
+presetSel.addEventListener("change", () => {
+  const s = spikes.find((x) => x.name === presetSel.value);
+  if (!s) return;
+  lab.name = s.name;
+  lab.n = s.n;
+  lab.verdict = s.verdict;
+  document.getElementById("labName").value = s.name;
+  void renderLab();
+});
+document.getElementById("labName").addEventListener("input", (e) => {
+  lab.name = e.target.value.trim() || "spike";
+  void renderLab();
+});
+document.getElementById("labPitch").addEventListener("input", (e) => {
+  lab.pitch = parseInt(e.target.value, 10);
+  void renderLab();
+});
+document.getElementById("labContrast").addEventListener("input", (e) => {
+  lab.contrast = parseFloat(e.target.value);
+  void renderLab();
+});
+document.getElementById("labSeed").addEventListener("input", (e) => {
+  lab.seedOffset = parseInt(e.target.value, 10);
+  void renderLab();
+});
+document.getElementById("labCopy").addEventListener("click", async () => {
+  await navigator.clipboard?.writeText(lastSvg).catch(() => {});
+  const btn = document.getElementById("labCopy");
+  btn.textContent = "Copied";
+  setTimeout(() => { btn.textContent = "Copy SVG"; }, 1200);
+});
+document.getElementById("labDownload").addEventListener("click", () => {
+  const blob = new Blob([lastSvg], { type: "image/svg+xml" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `customer0-${lab.name}-${lab.mode}.svg`;
+  a.click();
+});
+
+document.getElementById("patternGrid").innerHTML = [
+  {
+    name: "Drafting Grid",
+    code: "16px · r=0.8",
+    svg: `<svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="p1" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="0.9" fill="var(--ink)" opacity="0.38"/></pattern></defs><rect width="100%" height="100%" fill="url(#p1)"/></svg>`,
+  },
+  {
+    name: "Orbit Stipple",
+    code: "radial · 24px",
+    svg: `<svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="p2" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="8" fill="none" stroke="var(--ink)" stroke-width="0.6" stroke-dasharray="1.5 3" opacity="0.35"/><circle cx="18" cy="6" r="1.8" fill="var(--ink)"/></pattern></defs><rect width="100%" height="100%" fill="url(#p2)"/></svg>`,
+  },
+  {
+    name: "45° Hairline Hatch",
+    code: "8px · 0.7px",
+    svg: `<svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="p3" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="var(--ink)" stroke-width="0.7" opacity="0.28"/></pattern></defs><rect width="100%" height="100%" fill="url(#p3)"/></svg>`,
+  },
+  {
+    name: "8-Bit Punch",
+    code: "14px · binary",
+    svg: `<svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="p4" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="2.6" fill="var(--ink)" opacity="0.88"/><circle cx="21" cy="7" r="2.4" fill="none" stroke="var(--ink)" stroke-width="0.8" opacity="0.45"/><circle cx="7" cy="21" r="1.1" fill="var(--ink)" opacity="0.3"/><circle cx="21" cy="21" r="2.6" fill="var(--ink)" opacity="0.88"/></pattern></defs><rect width="100%" height="100%" fill="url(#p4)"/></svg>`,
+  },
+].map((p) => `<div class="pat-tile"><div class="pat-vis">${p.svg}</div><div class="pat-foot"><span>${p.name}</span><span>${p.code}</span></div></div>`).join("");
+
+document.querySelectorAll("[data-theme-btn]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.documentElement.setAttribute("data-theme", btn.dataset.themeBtn);
+    document.querySelectorAll("[data-theme-btn]").forEach((b) => b.classList.toggle("active", b === btn));
+  });
+});
+
+void renderLab();
+void renderMixShowcases();
 </script>
 </body>
 </html>
