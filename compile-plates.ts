@@ -274,6 +274,243 @@ function vectorizeStipple(buf: Buffer, W: number, H: number, paper: number, cont
     .join("");
 }
 
+export async function compileAstronaut(root: string): Promise<string> {
+  const srcPath = join(root, "assets", "plates", "astronaut-peek.webp");
+  const platesOut = join(root, "public", "plates");
+  mkdirSync(platesOut, { recursive: true });
+
+  const W = 400;
+  const H = 362;
+  const { data } = await sharp(srcPath)
+    .resize(W, H, { fit: "fill" })
+    .ensureAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+
+  const alphaAt = (x: number, y: number) => {
+    if (x < 0 || y < 0 || x >= W || y >= H) return 0;
+    return data[(y * W + x) * 4 + 3] ?? 0;
+  };
+  const rgbAt = (x: number, y: number): [number, number, number] => {
+    const ix = Math.max(0, Math.min(W - 1, x));
+    const iy = Math.max(0, Math.min(H - 1, y));
+    const idx = (iy * W + ix) * 4;
+    return [data[idx] ?? 255, data[idx + 1] ?? 255, data[idx + 2] ?? 255];
+  };
+  const toneAt = (x: number, y: number) => {
+    const a = alphaAt(x, y);
+    if (a < 110) return 0;
+    const [r, g, b] = rgbAt(x, y);
+    const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+    const orange = Math.max(0, r - b) / 255;
+    const visorInk = orange > 0.32 ? Math.min(1, 0.35 + (1 - lum) * 0.75 + orange * 0.42) : 0;
+    const shadowInk = Math.max(0, (0.94 - lum) * 1.45);
+    return Math.min(1, Math.max(visorInk, shadowInk));
+  };
+
+  const bgSpans: string[] = [];
+  for (let y = 0; y < H; y += 2) {
+    let run = false;
+    let sx = 0;
+    for (let x = 0; x < W; x += 2) {
+      if (alphaAt(x, y) >= 120) {
+        if (!run) { run = true; sx = x; }
+      } else if (run) {
+        bgSpans.push(`M${sx} ${y}h${x - sx}v2.4h-${x - sx}Z`);
+        run = false;
+      }
+    }
+    if (run) bgSpans.push(`M${sx} ${y}h${W - sx}v2.4h-${W - sx}Z`);
+  }
+
+  const outlinePts: string[] = [];
+  for (let y = 1; y < H - 1; y += 2) {
+    for (let x = 1; x < W - 1; x += 2) {
+      const a = alphaAt(x, y);
+      if (a < 120) continue;
+      const border =
+        alphaAt(x - 2, y) < 120 ||
+        alphaAt(x + 2, y) < 120 ||
+        alphaAt(x, y - 2) < 120 ||
+        alphaAt(x, y + 2) < 120;
+      if (border) {
+        outlinePts.push(`M${x} ${y}h0.01`);
+        continue;
+      }
+      const t0 = toneAt(x, y);
+      const gx = Math.abs(toneAt(x + 2, y) - toneAt(x - 2, y));
+      const gy = Math.abs(toneAt(x, y + 2) - toneAt(x, y - 2));
+      if (gx + gy > 0.42 && t0 > 0.14) {
+        outlinePts.push(`M${x} ${y}h0.01`);
+      }
+    }
+  }
+
+  const tiers: string[][] = [[], [], []];
+  for (let y = 2; y < H - 1; y += 3) {
+    let curTier = -1;
+    let sx = 0;
+    const flush = (ex: number) => {
+      if (curTier >= 0 && ex > sx) tiers[curTier]?.push(`M${sx} ${y}H${ex}`);
+      curTier = -1;
+    };
+    for (let x = 2; x < W - 1; x += 2) {
+      const t = toneAt(x, y);
+      const tier = t > 0.74 ? 2 : t > 0.4 ? 1 : t > 0.14 ? 0 : -1;
+      if (tier !== curTier) {
+        flush(x);
+        if (tier >= 0) {
+          curTier = tier;
+          sx = x;
+        }
+      }
+    }
+    flush(W - 1);
+  }
+
+  const svg = [
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true">`,
+    `<path d="${bgSpans.join("")}" fill="var(--bg)"/>`,
+    tiers[0]?.length ? `<path d="${tiers[0].join("")}" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" opacity="0.4"/>` : "",
+    tiers[1]?.length ? `<path d="${tiers[1].join("")}" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" opacity="0.74"/>` : "",
+    tiers[2]?.length ? `<path d="${tiers[2].join("")}" fill="none" stroke="currentColor" stroke-width="2.65" stroke-linecap="round" opacity="0.96"/>` : "",
+    outlinePts.length ? `<path d="${outlinePts.join("")}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity="0.92"/>` : "",
+    `</svg>`,
+  ].join("");
+
+  writeFileSync(join(platesOut, "astronaut-peek.svg"), svg);
+  return svg;
+}
+
+export function buildAnimatedPlate(spike: Spike, slot: "feat" | "row"): string | null {
+  const W = 600;
+  const H = 400;
+  if (spike.name === "sundog") {
+    const id = `sd-${slot}`;
+    const frame = frameMarkup(W, H, `PLATE ${String(spike.n).padStart(2, "0")} · SUNDOG`, "19MB LoRA · ORBIT", "elevation");
+    const mark = `<g transform="translate(100 80) scale(2)">
+      <defs>
+        <radialGradient id="${id}-glow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="currentColor" stop-opacity="0.22"/>
+          <stop offset="65%" stop-color="currentColor" stop-opacity="0.06"/>
+          <stop offset="100%" stop-color="currentColor" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="${id}-orb" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="currentColor" stop-opacity="0.32"/>
+          <stop offset="100%" stop-color="currentColor" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <g opacity="0.28">
+        <ellipse cx="100" cy="60" rx="64" ry="20" fill="none" stroke="currentColor" stroke-width="0.9" stroke-dasharray="2.5 4" transform="rotate(-14 100 60)"/>
+        <ellipse cx="100" cy="60" rx="62" ry="18" fill="none" stroke="currentColor" stroke-width="0.9" stroke-dasharray="2.5 4" transform="rotate(15 100 60)"/>
+      </g>
+      <g transform="translate(100, 60) rotate(-14)">
+        <g>
+          <animateMotion dur="5.8s" begin="0s" repeatCount="indefinite" path="M -64 0 A 64 20 0 1 0 64 0 A 64 20 0 1 0 -64 0"/>
+          <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.499;0.5;0.999;1" calcMode="discrete" dur="5.8s" begin="0s" repeatCount="indefinite"/>
+          <g>
+            <animateTransform attributeName="transform" type="scale" values="0.94;1.30;0.94;0.58;0.94" keyTimes="0;0.25;0.5;0.75;1" dur="5.8s" begin="0s" repeatCount="indefinite"/>
+            <circle cx="0" cy="0" r="18" fill="url(#${id}-orb)" opacity="0.32"/>
+            <rect x="-10.5" y="-10.5" width="21" height="21" rx="7.5" fill="currentColor">
+              <animate attributeName="opacity" values="0.86;0.86;0.76;0.44;0.86" keyTimes="0;0.25;0.5;0.75;1" dur="5.8s" begin="0s" repeatCount="indefinite"/>
+            </rect>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(100, 60) rotate(15)">
+        <g>
+          <animateMotion dur="7.1s" begin="-3.55s" repeatCount="indefinite" path="M -62 0 A 62 18 0 1 0 62 0 A 62 18 0 1 0 -62 0"/>
+          <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.499;0.5;0.999;1" calcMode="discrete" dur="7.1s" begin="-3.55s" repeatCount="indefinite"/>
+          <g>
+            <animateTransform attributeName="transform" type="scale" values="0.94;1.30;0.94;0.58;0.94" keyTimes="0;0.25;0.5;0.75;1" dur="7.1s" begin="-3.55s" repeatCount="indefinite"/>
+            <circle cx="0" cy="0" r="18" fill="url(#${id}-orb)" opacity="0.32"/>
+            <rect x="-10.5" y="-10.5" width="21" height="21" rx="7.5" fill="currentColor">
+              <animate attributeName="opacity" values="0.86;0.86;0.76;0.44;0.86" keyTimes="0;0.25;0.5;0.75;1" dur="7.1s" begin="-3.55s" repeatCount="indefinite"/>
+            </rect>
+          </g>
+        </g>
+      </g>
+      <circle cx="100" cy="60" r="46" fill="url(#${id}-glow)">
+        <animate attributeName="r" values="42;50;44;48;42" dur="6.4s" repeatCount="indefinite"/>
+      </circle>
+      <g>
+        <rect x="76" y="36" width="48" height="48" rx="10.5" fill="currentColor"/>
+        <rect x="81" y="40" width="22" height="8" rx="4" fill="var(--bg)" opacity="0.22"/>
+      </g>
+      <g transform="translate(100, 60) rotate(-14)">
+        <g>
+          <animateMotion dur="5.8s" begin="0s" repeatCount="indefinite" path="M -64 0 A 64 20 0 1 0 64 0 A 64 20 0 1 0 -64 0"/>
+          <animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.499;0.5;0.999;1" calcMode="discrete" dur="5.8s" begin="0s" repeatCount="indefinite"/>
+          <g>
+            <animateTransform attributeName="transform" type="scale" values="0.94;1.30;0.94;0.58;0.94" keyTimes="0;0.25;0.5;0.75;1" dur="5.8s" begin="0s" repeatCount="indefinite"/>
+            <circle cx="0" cy="0" r="18" fill="url(#${id}-orb)" opacity="0.82"/>
+            <rect x="-10.5" y="-10.5" width="21" height="21" rx="7.5" fill="currentColor">
+              <animate attributeName="opacity" values="0.94;1;0.94;0.72;0.94" keyTimes="0;0.25;0.5;0.75;1" dur="5.8s" begin="0s" repeatCount="indefinite"/>
+            </rect>
+            <rect x="-6.5" y="-7.5" width="7" height="4.5" rx="2.2" fill="var(--bg)" opacity="0.34"/>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(100, 60) rotate(15)">
+        <g>
+          <animateMotion dur="7.1s" begin="-3.55s" repeatCount="indefinite" path="M -62 0 A 62 18 0 1 0 62 0 A 62 18 0 1 0 -62 0"/>
+          <animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.499;0.5;0.999;1" calcMode="discrete" dur="7.1s" begin="-3.55s" repeatCount="indefinite"/>
+          <g>
+            <animateTransform attributeName="transform" type="scale" values="0.94;1.30;0.94;0.58;0.94" keyTimes="0;0.25;0.5;0.75;1" dur="7.1s" begin="-3.55s" repeatCount="indefinite"/>
+            <circle cx="0" cy="0" r="18" fill="url(#${id}-orb)" opacity="0.82"/>
+            <rect x="-10.5" y="-10.5" width="21" height="21" rx="7.5" fill="currentColor">
+              <animate attributeName="opacity" values="0.94;1;0.94;0.72;0.94" keyTimes="0;0.25;0.5;0.75;1" dur="7.1s" begin="-3.55s" repeatCount="indefinite"/>
+            </rect>
+            <rect x="-6.5" y="-7.5" width="7" height="4.5" rx="2.2" fill="var(--bg)" opacity="0.34"/>
+          </g>
+        </g>
+      </g>
+    </g>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="sundog animated mark">${frame}${mark}</svg>`;
+  }
+
+  if (spike.name === "spore") {
+    const maskId = `sf-mask-${slot}`;
+    const frame = frameMarkup(W, H, `PLATE ${String(spike.n).padStart(2, "0")} · SPORE`, "LINUX 7.X · LIVING", "botanical");
+    const mark = `<g transform="translate(188 88) scale(3.5)">
+      <defs>
+        <mask id="${maskId}">
+          <rect x="0" y="0" width="64" height="64" fill="white"/>
+          <circle data-facemask="1" cx="41.5" cy="23.5" r="19.5" fill="black"/>
+        </mask>
+      </defs>
+      <g data-face-body="1">
+        <circle cx="32" cy="32" r="25" fill="currentColor" mask="url(#${maskId})"/>
+        <g data-face-eyes="1">
+          <ellipse data-e1="1" cx="38.2" cy="23.8" rx="3.1" ry="3.1" fill="currentColor"/>
+          <ellipse data-e2="1" cx="47.4" cy="28.4" rx="2.5" ry="2.5" fill="currentColor" opacity="0.82"/>
+          <ellipse data-e3="1" cx="45.2" cy="16.4" rx="1.5" ry="1.5" fill="currentColor" opacity="0.58"/>
+        </g>
+      </g>
+    </g>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" data-spore-face="${slot}" role="img" aria-label="spore animated mark">${frame}${mark}</svg>`;
+  }
+
+  if (spike.name === "hand") {
+    const frame = frameMarkup(W, H, `PLATE ${String(spike.n).padStart(2, "0")} · HAND`, "DOM · CLEF · LIVE", "botanical");
+    const ssrHand = [
+      `<g data-hand-tilt="1" transform="rotate(0 48 56)">`,
+      `<g data-hand-strokes="1" fill="none" stroke="currentColor" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">`,
+      `<path data-h-palm="1" d="M22 42V60A26 26 0 0 0 74 60V30"/>`,
+      `<path data-h-f0="1" d="M35 54V31.68"/>`,
+      `<path data-h-f1="1" d="M48 54V24"/>`,
+      `<path data-h-f2="1" d="M61 54V31.68"/>`,
+      `</g>`,
+      `<circle data-h-dot="1" cx="82.1" cy="14.1" r="5.5" fill="currentColor"/>`,
+      `</g>`,
+    ].join("");
+    const mark = `<g transform="translate(206 108) scale(1.92)" data-hand-body="1">${ssrHand}</g>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" data-hand-mark="${slot}" role="img" aria-label="hand animated mark">${frame}${mark}</svg>`;
+  }
+
+  return null;
+}
+
 export async function compileAllPlates(root: string): Promise<Map<string, string>> {
   const spikes: Spike[] = JSON.parse(readFileSync(join(root, "spikes.json"), "utf8"));
   const platesIn = join(root, "assets", "plates");

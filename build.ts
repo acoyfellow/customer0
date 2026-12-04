@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { compileAllPlates } from "./compile-plates";
+import { buildAnimatedPlate, compileAllPlates, compileAstronaut } from "./compile-plates";
 
 type Spike = {
   n: number;
@@ -33,21 +33,55 @@ const ORBIT_DOT_D =
 const SUN_ICON = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>`;
 const MOON_ICON = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`;
 
+const CF_PATH_RIGHT =
+  "M275.125 68.25C311.507 68.25 341 97.9335 341 134.55C341 141.077 340.063 147.385 338.317 153.343C337.848 154.943 336.363 156 334.706 156H243.056C241.697 156 240.76 154.628 241.247 153.351L242.999 148.76C248.595 134.03 264.56 121.963 279.331 121.256L307.33 119.813C308.826 119.736 310 118.492 310 116.985C310 115.485 308.838 114.245 307.351 114.157L281.059 112.601C266.924 111.877 260.018 99.2932 263.82 86.179L268.195 71.0866C268.64 69.5514 269.971 68.4343 271.557 68.3476C272.738 68.2831 273.928 68.25 275.125 68.25Z";
+const CF_PATH_LEFT =
+  "M184.062 0C222 0 253.868 26.1297 262.882 61.4824C263.26 62.967 263.142 64.5333 262.601 65.9662L255.383 85.0897C249.787 99.8196 235.406 112.593 219.134 112.593L93.7928 114.043C92.2801 114.061 91.063 115.3 91.0625 116.823C91.0625 118.344 92.2776 119.585 93.789 119.605L217.365 121.248C231.531 121.248 238.406 134.556 234.606 147.671L233.011 153.189C232.53 154.855 231.014 156 229.291 156H3.90889C1.98075 156 0.330745 154.574 0.17634 152.64C0.0594555 151.175 0 149.695 0 148.2C0 119.723 21.6617 96.3403 49.306 93.8266C48.7387 91.2419 48.4375 88.5564 48.4375 85.8C48.4375 65.3379 64.919 48.75 85.25 48.75C93.3413 48.75 100.822 51.3789 106.897 55.8321C117.716 23.3806 148.176 0 184.062 0Z";
+
+const CF_LOGO = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 341 156" width="48" height="22" role="img" aria-label="Cloudflare" class="cf-mark"><path d="${CF_PATH_RIGHT}" fill="currentColor" opacity="0.52"/><path d="${CF_PATH_LEFT}" fill="currentColor"/></svg>`;
+
+const DRAGON_BODY: ReadonlyArray<readonly [number, number]> = [
+  [28, 0], [30, 0], [26, 2], [28, 2], [30, 2], [32, 2], [24, 4], [26, 4], [28, 4], [30, 4], [32, 4], [34, 4],
+  [0, 6], [22, 6], [24, 6], [26, 6], [28, 6], [30, 6], [0, 8], [2, 8], [20, 8], [22, 8], [24, 8], [26, 8],
+  [2, 10], [4, 10], [10, 10], [12, 10], [14, 10], [16, 10], [18, 10], [20, 10], [22, 10], [24, 10],
+  [4, 12], [6, 12], [8, 12], [10, 12], [12, 12], [14, 12], [16, 12], [18, 12], [20, 12], [22, 12], [24, 12],
+  [6, 14], [8, 14], [10, 14], [12, 14], [14, 14], [16, 14], [18, 14], [20, 14], [22, 14],
+  [8, 16], [10, 16], [18, 16], [20, 16], [8, 18], [18, 18],
+];
+const WING_UP: ReadonlyArray<readonly [number, number]> = [
+  [12, 2], [14, 2], [14, 4], [16, 4], [18, 4], [16, 6], [18, 6], [20, 6], [22, 6], [18, 8], [20, 8], [22, 8], [24, 8],
+];
+const WING_DOWN: ReadonlyArray<readonly [number, number]> = [
+  [18, 6], [20, 6], [22, 6], [24, 6], [16, 8], [18, 8], [20, 8], [22, 8], [14, 10], [16, 10], [18, 10], [12, 12], [14, 12],
+];
+const BELLY: ReadonlyArray<readonly [number, number]> = [
+  [12, 12], [14, 12], [16, 12], [18, 12], [20, 12], [22, 12], [14, 14], [16, 14], [18, 14], [20, 14],
+];
+const FIRE: ReadonlyArray<readonly [number, number, string]> = [
+  [36, 4, "f1 hot"], [40, 2, "f2"], [40, 6, "f2"], [44, 0, "f3 hot"], [44, 4, "f3"], [46, 8, "f3"],
+  [50, 2, "f4 hot"], [52, 6, "f4"], [56, 4, "f4"],
+];
+const pxRect = (x: number, y: number, cls?: string) =>
+  `<rect x="${x}" y="${y}" width="2" height="2"${cls ? ` class="${cls}"` : ""}/>`;
+
+const DRAGON_SVG = `<span class="dragon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 20" width="64" height="20" shape-rendering="crispEdges">${DRAGON_BODY.map(([x, y]) => pxRect(x, y)).join("")}<g class="wing-up">${WING_UP.map(([x, y]) => pxRect(x, y)).join("")}</g><g class="wing-down">${WING_DOWN.map(([x, y]) => pxRect(x, y)).join("")}</g><g class="belly">${BELLY.map(([x, y]) => pxRect(x, y)).join("")}</g>${pxRect(30, 2, "eye")}<g class="fire">${FIRE.map(([x, y, cls]) => pxRect(x, y, cls)).join("")}</g></svg></span>`;
+
 rmSync(join(out, "plates"), { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 const compiledPlates = await compileAllPlates(root);
+const astronautSvg = await compileAstronaut(root);
 cpSync(join(root, "assets", "fonts"), join(out, "fonts"), { recursive: true });
 cpSync(join(root, "assets", "js"), join(out, "js"), { recursive: true });
 cpSync(join(root, "assets", "plates"), join(out, "plates", "src"), { recursive: true });
 
 const ordered = [...spikes].reverse();
-const top3Names = ["sundog", "spore", "bitproof"];
+const top3Names = ["sundog", "spore", "hand"];
 const featured = top3Names.map((name) => spikes.find((s) => s.name === name)).filter((s): s is Spike => Boolean(s));
 
-const plateOf = (name: string) => compiledPlates.get(name) ?? "";
+const plateOf = (s: Spike, slot: "feat" | "row") => buildAnimatedPlate(s, slot) ?? compiledPlates.get(s.name) ?? "";
 
 const ssrFeaturedCard = (s: Spike) => `<a class="feat-card" href="${escape(s.url)}" target="_blank" rel="noreferrer">
-  <div class="plate">${plateOf(s.name)}</div>
+  <div class="plate">${plateOf(s, "feat")}</div>
   <div class="feat-head">
     <h2 class="feat-title"><span class="num">${String(s.n).padStart(2, "0")}</span><span class="nm">${escape(s.name)}</span></h2>
     <span class="num">${escape(s.shipped)}</span>
@@ -56,7 +90,7 @@ const ssrFeaturedCard = (s: Spike) => `<a class="feat-card" href="${escape(s.url
 </a>`;
 
 const ssrLedgerRow = (s: Spike) => `<li>
-  <a class="thumb" href="${escape(s.url)}" target="_blank" rel="noreferrer">${plateOf(s.name)}</a>
+  <a class="thumb" href="${escape(s.url)}" target="_blank" rel="noreferrer">${plateOf(s, "row")}</a>
   <div>
     <div class="row-top">
       <h2><span class="num">${String(s.n).padStart(2, "0")}</span><a href="${escape(s.url)}" target="_blank" rel="noreferrer">${escape(s.name)}</a></h2>
@@ -315,18 +349,132 @@ ol.ledger { list-style: none; padding: 0; margin: 0; }
 .links a { color: var(--dim); text-decoration: none; }
 .links a:hover { text-decoration: underline; }
 footer {
-  margin-top: 36px;
-  padding-top: 18px;
+  position: relative;
+  margin-top: 156px;
+  padding-top: 22px;
   border-top: 1px solid var(--line);
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 16px 24px;
   font: 400 12px/1.5 var(--mono);
   color: var(--faint);
 }
 footer a { color: var(--dim); text-decoration: none; }
 footer a:hover { text-decoration: underline; }
+.peek {
+  pointer-events: none;
+  position: absolute;
+  bottom: 100%;
+  left: 16px;
+  width: min(152px, 34vw);
+  height: 138px;
+  overflow: hidden;
+  color: var(--ink);
+}
+.peek .astronaut {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  display: block;
+  transform: translateY(calc((1 - var(--peek, 0)) * 100%)) rotate(calc((1 - var(--peek, 0)) * -10deg));
+  transform-origin: 50% 100%;
+}
+.peek .astronaut svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.footer-dragons {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 520px;
+}
+.footer-dragons p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--dim);
+}
+.footer-dragons strong {
+  font-weight: 600;
+  color: var(--text);
+}
+.cf-mark {
+  display: block;
+  flex: none;
+  color: var(--ink);
+}
+.dragon {
+  display: inline-block;
+  width: 64px;
+  height: 20px;
+  margin-left: 6px;
+  vertical-align: -5px;
+  color: var(--ink);
+}
+.dragon svg {
+  display: block;
+  width: 64px;
+  height: 20px;
+  fill: currentColor;
+}
+.dragon .wing-up { animation: 2.4s step-end infinite wing-up; }
+.dragon .wing-down { animation: 2.4s step-end infinite wing-down; }
+.dragon .belly { fill: var(--bg); opacity: 0; animation: 2.4s step-end infinite inhale; }
+.dragon .eye { fill: var(--bg); }
+.dragon .fire rect { fill: currentColor; opacity: 0; }
+.dragon .fire .hot { opacity: 0; }
+.dragon .fire .f1 { animation: 2.4s step-end infinite fire1; }
+.dragon .fire .f2 { animation: 2.4s step-end infinite fire2; }
+.dragon .fire .f3 { animation: 2.4s step-end infinite fire3; }
+.dragon .fire .f4 { animation: 2.4s step-end infinite fire4; }
+.footer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+@keyframes wing-up {
+  0%, 25%, 50%, 75% { opacity: 1; }
+  12.5%, 37.5%, 62.5%, 87.5% { opacity: 0; }
+}
+@keyframes wing-down {
+  0%, 25%, 50%, 75% { opacity: 0; }
+  12.5%, 37.5%, 62.5%, 87.5% { opacity: 1; }
+}
+@keyframes inhale {
+  0%, 40%, 75%, 100% { opacity: 0; }
+  45%, 70% { opacity: 0.72; }
+}
+@keyframes fire1 {
+  0%, 50% { opacity: 0; }
+  52%, 82% { opacity: 0.95; }
+  84%, 100% { opacity: 0; }
+}
+@keyframes fire2 {
+  0%, 54% { opacity: 0; }
+  56%, 80% { opacity: 0.75; }
+  82%, 100% { opacity: 0; }
+}
+@keyframes fire3 {
+  0%, 58% { opacity: 0; }
+  60%, 78% { opacity: 0.58; }
+  80%, 100% { opacity: 0; }
+}
+@keyframes fire4 {
+  0%, 62% { opacity: 0; }
+  64%, 74% { opacity: 0.36; }
+  76%, 100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .peek .astronaut { transform: none; animation: none; }
+  .dragon .wing-up, .dragon .wing-down, .dragon .belly, .dragon .fire rect { animation: none; }
+}
 a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 @media (max-width: 780px) {
   header { flex-wrap: wrap; }
@@ -371,10 +519,20 @@ ${ordered.map(ssrLedgerRow).join("\n")}
   </ol>
 
   <footer>
-    <span>customer0.dev</span>
-    <span><a href="/spikes.json">spikes.json</a> · <a href="/rss.xml">rss</a> · <a href="/llms.txt">llms.txt</a></span>
+    <div class="peek" aria-hidden="true">
+      <div class="astronaut">${astronautSvg}</div>
+    </div>
+    <div class="footer-dragons">
+      ${CF_LOGO}
+      <p><strong>OSS experiments, not officially endorsed by Cloudflare.</strong> Here be dragons.${DRAGON_SVG}</p>
+    </div>
+    <div class="footer-meta">
+      <a href="https://x.com/acoyfellow" target="_blank" rel="noreferrer">@acoyfellow</a> · <a href="/spikes.json">spikes.json</a> · <a href="/rss.xml">rss</a> · <a href="/llms.txt">llms.txt</a>
+    </div>
   </footer>
 </div>
+
+<script type="module" src="/js/live-marks.js"></script>
 
 <script>
 const syncThemeButtons = () => {
