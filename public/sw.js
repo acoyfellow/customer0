@@ -1,4 +1,4 @@
-const CACHE = "c0-9be4bc5a99e6";
+const CACHE = "c0-728743127472";
 const FILES = [
   "/",
   "/llms.txt",
@@ -6,11 +6,6 @@ const FILES = [
   "/spikes.json",
   "/manifest.webmanifest",
   "/fonts/ObelMono-VF.woff2",
-  "/js/plates.js",
-  "/js/mix-engine.js",
-  "/plates/flux2-v2-sundog.jpg",
-  "/plates/flux2-v2-spore.jpg",
-  "/plates/flux2-v2-bitproof.jpg",
   "/brand/mark.svg",
   "/brand/mark-dark.svg",
   "/brand/favicon.svg",

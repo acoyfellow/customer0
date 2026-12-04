@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
-import { cpSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { compileAllPlates } from "./compile-plates";
 
 type Spike = {
   n: number;
@@ -29,12 +30,24 @@ const ORBIT_RING_D =
 const ORBIT_DOT_D =
   "M121.39 10.01 a12.6 12.6 0 1 0 25.2 0 a12.6 12.6 0 1 0 -25.2 0 Z";
 
+const SUN_ICON = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>`;
+const MOON_ICON = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`;
+
+rmSync(join(out, "plates"), { recursive: true, force: true });
+mkdirSync(out, { recursive: true });
+const compiledPlates = await compileAllPlates(root);
+cpSync(join(root, "assets", "fonts"), join(out, "fonts"), { recursive: true });
+cpSync(join(root, "assets", "js"), join(out, "js"), { recursive: true });
+cpSync(join(root, "assets", "plates"), join(out, "plates", "src"), { recursive: true });
+
 const ordered = [...spikes].reverse();
 const top3Names = ["sundog", "spore", "bitproof"];
 const featured = top3Names.map((name) => spikes.find((s) => s.name === name)).filter((s): s is Spike => Boolean(s));
 
+const plateOf = (name: string) => compiledPlates.get(name) ?? "";
+
 const ssrFeaturedCard = (s: Spike) => `<a class="feat-card" href="${escape(s.url)}" target="_blank" rel="noreferrer">
-  <div class="plate" data-plate-name="${escape(s.name)}"></div>
+  <div class="plate">${plateOf(s.name)}</div>
   <div class="feat-head">
     <h2 class="feat-title"><span class="num">${String(s.n).padStart(2, "0")}</span><span class="nm">${escape(s.name)}</span></h2>
     <span class="num">${escape(s.shipped)}</span>
@@ -43,7 +56,7 @@ const ssrFeaturedCard = (s: Spike) => `<a class="feat-card" href="${escape(s.url
 </a>`;
 
 const ssrLedgerRow = (s: Spike) => `<li>
-  <a class="thumb" href="${escape(s.url)}" target="_blank" rel="noreferrer" data-thumb-name="${escape(s.name)}"></a>
+  <a class="thumb" href="${escape(s.url)}" target="_blank" rel="noreferrer">${plateOf(s.name)}</a>
   <div>
     <div class="row-top">
       <h2><span class="num">${String(s.n).padStart(2, "0")}</span><a href="${escape(s.url)}" target="_blank" rel="noreferrer">${escape(s.name)}</a></h2>
@@ -103,7 +116,6 @@ try {
   --text: #0a0a0a;
   --dim: #5c5c5c;
   --faint: #8f8f8f;
-  --accent: #0a0a0a;
   --sans: "Obel Mono", ui-monospace, monospace;
   --mono: "Obel Mono", ui-monospace, monospace;
 }
@@ -116,7 +128,6 @@ html[data-theme="dark"] {
   --text: #fafafa;
   --dim: #a0a0a0;
   --faint: #666666;
-  --accent: #fafafa;
 }
 * { box-sizing: border-box; }
 body {
@@ -164,8 +175,6 @@ header {
   align-items: center;
   gap: 8px;
   flex: none;
-  font-family: var(--mono);
-  font-size: 11.5px;
 }
 .seg {
   display: inline-flex;
@@ -175,11 +184,15 @@ header {
   background: var(--raise);
 }
 .seg button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 26px;
   border: 0;
   background: transparent;
   color: var(--dim);
-  font: inherit;
-  padding: 4px 9px;
+  padding: 0;
   border-radius: 5px;
   cursor: pointer;
 }
@@ -222,6 +235,7 @@ header {
   overflow: hidden;
   border: 1px solid var(--line);
   background: var(--paper);
+  color: var(--ink);
 }
 .plate svg {
   display: block;
@@ -257,19 +271,20 @@ header {
 ol.ledger { list-style: none; padding: 0; margin: 0; }
 .ledger li {
   display: grid;
-  grid-template-columns: 114px minmax(0, 1fr);
+  grid-template-columns: 126px minmax(0, 1fr);
   gap: 18px;
   padding: 18px 0;
   border-bottom: 1px solid var(--line);
   align-items: start;
 }
 .thumb {
-  width: 114px;
+  width: 126px;
   aspect-ratio: 3 / 2;
   border-radius: 7px;
   overflow: hidden;
   border: 1px solid var(--line);
   background: var(--paper);
+  color: var(--ink);
   display: block;
 }
 .thumb svg { display: block; width: 100%; height: 100%; }
@@ -316,8 +331,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
 @media (max-width: 780px) {
   header { flex-wrap: wrap; }
   .featured { grid-template-columns: 1fr; }
-  .ledger li { grid-template-columns: 88px 1fr; gap: 12px; }
-  .thumb { width: 88px; }
+  .ledger li { grid-template-columns: 96px 1fr; gap: 12px; }
+  .thumb { width: 96px; }
 }
 </style>
 </head>
@@ -333,8 +348,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
     </a>
     <div class="nav">
       <div class="seg" role="group" aria-label="Theme">
-        <button type="button" data-theme-btn="light">Paper</button>
-        <button type="button" data-theme-btn="dark">Night</button>
+        <button type="button" data-theme-btn="light" aria-label="Light theme" title="Light">${SUN_ICON}</button>
+        <button type="button" data-theme-btn="dark" aria-label="Dark theme" title="Dark">${MOON_ICON}</button>
       </div>
     </div>
   </header>
@@ -361,19 +376,13 @@ ${ordered.map(ssrLedgerRow).join("\n")}
   </footer>
 </div>
 
-<script type="module">
-import { renderHybridPlateSvg } from "/js/mix-engine.js";
-
-const spikes = await (await fetch("/spikes.json")).json();
-const byName = new Map(spikes.map((s) => [s.name, s]));
-
-function syncThemeButtons() {
+<script>
+const syncThemeButtons = () => {
   const cur = document.documentElement.getAttribute("data-theme") || "light";
   document.querySelectorAll("[data-theme-btn]").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.themeBtn === cur);
   });
-}
-
+};
 document.querySelectorAll("[data-theme-btn]").forEach((btn) => {
   btn.addEventListener("click", () => {
     const next = btn.dataset.themeBtn;
@@ -382,28 +391,9 @@ document.querySelectorAll("[data-theme-btn]").forEach((btn) => {
     syncThemeButtons();
   });
 });
-
 syncThemeButtons();
-
-const featuredEls = [...document.querySelectorAll("[data-plate-name]")];
-await Promise.all(
-  featuredEls.map(async (el) => {
-    const s = byName.get(el.dataset.plateName);
-    if (!s) return;
-    el.innerHTML = await renderHybridPlateSvg(s, { mode: "double", pitch: 6, contrast: 2.2 });
-  })
-);
-
-const thumbEls = [...document.querySelectorAll("[data-thumb-name]")];
-await Promise.all(
-  thumbEls.map(async (el) => {
-    const s = byName.get(el.dataset.thumbName);
-    if (!s) return;
-    el.innerHTML = await renderHybridPlateSvg(s, { mode: "double", compact: true, pitch: 8, contrast: 2.2, density: 0.65 });
-  })
-);
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js");
 </script>
-<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js")</script>
 </body>
 </html>
 `;
@@ -467,11 +457,6 @@ const manifest = {
   ],
 };
 
-mkdirSync(out, { recursive: true });
-cpSync(join(root, "assets", "fonts"), join(out, "fonts"), { recursive: true });
-cpSync(join(root, "assets", "plates"), join(out, "plates"), { recursive: true });
-cpSync(join(root, "assets", "js"), join(out, "js"), { recursive: true });
-
 const files = {
   "index.html": html,
   "llms.txt": llms,
@@ -489,11 +474,6 @@ const FILES = [
   "/spikes.json",
   "/manifest.webmanifest",
   "/fonts/ObelMono-VF.woff2",
-  "/js/plates.js",
-  "/js/mix-engine.js",
-  "/plates/flux2-v2-sundog.jpg",
-  "/plates/flux2-v2-spore.jpg",
-  "/plates/flux2-v2-bitproof.jpg",
   "/brand/mark.svg",
   "/brand/mark-dark.svg",
   "/brand/favicon.svg",
@@ -510,4 +490,4 @@ self.addEventListener("fetch", (event) => {
 for (const [name, body] of Object.entries({ ...files, "sw.js": worker })) {
   writeFileSync(join(out, name), body);
 }
-console.log(`built ${spikes.length} projects, cache ${version}`);
+console.log(`built ${spikes.length} projects (${compiledPlates.size} pure-vector SVGs), cache ${version}`);
