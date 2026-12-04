@@ -166,7 +166,13 @@ function mountHandMark(svg) {
   const f0El = svg.querySelector("[data-h-f0]");
   const f1El = svg.querySelector("[data-h-f1]");
   const f2El = svg.querySelector("[data-h-f2]");
+  const cPalmEl = svg.querySelector("[data-hc-palm]");
+  const cF0El = svg.querySelector("[data-hc-f0]");
+  const cF1El = svg.querySelector("[data-hc-f1]");
+  const cF2El = svg.querySelector("[data-hc-f2]");
   const dotEl = svg.querySelector("[data-h-dot]");
+  const dotRimEl = svg.querySelector("[data-h-dot-rim]");
+  const dotHaloEl = svg.querySelector("[data-h-dot-halo]");
   if (!tiltEl || !strokesEl || !palmEl || !f0El || !f1El || !f2El || !dotEl || reducedMotion()) return;
 
   const holdMs = 1150;
@@ -189,15 +195,37 @@ function mountHandMark(svg) {
     const x2 = lx + step * 3;
     const tipBase = base - p.root;
 
+    const dPalm = `M${r2(lx)} ${r2(leftTop)}V${cy}A${r2(rad)} ${r2(rad)} 0 0 0 ${r2(rx)} ${cy}V${r2(rightTop)}`;
+    const d0 = `M${r2(x0)} ${r2(base)}V${r2(tipBase - p.f0)}`;
+    const d1 = `M${r2(x1)} ${r2(base)}V${r2(tipBase - p.f1)}`;
+    const d2 = `M${r2(x2)} ${r2(base)}V${r2(tipBase - p.f2)}`;
+    const dx = String(r2(p.dotX));
+    const dy = String(r2(p.dotY));
+    const dr = String(r2(p.dotR));
+
     tiltEl.setAttribute("transform", `rotate(${r2(p.tilt)} 48 56)`);
-    strokesEl.setAttribute("stroke-width", String(r2(p.weight)));
-    palmEl.setAttribute("d", `M${r2(lx)} ${r2(leftTop)}V${cy}A${r2(rad)} ${r2(rad)} 0 0 0 ${r2(rx)} ${cy}V${r2(rightTop)}`);
-    f0El.setAttribute("d", `M${r2(x0)} ${r2(base)}V${r2(tipBase - p.f0)}`);
-    f1El.setAttribute("d", `M${r2(x1)} ${r2(base)}V${r2(tipBase - p.f1)}`);
-    f2El.setAttribute("d", `M${r2(x2)} ${r2(base)}V${r2(tipBase - p.f2)}`);
-    dotEl.setAttribute("cx", String(r2(p.dotX)));
-    dotEl.setAttribute("cy", String(r2(p.dotY)));
-    dotEl.setAttribute("r", String(r2(p.dotR)));
+    strokesEl.setAttribute("stroke-width", String(r2(p.weight * 1.12)));
+    palmEl.setAttribute("d", dPalm);
+    f0El.setAttribute("d", d0);
+    f1El.setAttribute("d", d1);
+    f2El.setAttribute("d", d2);
+    if (cPalmEl) cPalmEl.setAttribute("d", dPalm);
+    if (cF0El) cF0El.setAttribute("d", d0);
+    if (cF1El) cF1El.setAttribute("d", d1);
+    if (cF2El) cF2El.setAttribute("d", d2);
+    dotEl.setAttribute("cx", dx);
+    dotEl.setAttribute("cy", dy);
+    dotEl.setAttribute("r", dr);
+    if (dotRimEl) {
+      dotRimEl.setAttribute("cx", dx);
+      dotRimEl.setAttribute("cy", dy);
+      dotRimEl.setAttribute("r", dr);
+    }
+    if (dotHaloEl) {
+      dotHaloEl.setAttribute("cx", dx);
+      dotHaloEl.setAttribute("cy", dy);
+      dotHaloEl.setAttribute("r", String(r2(p.dotR * 1.9)));
+    }
   };
 
   const loop = (now) => {
