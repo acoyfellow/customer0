@@ -27,6 +27,7 @@ const ORBIT_DOT_D =
 
 const STYLES: Record<string, StyleSpec> = {
   bitproof:   { screen: "bars",       frame: "swiss",     stamp: "8B DPLL · WASM",    contrast: 2.1 },
+  pop:        { screen: "engraving",  frame: "swiss",     stamp: "$15 ESP32 · 1B",    contrast: 2.1 },
   sundog:     { screen: "stipple",    frame: "elevation", stamp: "19MB LoRA · 18/18", contrast: 2.1 },
   scout:      { screen: "bars",       frame: "swiss",     stamp: "WEBMCP · FUZZ",     contrast: 2.0 },
   train:      { screen: "engraving",  frame: "elevation", stamp: "WEBGPU · 0 GPU",    contrast: 2.0 },

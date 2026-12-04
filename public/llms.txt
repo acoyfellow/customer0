@@ -4,6 +4,7 @@
 
 ## Projects
 
+- [pop](https://pop.customer0.dev/llms.txt): A Cloudflare PoP on a $15 ESP32. Two sticks and one Worker share one policy and one state: DNS blocklist, agent egress rules, 1 byte per client.
 - [bitproof](https://bitproof.customer0.dev/llms.txt): Block agent tool calls by capability, with 8 bytes of history per session. Deny rules proven with DPLL and compiled to WebAssembly.
 - [sundog](https://sundog.customer0.dev/llms.txt): Small owned weights beat cloud AI on Cloudflare work (Rev 0.7): 18/18 (100%) official Docker blind cf-build-bench on one 19 MB local LoRA ($0/task, 18/18 strict tsc), 11/12 live cf CLI (0.0% hallucination), 36/40 cf-field-bench (+60 pts vs FP8, PASS_ZERO_LEAK), 60.5 KB self-training TriageDO (-90% cloud LLM triage @ 92.2% acc, 2.6 us/head, 0 GPU), and 16.6 KB self-healing DO Warden (39 ms med).
 - [scout](https://scout.customer0.dev/llms.txt): Fuzz the state machine, not the pixels. Turns preview deploys into a fuzzable WebMCP state graph with fault injection, delta-debugging shrinking, and main-vs-PR lockstep diffing.

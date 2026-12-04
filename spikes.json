@@ -168,5 +168,15 @@
     "verdict": "proven",
     "evidence": "Live on Durable Objects: 3 deny rules proven UNSAT (plus 2 denyAfter rules tested, not proven), 63 bytes of Wasm, 0 wrong of 256 inputs; read_secret then net_egress in one session is allowed then blocked by no_secret_egress.",
     "shipped": "2026-12-03"
+  },
+  {
+    "n": 19,
+    "name": "pop",
+    "line": "A Cloudflare PoP on a $15 ESP32. Two sticks and one Worker share one policy and one state: DNS blocklist, agent egress rules, 1 byte per client.",
+    "url": "https://pop.customer0.dev",
+    "repo": "https://github.com/acoyfellow/bitproof/tree/main/pop",
+    "verdict": "proven",
+    "evidence": "454,305-domain blocklist on each stick, p50 89 µs decisions; PoP powered off mid-attack lost 0 of 629; an attack starting on a stick is blocked in the Worker, with bans crossing in 138-201 ms.",
+    "shipped": "2026-12-04"
   }
 ]

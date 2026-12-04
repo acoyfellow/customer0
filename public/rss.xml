@@ -6,7 +6,14 @@
 <atom:link href="https://customer0.dev/rss.xml" rel="self" type="application/rss+xml"/>
 <description>Small experiments on Cloudflare. Use the platform first, hit every sharp edge, and ship what works.</description>
 <language>en-us</language>
-<lastBuildDate>Thu, 03 Dec 2026 12:00:00 GMT</lastBuildDate>
+<lastBuildDate>Fri, 04 Dec 2026 12:00:00 GMT</lastBuildDate>
+<item>
+<title>19 pop</title>
+<link>https://pop.customer0.dev</link>
+<guid isPermaLink="true">https://pop.customer0.dev</guid>
+<pubDate>Fri, 04 Dec 2026 12:00:00 GMT</pubDate>
+<description>A Cloudflare PoP on a $15 ESP32. Two sticks and one Worker share one policy and one state: DNS blocklist, agent egress rules, 1 byte per client. 454,305-domain blocklist on each stick, p50 89 µs decisions; PoP powered off mid-attack lost 0 of 629; an attack starting on a stick is blocked in the Worker, with bans crossing in 138-201 ms. Source: https://github.com/acoyfellow/bitproof/tree/main/pop</description>
+</item>
 <item>
 <title>18 bitproof</title>
 <link>https://bitproof.customer0.dev</link>
