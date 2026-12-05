@@ -178,5 +178,15 @@
     "verdict": "proven",
     "evidence": "454,305-domain blocklist on each stick, p50 89 µs decisions; PoP powered off mid-attack lost 0 of 629; an attack starting on a stick is blocked in the Worker, with bans crossing in 138-201 ms.",
     "shipped": "2026-12-04"
+  },
+  {
+    "n": 20,
+    "name": "assay",
+    "line": "Coding agents checked by tests they never see, driven by locked contracts and a Durable Object Alarm heartbeat. Key-isolated relay, Imprint repo maps, Accrete isolate tools, Sundog Warden, and forked Spore grading in one Worker.",
+    "url": "https://assay.customer0.dev",
+    "repo": "https://github.com/acoyfellow/assay",
+    "verdict": "building",
+    "evidence": "Live single-Worker DO + Assets at assay.customer0.dev: real DO alarm() heartbeat drives locked Cloud Terraloops end to end (Accrete built-tool at 0 container-seconds, 3 forked airgapped Spore Linux 7.3 DOs with Sundog Warden BLOCK_EXFIL, unified sha256 chain digest, mechanical alarm stop on gate pass); local runner gates pass (25/25 runner tests, 14/14 domain tests, 0px overflow across 14 routes).",
+    "shipped": "2026-12-05"
   }
 ]
