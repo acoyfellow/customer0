@@ -8,67 +8,74 @@
 <language>en-us</language>
 <lastBuildDate>Wed, 09 Dec 2026 12:00:00 GMT</lastBuildDate>
 <item>
-<title>21 effect-contracts</title>
+<title>22 effect-contracts</title>
 <link>https://contracts.customer0.dev</link>
 <guid isPermaLink="true">https://contracts.customer0.dev</guid>
 <pubDate>Wed, 09 Dec 2026 12:00:00 GMT</pubDate>
 <description>Your agent only touches what you allow. List the files, env bindings, SQL tables, hosts, and commands a task may touch; the check reads the real git diff, names every change outside that list, and signs the result. 300/300 violations caught across 10 cases, 0/200 safe billing edits blocked, 0.018 ms median per check (0.113 ms p99); 100/100 signed receipts replay to the same hash and 100/100 one-byte tampers rejected; live gpt-oss-20b run: clean edit passed, auth edit during a billing task caught. Ships as a git CLI, a Claude Code PreToolUse hook, and a Pi extension. Source: https://github.com/acoyfellow/effect-contracts</description>
 </item>
 <item>
-<title>20 assay</title>
+<title>21 assay</title>
 <link>https://assay.customer0.dev</link>
 <guid isPermaLink="true">https://assay.customer0.dev</guid>
 <pubDate>Sat, 05 Dec 2026 12:00:00 GMT</pubDate>
 <description>Coding agents checked by tests they never see, driven by locked contracts and a Durable Object Alarm heartbeat. Key-isolated relay, Imprint repo maps, Accrete isolate tools, Sundog Warden, and forked Spore grading in one Worker. Live single-Worker DO + Assets at assay.customer0.dev: real DO alarm() heartbeat drives locked Cloud Terraloops end to end (Accrete built-tool at 0 container-seconds, 3 forked airgapped Spore Linux 7.3 DOs with Sundog Warden BLOCK_EXFIL, unified sha256 chain digest, mechanical alarm stop on gate pass); local runner gates pass (25/25 runner tests, 14/14 domain tests, 0px overflow across 14 routes). Source: https://github.com/acoyfellow/assay</description>
 </item>
 <item>
-<title>19 pop</title>
+<title>20 pop</title>
 <link>https://pop.customer0.dev</link>
 <guid isPermaLink="true">https://pop.customer0.dev</guid>
 <pubDate>Fri, 04 Dec 2026 12:00:00 GMT</pubDate>
 <description>A Cloudflare PoP on a $15 ESP32. Two sticks and one Worker share one policy and one state: DNS blocklist, agent egress rules, 1 byte per client. 454,305-domain blocklist on each stick, p50 89 µs decisions; PoP powered off mid-attack lost 0 of 629; an attack starting on a stick is blocked in the Worker, with bans crossing in 138-201 ms. Source: https://github.com/acoyfellow/bitproof/tree/main/pop</description>
 </item>
 <item>
-<title>18 bitproof</title>
+<title>19 bitproof</title>
 <link>https://bitproof.customer0.dev</link>
 <guid isPermaLink="true">https://bitproof.customer0.dev</guid>
 <pubDate>Thu, 03 Dec 2026 12:00:00 GMT</pubDate>
 <description>Block agent tool calls by capability, with 8 bytes of history per session. Deny rules proven with DPLL and compiled to WebAssembly. Live on Durable Objects: 3 deny rules proven UNSAT (plus 2 denyAfter rules tested, not proven), 63 bytes of Wasm, 0 wrong of 256 inputs; read_secret then net_egress in one session is allowed then blocked by no_secret_egress. Source: https://github.com/acoyfellow/bitproof</description>
 </item>
 <item>
-<title>17 sundog</title>
+<title>18 sundog</title>
 <link>https://sundog.customer0.dev</link>
 <guid isPermaLink="true">https://sundog.customer0.dev</guid>
 <pubDate>Mon, 30 Nov 2026 12:00:00 GMT</pubDate>
 <description>Small owned weights beat cloud AI on Cloudflare work (Rev 0.7): 18/18 (100%) official Docker blind cf-build-bench on one 19 MB local LoRA ($0/task, 18/18 strict tsc), 11/12 live cf CLI (0.0% hallucination), 36/40 cf-field-bench (+60 pts vs FP8, PASS_ZERO_LEAK), 60.5 KB self-training TriageDO (-90% cloud LLM triage @ 92.2% acc, 2.6 us/head, 0 GPU), and 16.6 KB self-healing DO Warden (39 ms med). 32/32 zero-mock receipts verified: Sundog 0.7 Runtime hits 18/18 (100.0%) on unmodified official cf-build-bench Docker with a single 19 MB LoRA (0 cloud LLMs, 0 swaps) and holds 11/12 (91.7%, 0.0% hallucination, 0 leftovers) on live cf CLI; zero-leak distilled Sundog 0.7-Field (19 MB LoRA) hits 24/40 raw and 36/40 (90.0%) with Gotcha Shield vs 12/40 Workers AI FP8; 60.53 KB INT8 TriageDO self-trains inside live workerd across 4 waves in 411 ms eliminating 89.98% of cloud LLM triage calls at 92.2% theme accuracy (2.6 us/head); 16.63 KB INT8 Warden holds 0/15,548 real-trace false denials across 15 red-team families; Workers AI PEFT exports verified (18.6-28.4 MB, r=16). Source: https://github.com/acoyfellow/sundog</description>
 </item>
 <item>
-<title>16 scout</title>
+<title>17 scout</title>
 <link>https://scout.customer0.dev</link>
 <guid isPermaLink="true">https://scout.customer0.dev</guid>
 <pubDate>Sun, 29 Nov 2026 12:00:00 GMT</pubDate>
 <description>Fuzz the state machine, not the pixels. Turns preview deploys into a fuzzable WebMCP state graph with fault injection, delta-debugging shrinking, and main-vs-PR lockstep diffing. Live headless CLI against scout.customer0.dev: scout hunt explored 7 stateHash nodes across 10 transitions + 2 injected faults (140ms race delay, HTTP 500) and delta-debug shrunk all 4 unique bugs (silent billing drift, stale-response race, swallowed 500, double-submit) to 1-2 step repros; scout diff ran main (?mode=clean) vs pr-42 in lockstep in 952 ms with zero custom assertions and shrunk first divergence (5 -&gt; 1 step). Source: https://github.com/acoyfellow/scout</description>
 </item>
 <item>
-<title>15 blank</title>
+<title>16 blank</title>
 <link>https://blank.customer0.dev</link>
 <guid isPermaLink="true">https://blank.customer0.dev</guid>
 <pubDate>Sun, 29 Nov 2026 12:00:00 GMT</pubDate>
 <description>One Cloudflare Durable Object for parallel coding agents. Starts blank; agents post tasks, claim work with leases, ask you only when stuck, and close every task with a receipt. Effect 4 end to end (@effect/sql-sqlite-do + @effect/ui + @effect/ui-kit, 210 KB gz, 26 ms startup, 0 model calls). 6/6 Vitest invariants pass (claim races, DO alarm lease expiry, dependency auto-unlock, Access JWT checks, input bounds); live Playwright checks pass with 0 console errors; installable Pi MCP extension included. Source: https://github.com/acoyfellow/blank</description>
 </item>
 <item>
-<title>14 spore</title>
+<title>15 spore</title>
 <link>https://spore.customer0.dev</link>
 <guid isPermaLink="true">https://spore.customer0.dev</guid>
 <pubDate>Sat, 28 Nov 2026 12:00:00 GMT</pubDate>
 <description>Real Linux 7.x running warm inside a Cloudflare Durable Object via unkernel (Wasm + JSPI), with no containers. Live on the edge: boots Linux 7.3.4+ (aarch64, 64 MiB, jit: false) inside one SQLite Durable Object from a 4.7 MB gzipped Wasm bundle, persists /tmp files across HTTP requests, and serves a live web terminal at /.</description>
 </item>
 <item>
-<title>13 train</title>
+<title>14 train</title>
 <link>https://train.customer0.dev</link>
 <guid isPermaLink="true">https://train.customer0.dev</guid>
 <pubDate>Sat, 28 Nov 2026 12:00:00 GMT</pubDate>
 <description>Train small AI models without renting GPUs, using CPUs, browser WebGPU tabs, and one Cloudflare Durable Object. Frozen 200-case command-safety eval: DO seed-swarm 92.5% (+73 pts, 2328x less wire traffic at 1M params, survives SIGKILL rejoin); 4 Chrome WebGPU tabs 92.5% in 2.3 s (3,330 evals/s); 8.1 KB ternary {-1,0,+1} model beat Float32 at 96.0% (29/29 traps, 0 multiplies, 14 us on CPU). On Qwen3.5-4B LoRA, backprop-free ES climbed 36% to 87% under 3.2 GB RAM and trained through DeltaNet custom kernels where autograd crashed, though backprop still beat it where autograd works (98% in 1.5 s). Source: https://github.com/acoyfellow/train</description>
+</item>
+<item>
+<title>13 rail</title>
+<link>https://rail.customer0.dev</link>
+<guid isPermaLink="true">https://rail.customer0.dev</guid>
+<pubDate>Fri, 27 Nov 2026 12:00:00 GMT</pubDate>
+<description>Minimal trunk-based CI/CD entirely on Cloudflare primitives. Push to an Artifacts repo; one Workflow runs R2 lockfile cache, 4 parallel Sandbox checks, a network-isolated Worker Loader preview gate, atomic DO promotion, and emits human + JSON receipts. Verified live with 4 real git pushes to Artifacts: cold cache PASS (dep_0001, 17.3s), warm R2 cache HIT PASS (dep_0002, 8.3s), broken test FAIL CLOSED (deploy refused, /app stayed on dep_0002), and rollback push PASS (dep_0003). Zero external CI, zero containers on the control path, MCP + JSON receipts verified in Chromium at 1280 and 390 px. Source: https://github.com/acoyfellow/rail</description>
 </item>
 <item>
 <title>12 cloudterm</title>
@@ -78,14 +85,21 @@
 <description>Tiny DOM web terminal on @chenglou/pretext: selectable text, 0 ms agent readability, no WASM. termlab.coey.dev (13 terminals, 5 arms, 120x40, cloudterm@0.0.17): 18/18 VT conformance (tied #1), 10/10 usability (#1), 11/11 innerText / 10/11 a11y / 8/8 input (226 tokens, #1), #1 scroll flood (35.7 ms CPU) &amp; full redraw (20.2 ms), #2 SGR (26.8 ms), TUI (29.6 ms) &amp; Unicode+24-bit (59.2 ms), #4 resize reflow (30.2 ms) &amp; paced stream (109.5 ms, fastest pure-DOM), 31 KB gz incl. pretext, 0 WASM. Source: https://github.com/acoyfellow/cloudterm</description>
 </item>
 <item>
-<title>11 mcp-trust</title>
+<title>11 trees</title>
+<link>https://trees.customer0.dev</link>
+<guid isPermaLink="true">https://trees.customer0.dev</guid>
+<pubDate>Wed, 25 Nov 2026 12:00:00 GMT</pubDate>
+<description>One Intent UI document, six UI trees. A small IAP host built from the spec renders it through HTML and terminal bindings; build a view once from an intent, then every tree reuses it. The host passes 28 of 28 IAP v0.1 conformance fixtures, written from the spec and fixtures alone. Two bindings are real (HTML, terminal); the other four trees are CSS skins. The model call is simulated and the data is a recorded tool call. Checked in Chromium at 1280 and 390 px: one model call, then alias replays. Source: https://github.com/acoyfellow/trees</description>
+</item>
+<item>
+<title>10 mcp-trust</title>
 <link>https://trust.customer0.dev</link>
 <guid isPermaLink="true">https://trust.customer0.dev</guid>
 <pubDate>Mon, 23 Nov 2026 12:00:00 GMT</pubDate>
 <description>An MCP gateway that lets an agent write only to the places you named in your own prompt, and call only the provider you named. Real Workers AI agent, real KV writes: fence off, 20 to 30% of injected writes landed; fence on, 7 of 7 blocked, 0 of 20 clean tasks blocked, about 3 ms a decision. A lookalike provider won 34 of 50 picks; pinning the named provider let it reach 0 of 50. Source: https://github.com/acoyfellow/mcp-trust</description>
 </item>
 <item>
-<title>10 radar</title>
+<title>09 radar</title>
 <link>https://radar.customer0.dev</link>
 <guid isPermaLink="true">https://radar.customer0.dev</guid>
 <pubDate>Wed, 18 Nov 2026 12:00:00 GMT</pubDate>

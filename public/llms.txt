@@ -13,7 +13,9 @@
 - [blank](https://blank.customer0.dev/llms.txt): One Cloudflare Durable Object for parallel coding agents. Starts blank; agents post tasks, claim work with leases, ask you only when stuck, and close every task with a receipt.
 - [spore](https://spore.customer0.dev/llms.txt): Real Linux 7.x running warm inside a Cloudflare Durable Object via unkernel (Wasm + JSPI), with no containers.
 - [train](https://train.customer0.dev/llms.txt): Train small AI models without renting GPUs, using CPUs, browser WebGPU tabs, and one Cloudflare Durable Object.
+- [rail](https://rail.customer0.dev/llms.txt): Minimal trunk-based CI/CD entirely on Cloudflare primitives. Push to an Artifacts repo; one Workflow runs R2 lockfile cache, 4 parallel Sandbox checks, a network-isolated Worker Loader preview gate, atomic DO promotion, and emits human + JSON receipts.
 - [cloudterm](https://cloudterm.customer0.dev/llms.txt): Tiny DOM web terminal on @chenglou/pretext: selectable text, 0 ms agent readability, no WASM.
+- [trees](https://trees.customer0.dev/llms.txt): One Intent UI document, six UI trees. A small IAP host built from the spec renders it through HTML and terminal bindings; build a view once from an intent, then every tree reuses it.
 - [mcp-trust](https://trust.customer0.dev/llms.txt): An MCP gateway that lets an agent write only to the places you named in your own prompt, and call only the provider you named.
 - [radar](https://radar.customer0.dev/llms.txt): Reads new arXiv papers each day, scores them for agent work, and hands the best to my-ax as tools.
 - [ghost](https://ghost.customer0.dev/llms.txt): Before an agent clicks, will the click land? A model that writes the rule beats a model that looks at the page.

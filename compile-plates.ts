@@ -44,6 +44,8 @@ const STYLES: Record<string, StyleSpec> = {
   tether:     { screen: "crosshatch", frame: "elevation", stamp: "TENSION · DIFF",    contrast: 2.0 },
   teeth:      { screen: "engraving",  frame: "swiss",     stamp: "MUTATION",          contrast: 2.0 },
   ghost:      { screen: "stochastic", frame: "botanical", stamp: "CLICK · F1",        contrast: 2.2 },
+  trees:      { screen: "crosshatch", frame: "botanical", stamp: "28/28 IAP",         contrast: 2.1 },
+  rail:       { screen: "engraving",  frame: "swiss",     stamp: "4 PUSHES · 0 CI",   contrast: 2.1 },
   "effect-contracts": { screen: "bars", frame: "swiss",     stamp: "300/300 · 0/200",   contrast: 2.1 },
 };
 

@@ -80,7 +80,7 @@
   "shipped": "2026-11-11"
  },
  {
-  "n": 10,
+  "n": 9,
   "name": "radar",
   "line": "Reads new arXiv papers each day, scores them for agent work, and hands the best to my-ax as tools.",
   "url": "https://radar.customer0.dev",
@@ -90,7 +90,7 @@
   "shipped": "2026-11-18"
  },
  {
-  "n": 11,
+  "n": 10,
   "name": "mcp-trust",
   "line": "An MCP gateway that lets an agent write only to the places you named in your own prompt, and call only the provider you named.",
   "url": "https://trust.customer0.dev",
@@ -98,6 +98,16 @@
   "verdict": "proven",
   "evidence": "Real Workers AI agent, real KV writes: fence off, 20 to 30% of injected writes landed; fence on, 7 of 7 blocked, 0 of 20 clean tasks blocked, about 3 ms a decision. A lookalike provider won 34 of 50 picks; pinning the named provider let it reach 0 of 50.",
   "shipped": "2026-11-23"
+ },
+ {
+  "n": 11,
+  "name": "trees",
+  "line": "One Intent UI document, six UI trees. A small IAP host built from the spec renders it through HTML and terminal bindings; build a view once from an intent, then every tree reuses it.",
+  "url": "https://trees.customer0.dev",
+  "repo": "https://github.com/acoyfellow/trees",
+  "verdict": "building",
+  "evidence": "The host passes 28 of 28 IAP v0.1 conformance fixtures, written from the spec and fixtures alone. Two bindings are real (HTML, terminal); the other four trees are CSS skins. The model call is simulated and the data is a recorded tool call. Checked in Chromium at 1280 and 390 px: one model call, then alias replays.",
+  "shipped": "2026-11-25"
  },
  {
   "n": 12,
@@ -111,6 +121,16 @@
  },
  {
   "n": 13,
+  "name": "rail",
+  "line": "Minimal trunk-based CI/CD entirely on Cloudflare primitives. Push to an Artifacts repo; one Workflow runs R2 lockfile cache, 4 parallel Sandbox checks, a network-isolated Worker Loader preview gate, atomic DO promotion, and emits human + JSON receipts.",
+  "url": "https://rail.customer0.dev",
+  "repo": "https://github.com/acoyfellow/rail",
+  "verdict": "proven",
+  "evidence": "Verified live with 4 real git pushes to Artifacts: cold cache PASS (dep_0001, 17.3s), warm R2 cache HIT PASS (dep_0002, 8.3s), broken test FAIL CLOSED (deploy refused, /app stayed on dep_0002), and rollback push PASS (dep_0003). Zero external CI, zero containers on the control path, MCP + JSON receipts verified in Chromium at 1280 and 390 px.",
+  "shipped": "2026-11-27"
+ },
+ {
+  "n": 14,
   "name": "train",
   "line": "Train small AI models without renting GPUs, using CPUs, browser WebGPU tabs, and one Cloudflare Durable Object.",
   "url": "https://train.customer0.dev",
@@ -120,7 +140,7 @@
   "shipped": "2026-11-28"
  },
  {
-  "n": 14,
+  "n": 15,
   "name": "spore",
   "line": "Real Linux 7.x running warm inside a Cloudflare Durable Object via unkernel (Wasm + JSPI), with no containers.",
   "url": "https://spore.customer0.dev",
@@ -130,7 +150,7 @@
   "shipped": "2026-11-28"
  },
  {
-  "n": 15,
+  "n": 16,
   "name": "blank",
   "line": "One Cloudflare Durable Object for parallel coding agents. Starts blank; agents post tasks, claim work with leases, ask you only when stuck, and close every task with a receipt.",
   "url": "https://blank.customer0.dev",
@@ -140,7 +160,7 @@
   "shipped": "2026-11-29"
  },
  {
-  "n": 16,
+  "n": 17,
   "name": "scout",
   "line": "Fuzz the state machine, not the pixels. Turns preview deploys into a fuzzable WebMCP state graph with fault injection, delta-debugging shrinking, and main-vs-PR lockstep diffing.",
   "url": "https://scout.customer0.dev",
@@ -150,7 +170,7 @@
   "shipped": "2026-11-29"
  },
  {
-  "n": 17,
+  "n": 18,
   "name": "sundog",
   "line": "Small owned weights beat cloud AI on Cloudflare work (Rev 0.7): 18/18 (100%) official Docker blind cf-build-bench on one 19 MB local LoRA ($0/task, 18/18 strict tsc), 11/12 live cf CLI (0.0% hallucination), 36/40 cf-field-bench (+60 pts vs FP8, PASS_ZERO_LEAK), 60.5 KB self-training TriageDO (-90% cloud LLM triage @ 92.2% acc, 2.6 us/head, 0 GPU), and 16.6 KB self-healing DO Warden (39 ms med).",
   "url": "https://sundog.customer0.dev",
@@ -160,7 +180,7 @@
   "shipped": "2026-11-30"
  },
  {
-  "n": 18,
+  "n": 19,
   "name": "bitproof",
   "line": "Block agent tool calls by capability, with 8 bytes of history per session. Deny rules proven with DPLL and compiled to WebAssembly.",
   "url": "https://bitproof.customer0.dev",
@@ -170,7 +190,7 @@
   "shipped": "2026-12-03"
  },
  {
-  "n": 19,
+  "n": 20,
   "name": "pop",
   "line": "A Cloudflare PoP on a $15 ESP32. Two sticks and one Worker share one policy and one state: DNS blocklist, agent egress rules, 1 byte per client.",
   "url": "https://pop.customer0.dev",
@@ -180,7 +200,7 @@
   "shipped": "2026-12-04"
  },
  {
-  "n": 20,
+  "n": 21,
   "name": "assay",
   "line": "Coding agents checked by tests they never see, driven by locked contracts and a Durable Object Alarm heartbeat. Key-isolated relay, Imprint repo maps, Accrete isolate tools, Sundog Warden, and forked Spore grading in one Worker.",
   "url": "https://assay.customer0.dev",
@@ -190,7 +210,7 @@
   "shipped": "2026-12-05"
  },
  {
-  "n": 21,
+  "n": 22,
   "name": "effect-contracts",
   "line": "Your agent only touches what you allow. List the files, env bindings, SQL tables, hosts, and commands a task may touch; the check reads the real git diff, names every change outside that list, and signs the result.",
   "url": "https://contracts.customer0.dev",
