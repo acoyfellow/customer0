@@ -44,6 +44,7 @@ const STYLES: Record<string, StyleSpec> = {
   tether:     { screen: "crosshatch", frame: "elevation", stamp: "TENSION · DIFF",    contrast: 2.0 },
   teeth:      { screen: "engraving",  frame: "swiss",     stamp: "MUTATION",          contrast: 2.0 },
   ghost:      { screen: "stochastic", frame: "botanical", stamp: "CLICK · F1",        contrast: 2.2 },
+  "effect-contracts": { screen: "bars", frame: "swiss",     stamp: "300/300 · 0/200",   contrast: 2.1 },
 };
 
 function hashStr(str: string): number {

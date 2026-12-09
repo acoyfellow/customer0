@@ -6,7 +6,14 @@
 <atom:link href="https://customer0.dev/rss.xml" rel="self" type="application/rss+xml"/>
 <description>Small experiments on Cloudflare. Use the platform first, hit every sharp edge, and ship what works.</description>
 <language>en-us</language>
-<lastBuildDate>Sat, 05 Dec 2026 12:00:00 GMT</lastBuildDate>
+<lastBuildDate>Wed, 09 Dec 2026 12:00:00 GMT</lastBuildDate>
+<item>
+<title>21 effect-contracts</title>
+<link>https://contracts.customer0.dev</link>
+<guid isPermaLink="true">https://contracts.customer0.dev</guid>
+<pubDate>Wed, 09 Dec 2026 12:00:00 GMT</pubDate>
+<description>Your agent only touches what you allow. List the files, env bindings, SQL tables, hosts, and commands a task may touch; the check reads the real git diff, names every change outside that list, and signs the result. 300/300 violations caught across 10 cases, 0/200 safe billing edits blocked, 0.018 ms median per check (0.113 ms p99); 100/100 signed receipts replay to the same hash and 100/100 one-byte tampers rejected; live gpt-oss-20b run: clean edit passed, auth edit during a billing task caught. Ships as a git CLI, a Claude Code PreToolUse hook, and a Pi extension. Source: https://github.com/acoyfellow/effect-contracts</description>
+</item>
 <item>
 <title>20 assay</title>
 <link>https://assay.customer0.dev</link>

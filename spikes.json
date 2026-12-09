@@ -188,5 +188,15 @@
     "verdict": "building",
     "evidence": "Live single-Worker DO + Assets at assay.customer0.dev: real DO alarm() heartbeat drives locked Cloud Terraloops end to end (Accrete built-tool at 0 container-seconds, 3 forked airgapped Spore Linux 7.3 DOs with Sundog Warden BLOCK_EXFIL, unified sha256 chain digest, mechanical alarm stop on gate pass); local runner gates pass (25/25 runner tests, 14/14 domain tests, 0px overflow across 14 routes).",
     "shipped": "2026-12-05"
+  },
+  {
+    "n": 21,
+    "name": "effect-contracts",
+    "line": "Your agent only touches what you allow. List the files, env bindings, SQL tables, hosts, and commands a task may touch; the check reads the real git diff, names every change outside that list, and signs the result.",
+    "url": "https://contracts.customer0.dev",
+    "repo": "https://github.com/acoyfellow/effect-contracts",
+    "verdict": "proven",
+    "evidence": "300/300 violations caught across 10 cases, 0/200 safe billing edits blocked, 0.018 ms median per check (0.113 ms p99); 100/100 signed receipts replay to the same hash and 100/100 one-byte tampers rejected; live gpt-oss-20b run: clean edit passed, auth edit during a billing task caught. Ships as a git CLI, a Claude Code PreToolUse hook, and a Pi extension.",
+    "shipped": "2026-12-09"
   }
 ]
