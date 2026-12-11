@@ -4,6 +4,7 @@
 
 ## Projects
 
+- [baro](https://baro.customer0.dev/llms.txt): Stop 3am runaway agent loops before they burn $400 on Opus. A zero-dependency 6->6->4 handwired neural circuit wired to Cloudflare Alerts routes easy work to fast models and sheds runaway retries in ~1 us.
 - [effect-contracts](https://contracts.customer0.dev/llms.txt): Your agent only touches what you allow. List the files, env bindings, SQL tables, hosts, and commands a task may touch; the check reads the real git diff, names every change outside that list, and signs the result.
 - [assay](https://assay.customer0.dev/llms.txt): Coding agents checked by tests they never see, driven by locked contracts and a Durable Object Alarm heartbeat. Key-isolated relay, Imprint repo maps, Accrete isolate tools, Sundog Warden, and forked Spore grading in one Worker.
 - [pop](https://pop.customer0.dev/llms.txt): A Cloudflare PoP on a $15 ESP32. Two sticks and one Worker share one policy and one state: DNS blocklist, agent egress rules, 1 byte per client.
