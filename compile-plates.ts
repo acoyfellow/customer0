@@ -48,6 +48,7 @@ const STYLES: Record<string, StyleSpec> = {
   rail:       { screen: "engraving",  frame: "swiss",     stamp: "4 PUSHES · 0 CI",   contrast: 2.1 },
   "effect-contracts": { screen: "bars", frame: "swiss",     stamp: "300/300 · 0/200",   contrast: 2.1 },
   baro:               { screen: "engraving", frame: "swiss", stamp: "6->6->4 · 1.7 US", contrast: 2.1 },
+  firstlight:         { screen: "engraving", frame: "elevation", stamp: "9/9 BLOCKED · ED25519", contrast: 2.1 },
 };
 
 function hashStr(str: string): number {

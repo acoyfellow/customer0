@@ -6,7 +6,14 @@
 <atom:link href="https://customer0.dev/rss.xml" rel="self" type="application/rss+xml"/>
 <description>Small experiments on Cloudflare. Use the platform first, hit every sharp edge, and ship what works.</description>
 <language>en-us</language>
-<lastBuildDate>Fri, 11 Dec 2026 12:00:00 GMT</lastBuildDate>
+<lastBuildDate>Fri, 18 Dec 2026 12:00:00 GMT</lastBuildDate>
+<item>
+<title>24 firstlight</title>
+<link>https://firstlight.customer0.dev</link>
+<guid isPermaLink="true">https://firstlight.customer0.dev</guid>
+<pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+<description>Before you trust a score, check the referee. Every test runs blind with secret planted mistakes inside fresh zero-egress env.LOADER V8 isolates, and a SQLite Durable Object seals every attempt into an Ed25519 hash-chained notebook nobody can erase. Live at firstlight.customer0.dev on SQLite AttestorDO + env.LOADER (globalOutbound: null): 9/9 live edge red-team cheats defeated (unkeyed forgery, Dieselgate counter, all-BLOCKED laundering, stage-reorder conservation bypass, outbound fetch(), node:fs host side-channel, middle deletion, tail truncation, 19-fail/1-pass p-hacking); 15/15 kernel/red-team tests, 8/8 Spock --no-cache models, 27/27 Alchemy Domain Z3 tests; dogfood proof on cloudterm (5.60x tui-session, 4.27x shader-60hz, 3.43x many-1000, 18/18 VT, maxReg 0.75%, pure DOM). Source: https://github.com/acoyfellow/firstlight</description>
+</item>
 <item>
 <title>23 baro</title>
 <link>https://baro.customer0.dev</link>
