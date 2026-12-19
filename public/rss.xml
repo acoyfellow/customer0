@@ -6,7 +6,14 @@
 <atom:link href="https://customer0.dev/rss.xml" rel="self" type="application/rss+xml"/>
 <description>Small experiments on Cloudflare. Use the platform first, hit every sharp edge, and ship what works.</description>
 <language>en-us</language>
-<lastBuildDate>Fri, 18 Dec 2026 12:00:00 GMT</lastBuildDate>
+<lastBuildDate>Sat, 19 Dec 2026 12:00:00 GMT</lastBuildDate>
+<item>
+<title>25 tsrs</title>
+<link>https://tsrs.customer0.dev</link>
+<guid isPermaLink="true">https://tsrs.customer0.dev</guid>
+<pubDate>Sat, 19 Dec 2026 12:00:00 GMT</pubDate>
+<description>Full TypeScript type-checking in 5 ms inside a Cloudflare Worker or an offline browser tab — Oxc @tsrs/wasm@7.1.0, zero containers. Catches agent Code Mode arg/type mistakes before a single side effect runs. Live at tsrs.customer0.dev (3.0 MB gz Wasm, 0 OOMs): 5 ms median in Node (14.8x faster than legacy rust build), 5-7 ms in local workerd, 10/10 live edge checks (70-86 ms RT), 7-13 ms in Chromium online and 6-12 ms offline via Service Worker; load-bearing agent eval caught 5/5 real bugs (wrong arg count, typoed key, wrong type, unknown method, unnarrowed union) with 0/3 false positives. Source: https://github.com/acoyfellow/tsc-rs-worker</description>
+</item>
 <item>
 <title>24 firstlight</title>
 <link>https://firstlight.customer0.dev</link>

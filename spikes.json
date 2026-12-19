@@ -238,5 +238,15 @@
     "verdict": "proven",
     "evidence": "Live at firstlight.customer0.dev on SQLite AttestorDO + env.LOADER (globalOutbound: null): 9/9 live edge red-team cheats defeated (unkeyed forgery, Dieselgate counter, all-BLOCKED laundering, stage-reorder conservation bypass, outbound fetch(), node:fs host side-channel, middle deletion, tail truncation, 19-fail/1-pass p-hacking); 15/15 kernel/red-team tests, 8/8 Spock --no-cache models, 27/27 Alchemy Domain Z3 tests; dogfood proof on cloudterm (5.60x tui-session, 4.27x shader-60hz, 3.43x many-1000, 18/18 VT, maxReg 0.75%, pure DOM).",
     "shipped": "2026-12-18"
+  },
+  {
+    "n": 25,
+    "name": "tsrs",
+    "line": "Full TypeScript type-checking in 5 ms inside a Cloudflare Worker or an offline browser tab — Oxc @tsrs/wasm@7.1.0, zero containers. Catches agent Code Mode arg/type mistakes before a single side effect runs.",
+    "url": "https://tsrs.customer0.dev",
+    "repo": "https://github.com/acoyfellow/tsc-rs-worker",
+    "verdict": "proven",
+    "evidence": "Live at tsrs.customer0.dev (3.0 MB gz Wasm, 0 OOMs): 5 ms median in Node (14.8x faster than legacy rust build), 5-7 ms in local workerd, 10/10 live edge checks (70-86 ms RT), 7-13 ms in Chromium online and 6-12 ms offline via Service Worker; load-bearing agent eval caught 5/5 real bugs (wrong arg count, typoed key, wrong type, unknown method, unnarrowed union) with 0/3 false positives.",
+    "shipped": "2026-12-19"
   }
 ]
