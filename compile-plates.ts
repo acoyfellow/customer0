@@ -50,6 +50,7 @@ const STYLES: Record<string, StyleSpec> = {
   baro:               { screen: "engraving", frame: "swiss", stamp: "6->6->4 · 1.7 US", contrast: 2.1 },
   firstlight:         { screen: "engraving", frame: "elevation", stamp: "9/9 BLOCKED · ED25519", contrast: 2.1 },
   tsrs:               { screen: "engraving", frame: "swiss", stamp: "OXC 7.1 · 5MS WASM", contrast: 2.1 },
+  cosmic:             { screen: "engraving", frame: "swiss", stamp: "2400 NODES · 0.01MS", contrast: 2.1 },
 };
 
 function hashStr(str: string): number {

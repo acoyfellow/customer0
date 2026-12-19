@@ -248,5 +248,15 @@
     "verdict": "proven",
     "evidence": "Live at tsrs.customer0.dev (3.0 MB gz Wasm, 0 OOMs): 5 ms median in Node (14.8x faster than legacy rust build), 5-7 ms in local workerd, 10/10 live edge checks (70-86 ms RT), 7-13 ms in Chromium online and 6-12 ms offline via Service Worker; load-bearing agent eval caught 5/5 real bugs (wrong arg count, typoed key, wrong type, unknown method, unnarrowed union) with 0/3 false positives.",
     "shipped": "2026-12-19"
+  },
+  {
+    "n": 26,
+    "name": "cosmic",
+    "line": "Zero-DOM infinite-zoom 2D instrument surfaces for humans and agents. Declarative row/col responsive layouts, choreographed spring morphing, 2,400-node SoA engine, and 2-way ARIA + WebMCP drivability.",
+    "url": "https://cosmic.customer0.dev",
+    "repo": "https://github.com/acoyfellow/cosmic",
+    "verdict": "proven",
+    "evidence": "Live PWA at cosmic.customer0.dev (28/28 tests pass, 0 browser errors): 2,400-node Float32Array SoA spring step measured at 0.006-0.015 ms with viewport frustum culling, 23-module SINK view, portrait-mobile auto-stacking, and 2-way sr-only ARIA + window.__cosmic mirror.",
+    "shipped": "2026-12-19"
   }
 ]
