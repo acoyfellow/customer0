@@ -258,5 +258,25 @@
     "verdict": "proven",
     "evidence": "Live PWA at cosmic.customer0.dev (28/28 tests pass, 0 browser errors): 2,400-node Float32Array SoA spring step measured at 0.006-0.015 ms with viewport frustum culling, 23-module SINK view, portrait-mobile auto-stacking, and 2-way sr-only ARIA + window.__cosmic mirror.",
     "shipped": "2026-12-19"
+  },
+  {
+    "n": 27,
+    "name": "coi",
+    "line": "System 0 (S0) below Tinker (S1) and Frontier LLMs (S2). Distill recurring decisions into <5 KB SHA-256 sealed artifacts that run offline in <1 ms at 0 tokens, and abstain cleanly when out of scope.",
+    "url": "https://coi.customer0.dev",
+    "repo": "https://github.com/acoyfellow/coi",
+    "verdict": "proven",
+    "evidence": "Live at coi.customer0.dev (/mcp, /llms.txt, /status.json): 6/6 proof/gate.sh PASS; 6/6 live edge MCP checks in 180 ms; 360/360 unseen parity across x86_64 Node/Bun, isolated Recipient B, and physical ARM64 R36S.",
+    "shipped": "2026-12-20"
+  },
+  {
+    "n": 28,
+    "name": "maxwell",
+    "line": "Counterfactual physics testbench for <1 KB System 0 gatekeepers. Calibrated from physical ARM64 R36S thermal and battery runs, with 4-way fork comparison and evolutionary synthesis of 591 B sealed demons.",
+    "url": "https://maxwell.customer0.dev",
+    "repo": "https://github.com/acoyfellow/maxwell",
+    "verdict": "proven",
+    "evidence": "Live at maxwell.customer0.dev (/mcp, /llms.txt, /status.json): 4/4 proof/gate.sh PASS; 591 B S0 demon evolved on edge, verified SHA-256 offline on airgapped physical R36S (45.8 us p50 in Node v20), catching live 78.1 C ABORT and 62.1 C ALLOW_S0.",
+    "shipped": "2026-12-20"
   }
 ]
