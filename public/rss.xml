@@ -6,7 +6,35 @@
 <atom:link href="https://customer0.dev/rss.xml" rel="self" type="application/rss+xml"/>
 <description>Small experiments on Cloudflare. Use the platform first, hit every sharp edge, and ship what works.</description>
 <language>en-us</language>
-<lastBuildDate>Sat, 19 Dec 2026 12:00:00 GMT</lastBuildDate>
+<lastBuildDate>Sun, 20 Dec 2026 12:00:00 GMT</lastBuildDate>
+<item>
+<title>30 r36s-voice</title>
+<link>https://spore.customer0.dev/apps/acoyfellow/r36s-voice/</link>
+<guid isPermaLink="true">https://spore.customer0.dev/apps/acoyfellow/r36s-voice/</guid>
+<pubDate>Sun, 20 Dec 2026 12:00:00 GMT</pubDate>
+<description>53 KB offline neural TTS (sanoTTS en-hfc-26k) paired with a 91 KB static AArch64 C binary and 595 B Maxwell S0 thermal gatekeeper for the $35 ARM64 R36S handheld. Physical $35 ARM64 R36S silent E2E verified via zig-compiled static snt_tiny_aarch64 (91,080 B): 1.92 s 24 kHz WAV in 151.0 ms (12.7x RT, RTF 0.0786) at 55.0-&gt;58.6 C (&lt;65 C, 0 aplay); live browser app streams first PCM chunk in 26.9 ms (2,290-word offline G2P, 0 B network). Source: https://github.com/acoyfellow/r36s-voice</description>
+</item>
+<item>
+<title>29 s0-voice</title>
+<link>https://s0-voice.customer0.dev</link>
+<guid isPermaLink="true">https://s0-voice.customer0.dev</guid>
+<pubDate>Sun, 20 Dec 2026 12:00:00 GMT</pubDate>
+<description>Zero-GPU System 0 Voice layer below cloud TTS. 53 KB SHA-256 verified voice cartridges synthesize 24 kHz speech offline in &lt;5 ms first-chunk latency at $0, with pure src/domain/ and /mcp. Live at s0-voice.customer0.dev (/mcp, /llms.txt, /status.json) and spore.customer0.dev/apps/acoyfellow/s0-voice/: 29/29 proof/gate.sh PASS, 53,254 B cartridge (sha256 66976709...), 1.56 ms warm first-chunk latency, $0 and 0 GPU. Source: https://github.com/acoyfellow/s0-voice</description>
+</item>
+<item>
+<title>28 maxwell</title>
+<link>https://maxwell.customer0.dev</link>
+<guid isPermaLink="true">https://maxwell.customer0.dev</guid>
+<pubDate>Sun, 20 Dec 2026 12:00:00 GMT</pubDate>
+<description>Counterfactual physics testbench for &lt;1 KB System 0 gatekeepers. Calibrated from physical ARM64 R36S thermal and battery runs, with 4-way fork comparison and evolutionary synthesis of 591 B sealed demons. Live at maxwell.customer0.dev (/mcp, /llms.txt, /status.json): 4/4 proof/gate.sh PASS; 591 B S0 demon evolved on edge, verified SHA-256 offline on airgapped physical R36S (45.8 us p50 in Node v20), catching live 78.1 C ABORT and 62.1 C ALLOW_S0. Source: https://github.com/acoyfellow/maxwell</description>
+</item>
+<item>
+<title>27 coi</title>
+<link>https://coi.customer0.dev</link>
+<guid isPermaLink="true">https://coi.customer0.dev</guid>
+<pubDate>Sun, 20 Dec 2026 12:00:00 GMT</pubDate>
+<description>System 0 (S0) below Tinker (S1) and Frontier LLMs (S2). Distill recurring decisions into &lt;5 KB SHA-256 sealed artifacts that run offline in &lt;1 ms at 0 tokens, and abstain cleanly when out of scope. Live at coi.customer0.dev (/mcp, /llms.txt, /status.json): 6/6 proof/gate.sh PASS; 6/6 live edge MCP checks in 180 ms; 360/360 unseen parity across x86_64 Node/Bun, isolated Recipient B, and physical ARM64 R36S. Source: https://github.com/acoyfellow/coi</description>
+</item>
 <item>
 <title>26 cosmic</title>
 <link>https://cosmic.customer0.dev</link>

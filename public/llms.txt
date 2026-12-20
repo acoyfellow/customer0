@@ -4,6 +4,10 @@
 
 ## Projects
 
+- [r36s-voice](https://spore.customer0.dev/apps/acoyfellow/r36s-voice//llms.txt): 53 KB offline neural TTS (sanoTTS en-hfc-26k) paired with a 91 KB static AArch64 C binary and 595 B Maxwell S0 thermal gatekeeper for the $35 ARM64 R36S handheld.
+- [s0-voice](https://s0-voice.customer0.dev/llms.txt): Zero-GPU System 0 Voice layer below cloud TTS. 53 KB SHA-256 verified voice cartridges synthesize 24 kHz speech offline in <5 ms first-chunk latency at $0, with pure src/domain/ and /mcp.
+- [maxwell](https://maxwell.customer0.dev/llms.txt): Counterfactual physics testbench for <1 KB System 0 gatekeepers. Calibrated from physical ARM64 R36S thermal and battery runs, with 4-way fork comparison and evolutionary synthesis of 591 B sealed demons.
+- [coi](https://coi.customer0.dev/llms.txt): System 0 (S0) below Tinker (S1) and Frontier LLMs (S2). Distill recurring decisions into <5 KB SHA-256 sealed artifacts that run offline in <1 ms at 0 tokens, and abstain cleanly when out of scope.
 - [cosmic](https://cosmic.customer0.dev/llms.txt): Spatial canvas interfaces that still feel like the web. Zoom out to 2,400 live morphing nodes, tap into native text and inputs, and let agents drive the same surface via ARIA + WebMCP.
 - [tsrs](https://tsrs.customer0.dev/llms.txt): Full TypeScript type-checking in 5 ms inside a Cloudflare Worker or an offline browser tab — Oxc @tsrs/wasm@7.1.0, zero containers. Catches agent Code Mode arg/type mistakes before a single side effect runs.
 - [firstlight](https://firstlight.customer0.dev/llms.txt): Before you trust a score, check the referee. Every test runs blind with secret planted mistakes inside fresh zero-egress env.LOADER V8 isolates, and a SQLite Durable Object seals every attempt into an Ed25519 hash-chained notebook nobody can erase.

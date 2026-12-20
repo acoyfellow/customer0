@@ -278,5 +278,25 @@
     "verdict": "proven",
     "evidence": "Live at maxwell.customer0.dev (/mcp, /llms.txt, /status.json): 4/4 proof/gate.sh PASS; 591 B S0 demon evolved on edge, verified SHA-256 offline on airgapped physical R36S (45.8 us p50 in Node v20), catching live 78.1 C ABORT and 62.1 C ALLOW_S0.",
     "shipped": "2026-12-20"
+  },
+  {
+    "n": 29,
+    "name": "s0-voice",
+    "line": "Zero-GPU System 0 Voice layer below cloud TTS. 53 KB SHA-256 verified voice cartridges synthesize 24 kHz speech offline in <5 ms first-chunk latency at $0, with pure src/domain/ and /mcp.",
+    "url": "https://s0-voice.customer0.dev",
+    "repo": "https://github.com/acoyfellow/s0-voice",
+    "verdict": "proven",
+    "evidence": "Live at s0-voice.customer0.dev (/mcp, /llms.txt, /status.json) and spore.customer0.dev/apps/acoyfellow/s0-voice/: 29/29 proof/gate.sh PASS, 53,254 B cartridge (sha256 66976709...), 1.56 ms warm first-chunk latency, $0 and 0 GPU.",
+    "shipped": "2026-12-20"
+  },
+  {
+    "n": 30,
+    "name": "r36s-voice",
+    "line": "53 KB offline neural TTS (sanoTTS en-hfc-26k) paired with a 91 KB static AArch64 C binary and 595 B Maxwell S0 thermal gatekeeper for the $35 ARM64 R36S handheld.",
+    "url": "https://spore.customer0.dev/apps/acoyfellow/r36s-voice/",
+    "repo": "https://github.com/acoyfellow/r36s-voice",
+    "verdict": "proven",
+    "evidence": "Physical $35 ARM64 R36S silent E2E verified via zig-compiled static snt_tiny_aarch64 (91,080 B): 1.92 s 24 kHz WAV in 151.0 ms (12.7x RT, RTF 0.0786) at 55.0->58.6 C (<65 C, 0 aplay); live browser app streams first PCM chunk in 26.9 ms (2,290-word offline G2P, 0 B network).",
+    "shipped": "2026-12-20"
   }
 ]
