@@ -8,18 +8,11 @@
 <language>en-us</language>
 <lastBuildDate>Sun, 20 Dec 2026 12:00:00 GMT</lastBuildDate>
 <item>
-<title>30 r36s-voice</title>
-<link>https://spore.customer0.dev/apps/acoyfellow/r36s-voice/</link>
-<guid isPermaLink="true">https://spore.customer0.dev/apps/acoyfellow/r36s-voice/</guid>
-<pubDate>Sun, 20 Dec 2026 12:00:00 GMT</pubDate>
-<description>53 KB offline neural TTS (sanoTTS en-hfc-26k) paired with a 91 KB static AArch64 C binary and 595 B Maxwell S0 thermal gatekeeper for the $35 ARM64 R36S handheld. Physical $35 ARM64 R36S silent E2E verified via zig-compiled static snt_tiny_aarch64 (91,080 B): 1.92 s 24 kHz WAV in 151.0 ms (12.7x RT, RTF 0.0786) at 55.0-&gt;58.6 C (&lt;65 C, 0 aplay); live browser app streams first PCM chunk in 26.9 ms (2,290-word offline G2P, 0 B network). Source: https://github.com/acoyfellow/r36s-voice</description>
-</item>
-<item>
 <title>29 s0-voice</title>
 <link>https://s0-voice.customer0.dev</link>
 <guid isPermaLink="true">https://s0-voice.customer0.dev</guid>
 <pubDate>Sun, 20 Dec 2026 12:00:00 GMT</pubDate>
-<description>Zero-GPU System 0 Voice layer below cloud TTS. 53 KB SHA-256 verified voice cartridges synthesize 24 kHz speech offline in &lt;5 ms first-chunk latency at $0, with pure src/domain/ and /mcp. Live at s0-voice.customer0.dev (/mcp, /llms.txt, /status.json) and spore.customer0.dev/apps/acoyfellow/s0-voice/: 29/29 proof/gate.sh PASS, 53,254 B cartridge (sha256 66976709...), 1.56 ms warm first-chunk latency, $0 and 0 GPU. Source: https://github.com/acoyfellow/s0-voice</description>
+<description>Zero-GPU System 0 Voice for constrained environments: offline PWAs, local agent CLIs, Workers, and low-RAM ARM64. 53 KB SHA-256 cartridges speak arbitrary English in &lt;25 ms at $0, escalating to cloud TTS (S2) only when needed. Live at s0-voice.customer0.dev (/mcp, /llms.txt, /status.json) and spore.customer0.dev/apps/acoyfellow/s0-voice/: 2,290-word offline G2P + stream_ids (&lt;25 ms Chrome / 1.6 ms Node first chunk, $0, 0 GPU), plus 91 KB static ARM64 C runtime verified at 12.7x RT (30 KB RAM arena). Source: https://github.com/acoyfellow/s0-voice</description>
 </item>
 <item>
 <title>28 maxwell</title>

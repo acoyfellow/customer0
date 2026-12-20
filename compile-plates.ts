@@ -54,7 +54,6 @@ const STYLES: Record<string, StyleSpec> = {
   coi:                { screen: "engraving", frame: "swiss", stamp: "S0 · 0 TOKENS · <1MS", contrast: 2.1 },
   maxwell:            { screen: "engraving", frame: "elevation", stamp: "591 B · 45.8 US", contrast: 2.1 },
   "s0-voice":         { screen: "engraving", frame: "swiss", stamp: "53 KB · 1.56MS · $0", contrast: 2.1 },
-  "r36s-voice":       { screen: "engraving", frame: "swiss", stamp: "91 KB ELF · 12.7X RT", contrast: 2.1 },
 };
 
 function hashStr(str: string): number {
