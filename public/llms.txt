@@ -4,7 +4,7 @@
 
 ## Projects
 
-- [cosmic](https://cosmic.customer0.dev/llms.txt): Zero-DOM infinite-zoom 2D instrument surfaces for humans and agents. Declarative row/col responsive layouts, choreographed spring morphing, 2,400-node SoA engine, and 2-way ARIA + WebMCP drivability.
+- [cosmic](https://cosmic.customer0.dev/llms.txt): Spatial canvas interfaces that still feel like the web. Zoom out to 2,400 live morphing nodes, tap into native text and inputs, and let agents drive the same surface via ARIA + WebMCP.
 - [tsrs](https://tsrs.customer0.dev/llms.txt): Full TypeScript type-checking in 5 ms inside a Cloudflare Worker or an offline browser tab — Oxc @tsrs/wasm@7.1.0, zero containers. Catches agent Code Mode arg/type mistakes before a single side effect runs.
 - [firstlight](https://firstlight.customer0.dev/llms.txt): Before you trust a score, check the referee. Every test runs blind with secret planted mistakes inside fresh zero-egress env.LOADER V8 isolates, and a SQLite Durable Object seals every attempt into an Ed25519 hash-chained notebook nobody can erase.
 - [baro](https://baro.customer0.dev/llms.txt): Stop 3am runaway agent loops before they burn $400 on Opus. A zero-dependency 6->6->4 handwired neural circuit wired to Cloudflare Alerts routes easy work to fast models and sheds runaway retries in ~1 us.

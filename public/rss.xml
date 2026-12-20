@@ -12,7 +12,7 @@
 <link>https://cosmic.customer0.dev</link>
 <guid isPermaLink="true">https://cosmic.customer0.dev</guid>
 <pubDate>Sat, 19 Dec 2026 12:00:00 GMT</pubDate>
-<description>Zero-DOM infinite-zoom 2D instrument surfaces for humans and agents. Declarative row/col responsive layouts, choreographed spring morphing, 2,400-node SoA engine, and 2-way ARIA + WebMCP drivability. Live PWA at cosmic.customer0.dev (28/28 tests pass, 0 browser errors): 2,400-node Float32Array SoA spring step measured at 0.006-0.015 ms with viewport frustum culling, 23-module SINK view, portrait-mobile auto-stacking, and 2-way sr-only ARIA + window.__cosmic mirror. Source: https://github.com/acoyfellow/cosmic</description>
+<description>Spatial canvas interfaces that still feel like the web. Zoom out to 2,400 live morphing nodes, tap into native text and inputs, and let agents drive the same surface via ARIA + WebMCP. Live PWA at cosmic.customer0.dev (28/28 tests pass, 0 browser errors): 2,400-node Float32Array SoA spring step measured at 0.006-0.015 ms with viewport frustum culling, 23-module SINK view, portrait-mobile auto-stacking, and 2-way sr-only ARIA + window.__cosmic mirror. Source: https://github.com/acoyfellow/cosmic</description>
 </item>
 <item>
 <title>25 tsrs</title>

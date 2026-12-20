@@ -252,7 +252,7 @@
  {
   "n": 26,
   "name": "cosmic",
-  "line": "Zero-DOM infinite-zoom 2D instrument surfaces for humans and agents. Declarative row/col responsive layouts, choreographed spring morphing, 2,400-node SoA engine, and 2-way ARIA + WebMCP drivability.",
+  "line": "Spatial canvas interfaces that still feel like the web. Zoom out to 2,400 live morphing nodes, tap into native text and inputs, and let agents drive the same surface via ARIA + WebMCP.",
   "url": "https://cosmic.customer0.dev",
   "repo": "https://github.com/acoyfellow/cosmic",
   "verdict": "proven",
