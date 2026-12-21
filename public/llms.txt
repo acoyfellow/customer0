@@ -4,6 +4,7 @@
 
 ## Projects
 
+- [edge-model-catalog](https://catalog.customer0.dev/llms.txt): Fifty-one open-weight models sized to fit Cloudflare Durable Objects with zero containers and zero GPUs. Click or swipe any pleated fold to inspect its spec and compare side by side.
 - [cap-os](https://cap-os.customer0.dev/llms.txt): A 699-byte capability microkernel for AI agents. Touch /mnt/secrets and a sticky host latch returns -EPERM on every /mnt/net read or write.
 - [pixel-stego-app](https://pixel-stego-app.customer0.dev/llms.txt): Hides a tiny working app inside the pixels of a normal PNG image without changing how it looks. Drag the X-ray slider to reveal the hidden bits or drop any PNG to run it.
 - [qr-airgap-handoff](https://qr-airgap-handoff.customer0.dev/llms.txt): Sends data between two screens using flashing color blocks with no Wi-Fi, no Bluetooth, and no cables. Toggle dropped frames or noise to test recovery.

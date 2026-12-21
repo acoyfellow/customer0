@@ -348,5 +348,15 @@
   "verdict": "proven",
   "evidence": "Live at cap-os.customer0.dev and spore.customer0.dev/acoyfellow/cap-os: 699 B C and 707 B Zig Wasm kernels (2,553x smaller than Linux 7.3), 64 B verified ARM64 gate leaf, 121/121 tests pass.",
   "shipped": "2026-12-21"
+ },
+ {
+  "n": 36,
+  "name": "edge-model-catalog",
+  "line": "Fifty-one open-weight models sized to fit Cloudflare Durable Objects with zero containers and zero GPUs. Click or swipe any pleated fold to inspect its spec and compare side by side.",
+  "url": "https://catalog.customer0.dev",
+  "repo": "https://github.com/acoyfellow/edge-model-catalog",
+  "verdict": "proven",
+  "evidence": "Live at catalog.customer0.dev: 51 checkpoints modelled at 30 MiB/DO plus measured receipts (Nemotron 30B 397 ms/tok best median step across 1,489 DOs, 28x RpcTarget billing cut, 25.6x Petals recovery, 2.06x chunked chaining, 0 OOMs in 80 warm runs).",
+  "shipped": "2026-12-21"
  }
 ]

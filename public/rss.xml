@@ -8,6 +8,13 @@
 <language>en-us</language>
 <lastBuildDate>Mon, 21 Dec 2026 12:00:00 GMT</lastBuildDate>
 <item>
+<title>36 edge-model-catalog</title>
+<link>https://catalog.customer0.dev</link>
+<guid isPermaLink="true">https://catalog.customer0.dev</guid>
+<pubDate>Mon, 21 Dec 2026 12:00:00 GMT</pubDate>
+<description>Fifty-one open-weight models sized to fit Cloudflare Durable Objects with zero containers and zero GPUs. Click or swipe any pleated fold to inspect its spec and compare side by side. Live at catalog.customer0.dev: 51 checkpoints modelled at 30 MiB/DO plus measured receipts (Nemotron 30B 397 ms/tok best median step across 1,489 DOs, 28x RpcTarget billing cut, 25.6x Petals recovery, 2.06x chunked chaining, 0 OOMs in 80 warm runs). Source: https://github.com/acoyfellow/edge-model-catalog</description>
+</item>
+<item>
 <title>35 cap-os</title>
 <link>https://cap-os.customer0.dev</link>
 <guid isPermaLink="true">https://cap-os.customer0.dev</guid>
