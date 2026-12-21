@@ -5,11 +5,11 @@
 ## Projects
 
 - [cap-os](https://cap-os.customer0.dev/llms.txt): A 699-byte capability microkernel for AI agents. Touch /mnt/secrets and a sticky host latch returns -EPERM on every /mnt/net read or write.
-- [pixel-stego-app](https://pixel-stego-app.customer0.dev/llms.txt): Hides a working JSON UI app inside the lowest bit of each RGB pixel in a PNG. Drag the X-ray slider to inspect the bits, or drop any encoded PNG to run it.
-- [qr-airgap-handoff](https://qr-airgap-handoff.customer0.dev/llms.txt): Sends state across an airgap at 15 fps using a fountain-coded 8-color grid. Toggle dropped frames or camera noise to see if the receiver still recovers it.
-- [shader-vm](https://shader-vm.customer0.dev/llms.txt): Runs an int8 matrix multiply inside a WebGL2 fragment shader using a 256x256 RGBA8 texture as weights, checked against CPU every frame.
-- [do-brain-xray](https://do-brain-xray.customer0.dev/llms.txt): 48 Durable Object shards laid out in 3D across 6 Cloudflare colos. Click any shard to hibernate it or add noise, and watch token routing shift.
-- [cosmic-qr-brain](https://cosmic-qr-brain.customer0.dev/llms.txt): Packs a 371-weight int8 neural net and its UI into one 607-byte QR code. Scan the QR straight from its own canvas pixels to decode and run it offline.
+- [pixel-stego-app](https://pixel-stego-app.customer0.dev/llms.txt): Hides a tiny working app inside the pixels of a normal PNG image without changing how it looks. Drag the X-ray slider to reveal the hidden bits or drop any PNG to run it.
+- [qr-airgap-handoff](https://qr-airgap-handoff.customer0.dev/llms.txt): Sends data between two screens using flashing color blocks with no Wi-Fi, no Bluetooth, and no cables. Toggle dropped frames or noise to test recovery.
+- [shader-vm](https://shader-vm.customer0.dev/llms.txt): Uses your graphics card to store an AI brain inside a green image and run the math every frame, double-checked against regular JavaScript.
+- [do-brain-xray](https://do-brain-xray.customer0.dev/llms.txt): See an AI model split across 48 tiny servers in 6 cities. Hit Play tour or click any server to turn it off and watch traffic route around it.
+- [cosmic-qr-brain](https://cosmic-qr-brain.customer0.dev/llms.txt): A tiny AI and its whole app stuffed into one QR code. Point your phone camera at it or tap Scan to run it with no server.
 - [s0-voice](https://s0-voice.customer0.dev/llms.txt): Zero-GPU System 0 Voice for constrained environments: offline PWAs, local agent CLIs, Workers, and low-RAM ARM64. 53 KB SHA-256 cartridges speak arbitrary English in <25 ms at $0, escalating to cloud TTS (S2) only when needed.
 - [maxwell](https://maxwell.customer0.dev/llms.txt): Counterfactual physics testbench for <1 KB System 0 gatekeepers. Calibrated from physical ARM64 R36S thermal and battery runs, with 4-way fork comparison and evolutionary synthesis of 591 B sealed demons.
 - [coi](https://coi.customer0.dev/llms.txt): System 0 (S0) below Tinker (S1) and Frontier LLMs (S2). Distill recurring decisions into <5 KB SHA-256 sealed artifacts that run offline in <1 ms at 0 tokens, and abstain cleanly when out of scope.
