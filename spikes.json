@@ -196,7 +196,7 @@
     "url": "https://pop.customer0.dev",
     "repo": "https://github.com/acoyfellow/bitproof/tree/main/pop",
     "verdict": "proven",
-    "evidence": "454,305-domain blocklist on each stick, p50 89 µs decisions; PoP powered off mid-attack lost 0 of 629; an attack starting on a stick is blocked in the Worker, with bans crossing in 138-201 ms.",
+    "evidence": "454,305-domain blocklist on each stick, p50 89 \u00b5s decisions; PoP powered off mid-attack lost 0 of 629; an attack starting on a stick is blocked in the Worker, with bans crossing in 138-201 ms.",
     "shipped": "2026-12-04"
   },
   {
@@ -242,7 +242,7 @@
   {
     "n": 25,
     "name": "tsrs",
-    "line": "Full TypeScript type-checking in 5 ms inside a Cloudflare Worker or an offline browser tab — Oxc @tsrs/wasm@7.1.0, zero containers. Catches agent Code Mode arg/type mistakes before a single side effect runs.",
+    "line": "Full TypeScript type-checking in 5 ms inside a Cloudflare Worker or an offline browser tab \u2014 Oxc @tsrs/wasm@7.1.0, zero containers. Catches agent Code Mode arg/type mistakes before a single side effect runs.",
     "url": "https://tsrs.customer0.dev",
     "repo": "https://github.com/acoyfellow/tsc-rs-worker",
     "verdict": "proven",
@@ -337,6 +337,16 @@
     "repo": "https://spore.customer0.dev/acoyfellow/pixel-stego-app",
     "verdict": "proven",
     "evidence": "Live at pixel-stego-app.customer0.dev and spore.customer0.dev/acoyfellow/pixel-stego-app: pure-JS PNG LSB encoder/decoder for deflated Cosmic specs, bit-plane X-ray slider, and drag-and-drop PNG boot.",
+    "shipped": "2026-12-21"
+  },
+  {
+    "n": 35,
+    "name": "cap-os",
+    "line": "A 699-byte capability microkernel for AI agents. Touch /mnt/secrets and a sticky host latch returns -EPERM on every /mnt/net read or write.",
+    "url": "https://cap-os.customer0.dev",
+    "repo": "https://spore.customer0.dev/acoyfellow/cap-os",
+    "verdict": "proven",
+    "evidence": "Live at cap-os.customer0.dev and spore.customer0.dev/acoyfellow/cap-os: 699 B C and 707 B Zig Wasm kernels (2,553x smaller than Linux 7.3), 64 B verified ARM64 gate leaf, 121/121 tests pass.",
     "shipped": "2026-12-21"
   }
 ]

@@ -58,6 +58,7 @@ const STYLES: Record<string, StyleSpec> = {
   "pixel-stego-app":  { screen: "engraving", frame: "swiss", stamp: "RGB LSB · PNG BOOT", contrast: 2.1 },
   coi:                { screen: "engraving", frame: "swiss", stamp: "S0 · 0 TOKENS · <1MS", contrast: 2.1 },
   maxwell:            { screen: "engraving", frame: "elevation", stamp: "591 B · 45.8 US", contrast: 2.1 },
+  "cap-os":           { screen: "engraving", frame: "swiss", stamp: "699 B · 5 SYSCALLS", contrast: 2.1 },
   "s0-voice":         { screen: "engraving", frame: "swiss", stamp: "53 KB · 1.56MS · $0", contrast: 2.1 },
 };
 

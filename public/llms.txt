@@ -4,6 +4,7 @@
 
 ## Projects
 
+- [cap-os](https://cap-os.customer0.dev/llms.txt): A 699-byte capability microkernel for AI agents. Touch /mnt/secrets and a sticky host latch returns -EPERM on every /mnt/net read or write.
 - [pixel-stego-app](https://pixel-stego-app.customer0.dev/llms.txt): Hides a working JSON UI app inside the lowest bit of each RGB pixel in a PNG. Drag the X-ray slider to inspect the bits, or drop any encoded PNG to run it.
 - [qr-airgap-handoff](https://qr-airgap-handoff.customer0.dev/llms.txt): Sends state across an airgap at 15 fps using a fountain-coded 8-color grid. Toggle dropped frames or camera noise to see if the receiver still recovers it.
 - [shader-vm](https://shader-vm.customer0.dev/llms.txt): Runs an int8 matrix multiply inside a WebGL2 fragment shader using a 256x256 RGBA8 texture as weights, checked against CPU every frame.
