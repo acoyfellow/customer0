@@ -549,8 +549,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
       <h2><span class="num">34</span><a href="https://pixel-stego-app.customer0.dev">pixel-stego-app</a></h2>
       <span class="num">2026-12-21</span>
     </div>
-    <p>Hide entire interactive Cosmic JSON UI apps inside the RGB least-significant bits of an ordinary lossless PNG — inspect the hidden bit-plane with an X-Ray slider or drop any PNG to boot it.</p>
-    <p class="ev">Live at pixel-stego-app.customer0.dev and spore.customer0.dev/acoyfellow/pixel-stego-app: pure-JS PNG encoder/decoder packing deflated Cosmic specs into 1-bit RGB LSBs with &lt;0.4% PSNR delta, interactive bit-plane X-Ray, and drag-and-drop PNG app boot.</p>
+    <p>Hides a working JSON UI app inside the lowest bit of each RGB pixel in a PNG. Drag the X-ray slider to inspect the bits, or drop any encoded PNG to run it.</p>
+    <p class="ev">Live at pixel-stego-app.customer0.dev and spore.customer0.dev/acoyfellow/pixel-stego-app: pure-JS PNG LSB encoder/decoder for deflated Cosmic specs, bit-plane X-ray slider, and drag-and-drop PNG boot.</p>
     <p class="links"><a href="https://spore.customer0.dev/acoyfellow/pixel-stego-app">source</a> · <a href="https://pixel-stego-app.customer0.dev/llms.txt">llms.txt</a></p>
   </div>
 </li>
@@ -561,8 +561,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
       <h2><span class="num">33</span><a href="https://qr-airgap-handoff.customer0.dev">qr-airgap-handoff</a></h2>
       <span class="num">2026-12-21</span>
     </div>
-    <p>Optical airgap checkpoint transfer at 15 FPS: an LT-fountain 8-color QR transmitter and pixel-sampling receiver that recovers agent state across simulated camera noise and dropped frames.</p>
-    <p class="ev">Live at qr-airgap-handoff.customer0.dev and spore.customer0.dev/acoyfellow/qr-airgap-handoff: Luby Transform fountain encoder + belief-propagation peeling decoder sampling raw RGB canvas pixels at 15 FPS with controllable drop/noise injection and verified CRC-32 handoff.</p>
+    <p>Sends state across an airgap at 15 fps using a fountain-coded 8-color grid. Toggle dropped frames or camera noise to see if the receiver still recovers it.</p>
+    <p class="ev">Live at qr-airgap-handoff.customer0.dev and spore.customer0.dev/acoyfellow/qr-airgap-handoff: Luby Transform fountain encoder and pixel-sampling decoder at 15 fps with drop/noise controls and CRC-32 check.</p>
     <p class="links"><a href="https://spore.customer0.dev/acoyfellow/qr-airgap-handoff">source</a> · <a href="https://qr-airgap-handoff.customer0.dev/llms.txt">llms.txt</a></p>
   </div>
 </li>
@@ -573,8 +573,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
       <h2><span class="num">32</span><a href="https://shader-vm.customer0.dev">shader-vm</a></h2>
       <span class="num">2026-12-21</span>
     </div>
-    <p>Run int8 neural matrix-vector inference inside a WebGL2 GLSL fragment shader on a 256x256 RGBA8 weight texture, cross-verified bit-for-bit against CPU with live GPU self-mutation.</p>
-    <p class="ev">Live at shader-vm.customer0.dev and spore.customer0.dev/acoyfellow/shader-vm: RGBA8 weight texture VM executing quantized matvec in GLSL with readPixels Cosmic UI readback, CPU reference delta check (0.0000 max error), and live weight mutation.</p>
+    <p>Runs an int8 matrix multiply inside a WebGL2 fragment shader using a 256x256 RGBA8 texture as weights, checked against CPU every frame.</p>
+    <p class="ev">Live at shader-vm.customer0.dev and spore.customer0.dev/acoyfellow/shader-vm: 262,144 int8 weights in an RGBA8 texture, GLSL matvec readback verified against CPU reference, plus live GPU weight mutation.</p>
     <p class="links"><a href="https://spore.customer0.dev/acoyfellow/shader-vm">source</a> · <a href="https://shader-vm.customer0.dev/llms.txt">llms.txt</a></p>
   </div>
 </li>
@@ -585,8 +585,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
       <h2><span class="num">31</span><a href="https://do-brain-xray.customer0.dev">do-brain-xray</a></h2>
       <span class="num">2026-12-21</span>
     </div>
-    <p>Surgical MRI 3D WebGL2 x-ray of a 48-shard Durable Object transformer across 6 Cloudflare colos — click any shard to hibernate it, inject Gaussian perturbations, and watch token routing adapt.</p>
-    <p class="ev">Live at do-brain-xray.customer0.dev and spore.customer0.dev/acoyfellow/do-brain-xray: 48-shard 3D WebGL2 raycasted cluster across SJC/ORD/IAD/LHR/FRA/NRT with per-shard click-to-freeze hibernation, live weight perturbation injection, and real-time latency/entropy telemetry.</p>
+    <p>48 Durable Object shards laid out in 3D across 6 Cloudflare colos. Click any shard to hibernate it or add noise, and watch token routing shift.</p>
+    <p class="ev">Live at do-brain-xray.customer0.dev and spore.customer0.dev/acoyfellow/do-brain-xray: WebGL2 cluster across SJC, ORD, IAD, LHR, FRA, and NRT with click-to-hibernate shards and live noise injection.</p>
     <p class="links"><a href="https://spore.customer0.dev/acoyfellow/do-brain-xray">source</a> · <a href="https://do-brain-xray.customer0.dev/llms.txt">llms.txt</a></p>
   </div>
 </li>
@@ -597,8 +597,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
       <h2><span class="num">30</span><a href="https://cosmic-qr-brain.customer0.dev">cosmic-qr-brain</a></h2>
       <span class="num">2026-12-21</span>
     </div>
-    <p>An entire trained neural network and its Cosmic JSON UI packed into one 607-byte QR v17 receipt — scan its own canvas pixels to decode and boot the weights live with zero server.</p>
-    <p class="ev">Live at cosmic-qr-brain.customer0.dev and spore.customer0.dev/acoyfellow/cosmic-qr-brain: 371 int8 weights + 236-byte UI spec fit inside a single 85x85 QR v17 (607 B), decoded directly from canvas pixels via pure-JS Reed-Solomon and running interactive inference in-browser.</p>
+    <p>Packs a 371-weight int8 neural net and its UI into one 607-byte QR code. Scan the QR straight from its own canvas pixels to decode and run it offline.</p>
+    <p class="ev">Live at cosmic-qr-brain.customer0.dev and spore.customer0.dev/acoyfellow/cosmic-qr-brain: 371 int8 weights + 217-byte UI spec fit in a single 85x85 QR v17 (607 B), decoded from canvas pixels in pure JS.</p>
     <p class="links"><a href="https://spore.customer0.dev/acoyfellow/cosmic-qr-brain">source</a> · <a href="https://cosmic-qr-brain.customer0.dev/llms.txt">llms.txt</a></p>
   </div>
 </li>
