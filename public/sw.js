@@ -1,4 +1,4 @@
-const CACHE = "c0-f33ce105dd9d";
+const CACHE = "c0-39d649240d70";
 const FILES = [
   "/",
   "/llms.txt",
