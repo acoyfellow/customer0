@@ -1,46 +1,46 @@
 # customer0
 
-> Small experiments on Cloudflare. Use the platform first, hit every sharp edge, and ship what works.
+> Small experiments built on Cloudflare Workers and Durable Objects. Try things directly on the platform and keep what works.
 
 ## Projects
 
-- [lobe](https://lobe.customer0.dev/llms.txt): Stackable 33 KiB binary .lobe adapter cartridges on one frozen 19-DO LFM2-1.2B spine with a 1.367 us/tok drift critic, CLI, HTTP API, and Streamable HTTP MCP server. Mint and compose cartridges in ~13 ms without waking other model pools.
-- [edge-model-catalog](https://catalog.customer0.dev/llms.txt): Fifty-one open-weight models sized to fit Cloudflare Durable Objects with zero containers and zero GPUs. Click or swipe any pleated fold to inspect its spec and compare side by side.
-- [cap-os](https://cap-os.customer0.dev/llms.txt): A 699-byte capability microkernel for AI agents. Touch /mnt/secrets and a sticky host latch returns -EPERM on every /mnt/net read or write.
-- [pixel-stego-app](https://pixel-stego-app.customer0.dev/llms.txt): Hides a tiny working app inside the pixels of a normal PNG image without changing how it looks. Drag the X-ray slider to reveal the hidden bits or drop any PNG to run it.
-- [qr-airgap-handoff](https://qr-airgap-handoff.customer0.dev/llms.txt): Sends data between two screens using flashing color blocks with no Wi-Fi, no Bluetooth, and no cables. Toggle dropped frames or noise to test recovery.
-- [shader-vm](https://shader-vm.customer0.dev/llms.txt): Uses your graphics card to store an AI brain inside a green image and run the math every frame, double-checked against regular JavaScript.
-- [do-brain-xray](https://do-brain-xray.customer0.dev/llms.txt): See an AI model split across 48 tiny servers in 6 cities. Hit Play tour or click any server to turn it off and watch traffic route around it.
+- [lobe](https://lobe.customer0.dev/llms.txt): Stackable 33 KiB adapter cartridges on a shared Durable Object model spine that load and combine in ~13 ms.
+- [edge-model-catalog](https://catalog.customer0.dev/llms.txt): Fifty-one open-weight models sized to fit inside Cloudflare Durable Objects with no containers and no GPUs.
+- [cap-os](https://cap-os.customer0.dev/llms.txt): A 699-byte capability microkernel for agents: once a process reads /mnt/secrets, a sticky latch blocks every /mnt/net call.
+- [pixel-stego-app](https://pixel-stego-app.customer0.dev/llms.txt): Hides a tiny working app inside the pixels of a normal PNG image without changing how it looks. Drag the X-ray slider to see the hidden bits.
+- [qr-airgap-handoff](https://qr-airgap-handoff.customer0.dev/llms.txt): Sends data between two screens using flashing color blocks with no Wi-Fi, no Bluetooth, and no cables.
+- [shader-vm](https://shader-vm.customer0.dev/llms.txt): Stores an AI brain inside a green image on your graphics card and runs the math every frame, double-checked against JavaScript.
+- [do-brain-xray](https://do-brain-xray.customer0.dev/llms.txt): Visualizes an AI model split across 48 tiny servers in 6 cities. Hit Play tour or click any server to turn it off and watch traffic reroute.
 - [cosmic-qr-brain](https://cosmic-qr-brain.customer0.dev/llms.txt): A tiny AI and its whole app stuffed into one QR code. Point your phone camera at it or tap Scan to run it with no server.
-- [s0-voice](https://s0-voice.customer0.dev/llms.txt): Zero-GPU System 0 Voice for constrained environments: offline PWAs, local agent CLIs, Workers, and low-RAM ARM64. 53 KB SHA-256 cartridges speak arbitrary English in <25 ms at $0, escalating to cloud TTS (S2) only when needed.
-- [maxwell](https://maxwell.customer0.dev/llms.txt): Counterfactual physics testbench for <1 KB System 0 gatekeepers. Calibrated from physical ARM64 R36S thermal and battery runs, with 4-way fork comparison and evolutionary synthesis of 591 B sealed demons.
-- [coi](https://coi.customer0.dev/llms.txt): System 0 (S0) below Tinker (S1) and Frontier LLMs (S2). Distill recurring decisions into <5 KB SHA-256 sealed artifacts that run offline in <1 ms at 0 tokens, and abstain cleanly when out of scope.
-- [cosmic](https://cosmic.customer0.dev/llms.txt): Spatial canvas interfaces that still feel like the web. Zoom out to 2,400 live morphing nodes, tap into native text and inputs, and let agents drive the same surface via ARIA + WebMCP.
-- [tsrs](https://tsrs.customer0.dev/llms.txt): Full TypeScript type-checking in 5 ms inside a Cloudflare Worker or an offline browser tab — Oxc @tsrs/wasm@7.1.0, zero containers. Catches agent Code Mode arg/type mistakes before a single side effect runs.
-- [firstlight](https://firstlight.customer0.dev/llms.txt): Before you trust a score, check the referee. Every test runs blind with secret planted mistakes inside fresh zero-egress env.LOADER V8 isolates, and a SQLite Durable Object seals every attempt into an Ed25519 hash-chained notebook nobody can erase.
-- [baro](https://baro.customer0.dev/llms.txt): Stop 3am runaway agent loops before they burn $400 on Opus. A zero-dependency 6->6->4 handwired neural circuit wired to Cloudflare Alerts routes easy work to fast models and sheds runaway retries in ~1 us.
-- [effect-contracts](https://contracts.customer0.dev/llms.txt): Your agent only touches what you allow. List the files, env bindings, SQL tables, hosts, and commands a task may touch; the check reads the real git diff, names every change outside that list, and signs the result.
-- [assay](https://assay.customer0.dev/llms.txt): Coding agents checked by tests they never see, driven by locked contracts and a Durable Object Alarm heartbeat. Key-isolated relay, Imprint repo maps, Accrete isolate tools, Sundog Warden, and forked Spore grading in one Worker.
-- [pop](https://pop.customer0.dev/llms.txt): A Cloudflare PoP on a $15 ESP32. Two sticks and one Worker share one policy and one state: DNS blocklist, agent egress rules, 1 byte per client.
-- [bitproof](https://bitproof.customer0.dev/llms.txt): Block agent tool calls by capability, with 8 bytes of history per session. Deny rules proven with DPLL and compiled to WebAssembly.
-- [sundog](https://sundog.customer0.dev/llms.txt): Small owned weights beat cloud AI on Cloudflare work (Rev 0.7): 18/18 (100%) official Docker blind cf-build-bench on one 19 MB local LoRA ($0/task, 18/18 strict tsc), 11/12 live cf CLI (0.0% hallucination), 36/40 cf-field-bench (+60 pts vs FP8, PASS_ZERO_LEAK), 60.5 KB self-training TriageDO (-90% cloud LLM triage @ 92.2% acc, 2.6 us/head, 0 GPU), and 16.6 KB self-healing DO Warden (39 ms med).
-- [scout](https://scout.customer0.dev/llms.txt): Fuzz the state machine, not the pixels. Turns preview deploys into a fuzzable WebMCP state graph with fault injection, delta-debugging shrinking, and main-vs-PR lockstep diffing.
-- [blank](https://blank.customer0.dev/llms.txt): One Cloudflare Durable Object for parallel coding agents. Starts blank; agents post tasks, claim work with leases, ask you only when stuck, and close every task with a receipt.
-- [spore](https://spore.customer0.dev/llms.txt): Real Linux 7.x running warm inside a Cloudflare Durable Object via unkernel (Wasm + JSPI), with no containers.
-- [train](https://train.customer0.dev/llms.txt): Train small AI models without renting GPUs, using CPUs, browser WebGPU tabs, and one Cloudflare Durable Object.
-- [rail](https://rail.customer0.dev/llms.txt): Minimal trunk-based CI/CD entirely on Cloudflare primitives. Push to an Artifacts repo; one Workflow runs R2 lockfile cache, 4 parallel Sandbox checks, a network-isolated Worker Loader preview gate, atomic DO promotion, and emits human + JSON receipts.
-- [cloudterm](https://cloudterm.customer0.dev/llms.txt): Tiny DOM web terminal on @chenglou/pretext: selectable text, 0 ms agent readability, no WASM.
-- [trees](https://trees.customer0.dev/llms.txt): One Intent UI document, six UI trees. A small IAP host built from the spec renders it through HTML and terminal bindings; build a view once from an intent, then every tree reuses it.
-- [mcp-trust](https://trust.customer0.dev/llms.txt): An MCP gateway that lets an agent write only to the places you named in your own prompt, and call only the provider you named.
-- [radar](https://radar.customer0.dev/llms.txt): Reads new arXiv papers each day, scores them for agent work, and hands the best to my-ax as tools.
-- [ghost](https://ghost.customer0.dev/llms.txt): Before an agent clicks, will the click land? A model that writes the rule beats a model that looks at the page.
-- [teeth](https://teeth.customer0.dev/llms.txt): Plants small bugs in changed TypeScript files, runs the real tests against each, and reports the share the tests catch.
-- [hand](https://hand.coey.dev/llms.txt): Computer use without pixel guessing. The device lists what can be clicked, Clef picks one with a probability, a writer is called only for new text.
-- [accrete](https://accrete.customer0.dev/llms.txt): Build each npm CLI your agent calls once in a container, check it against the real tool, then run the saved copy in an isolate with no container boot.
-- [amber](https://amber.customer0.dev/llms.txt): Pause code your agent wrote. A script stops at tool() until a human answers, then resumes mid-loop with no replay.
-- [marionette](https://marionette.customer0.dev/llms.txt): Hard ideas you can poke: autoscaling, PID, interlocks, sync. Each page is a tiny neural network wired by hand, with no ifs.
-- [port](https://port.customer0.dev/llms.txt): Install agent infra on your own Cloudflare account. Preview it, keep it, or tear it down.
-- [tether](https://tether.customer0.dev/llms.txt): Check what an agent says it did against the output it did it with.
+- [s0-voice](https://s0-voice.customer0.dev/llms.txt): Offline zero-GPU English speech synthesizer in a 53 KB cartridge that speaks in under 25 ms in a browser, CLI, or Worker.
+- [maxwell](https://maxwell.customer0.dev/llms.txt): Testbench for tiny (<1 KB) local gatekeepers, calibrated against real ARM64 handheld thermal and battery runs.
+- [coi](https://coi.customer0.dev/llms.txt): Distills recurring agent decisions into tiny SHA-256 sealed kernels (<5 KB) that run offline in under 1 ms at zero token cost.
+- [cosmic](https://cosmic.customer0.dev/llms.txt): A 60 FPS canvas UI engine with native text and inputs, keyboard accessibility, SEO, and WebMCP tool controls.
+- [tsrs](https://tsrs.customer0.dev/llms.txt): Runs full TypeScript type-checking in 5 ms inside a Cloudflare Worker or offline browser tab via WebAssembly, with no containers.
+- [firstlight](https://firstlight.customer0.dev/llms.txt): Runs agent benchmarks inside fresh network-isolated V8 isolates with planted edge cases and signs every result with Ed25519.
+- [baro](https://baro.customer0.dev/llms.txt): Catches runaway coding-agent retry loops in microseconds using a tiny hand-wired circuit hooked into Cloudflare Alerts.
+- [effect-contracts](https://contracts.customer0.dev/llms.txt): Lists the exact files, tables, hosts, and commands an agent is allowed to touch, then checks the real git diff against that list.
+- [assay](https://assay.customer0.dev/llms.txt): Grades coding agents against hidden tests in isolated worktrees on a Durable Object schedule, returning one verified branch.
+- [pop](https://pop.customer0.dev/llms.txt): Runs a mini Cloudflare-style edge node on a $15 ESP32 board sharing a DNS blocklist and agent egress policy with a Worker.
+- [bitproof](https://bitproof.customer0.dev/llms.txt): Blocks disallowed agent tool calls using proven deny rules compiled to WebAssembly with 8 bytes of state per session.
+- [sundog](https://sundog.customer0.dev/llms.txt): Trains small local LoRA weights and tiny Durable Object classifiers that beat cloud LLMs on routine Cloudflare tasks at $0 per run.
+- [scout](https://scout.customer0.dev/llms.txt): Tests preview deploys by exploring their real app state graph, injecting faults, and shrinking failing steps down to a minimal repro.
+- [blank](https://blank.customer0.dev/llms.txt): A shared Durable Object board where parallel coding agents post tasks, claim work, ask when stuck, and log results.
+- [spore](https://spore.customer0.dev/llms.txt): Runs Linux inside a Cloudflare Durable Object via WebAssembly with no containers.
+- [train](https://train.customer0.dev/llms.txt): Trains small models using spare CPUs, browser WebGPU tabs, and one Durable Object instead of renting cloud GPUs.
+- [rail](https://rail.customer0.dev/llms.txt): Simple CI/CD built on Cloudflare: push code, run parallel sandbox checks, preview in an isolated Worker, and promote atomically.
+- [cloudterm](https://cloudterm.customer0.dev/llms.txt): A lightweight web terminal built in plain DOM with selectable text, instant agent reading, and no WebAssembly.
+- [trees](https://trees.customer0.dev/llms.txt): Write one UI description and render it to both HTML and terminal views without rebuilding the layout.
+- [mcp-trust](https://trust.customer0.dev/llms.txt): An MCP proxy that only lets an agent write to the exact targets and providers you named in your prompt.
+- [radar](https://radar.customer0.dev/llms.txt): Reads new arXiv papers every day, scores them for practical agent work, and exposes the best ones as tools.
+- [ghost](https://ghost.customer0.dev/llms.txt): Predicts whether an agent click will actually work before clicking, by generating a small check rule instead of staring at pixels.
+- [teeth](https://teeth.customer0.dev/llms.txt): Plants small bugs in changed TypeScript files, runs your real test suite against each one, and reports how many bugs your tests catch.
+- [hand](https://hand.coey.dev/llms.txt): Controls a computer by reading the real list of clickable elements instead of guessing coordinates from screenshots.
+- [accrete](https://accrete.customer0.dev/llms.txt): Builds an npm CLI once in a container, checks it against the real tool, and runs the saved copy inside a fast Worker isolate.
+- [amber](https://amber.customer0.dev/llms.txt): Pauses JavaScript an agent wrote whenever it hits a human approval step, then resumes right where it left off with no replay.
+- [marionette](https://marionette.customer0.dev/llms.txt): Interactive demos of autoscaling, PID controllers, interlocks, and sync, each wired as a tiny hand-built neural net with no if statements.
+- [port](https://port.customer0.dev/llms.txt): Installs agent tools on your own Cloudflare account so you can preview, keep, or delete them.
+- [tether](https://tether.customer0.dev/llms.txt): Checks whether what an agent claims it did actually matches the command output it got back.
 
 ## Data
 

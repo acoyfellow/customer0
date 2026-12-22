@@ -18,7 +18,7 @@ const root = import.meta.dir;
 const out = join(root, "public");
 const spikes: Spike[] = JSON.parse(readFileSync(join(root, "spikes.json"), "utf8"));
 const site = ["https:", "", "customer0.dev"].join("/");
-const subtitle = "Small experiments on Cloudflare. Use the platform first, hit every sharp edge, and ship what works.";
+const subtitle = "Small experiments built on Cloudflare Workers and Durable Objects. Try things directly on the platform and keep what works.";
 
 const escape = (text: string) =>
   text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");

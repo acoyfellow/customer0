@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>customer0</title>
-<meta name="description" content="Small experiments on Cloudflare. Use the platform first, hit every sharp edge, and ship what works.">
+<meta name="description" content="Small experiments built on Cloudflare Workers and Durable Objects. Try things directly on the platform and keep what works.">
 <link rel="canonical" href="https://customer0.dev/">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="alternate" type="application/json" href="/spikes.json">
@@ -18,7 +18,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:title" content="customer0">
-<meta property="og:description" content="Small experiments on Cloudflare. Use the platform first, hit every sharp edge, and ship what works.">
+<meta property="og:description" content="Small experiments built on Cloudflare Workers and Durable Objects. Try things directly on the platform and keep what works.">
 <meta property="og:image" content="https://customer0.dev/brand/social.png">
 <meta property="og:url" content="https://customer0.dev/">
 <meta name="twitter:card" content="summary_large_image">
@@ -387,7 +387,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
       <span id="headerMark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-24 -20 177 156" width="38" height="33" aria-hidden="true"><path fill="var(--ink)" d="M121.02 32.78 A72 72 0 1 1 105.8 8.43 A12 12 0 0 1 94.54 29.62 A48 48 0 1 0 104.68 45.85 A12 12 0 0 1 121.02 32.78 Z"/><path fill="var(--ink)" d="M121.39 10.01 a12.6 12.6 0 1 0 25.2 0 a12.6 12.6 0 1 0 -25.2 0 Z"/></svg></span>
       <div>
         <h1>customer0</h1>
-        <p>Small experiments on Cloudflare. Use the platform first, hit every sharp edge, and ship what works.</p>
+        <p>Small experiments built on Cloudflare Workers and Durable Objects. Try things directly on the platform and keep what works.</p>
       </div>
     </a>
     <div class="nav">
@@ -483,7 +483,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
     <h2 class="feat-title"><span class="num">18</span><span class="nm">sundog</span></h2>
     <span class="num">2026-11-30</span>
   </div>
-  <p class="feat-line">Small owned weights beat cloud AI on Cloudflare work (Rev 0.7): 18/18 (100%) official Docker blind cf-build-bench on one 19 MB local LoRA ($0/task, 18/18 strict tsc), 11/12 live cf CLI (0.0% hallucination), 36/40 cf-field-bench (+60 pts vs FP8, PASS_ZERO_LEAK), 60.5 KB self-training TriageDO (-90% cloud LLM triage @ 92.2% acc, 2.6 us/head, 0 GPU), and 16.6 KB self-healing DO Warden (39 ms med).</p>
+  <p class="feat-line">Trains small local LoRA weights and tiny Durable Object classifiers that beat cloud LLMs on routine Cloudflare tasks at $0 per run.</p>
 </a>
 <a class="feat-card" href="https://spore.customer0.dev">
   <div class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400" data-spore-face="feat" role="img" aria-label="spore animated mark"><defs>
@@ -519,7 +519,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
     <h2 class="feat-title"><span class="num">15</span><span class="nm">spore</span></h2>
     <span class="num">2026-11-28</span>
   </div>
-  <p class="feat-line">Real Linux 7.x running warm inside a Cloudflare Durable Object via unkernel (Wasm + JSPI), with no containers.</p>
+  <p class="feat-line">Runs Linux inside a Cloudflare Durable Object via WebAssembly with no containers.</p>
 </a>
 <a class="feat-card" href="https://hand.coey.dev">
   <div class="plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400" data-hand-mark="feat" role="img" aria-label="hand animated mark"><defs>
@@ -533,7 +533,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
     <h2 class="feat-title"><span class="num">06</span><span class="nm">hand</span></h2>
     <span class="num">2026-10-31</span>
   </div>
-  <p class="feat-line">Computer use without pixel guessing. The device lists what can be clicked, Clef picks one with a probability, a writer is called only for new text.</p>
+  <p class="feat-line">Controls a computer by reading the real list of clickable elements instead of guessing coordinates from screenshots.</p>
 </a>
   </section>
 
@@ -549,7 +549,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
       <h2><span class="num">37</span><a href="https://lobe.customer0.dev">lobe</a></h2>
       <span class="num">2026-12-22</span>
     </div>
-    <p>Stackable 33 KiB binary .lobe adapter cartridges on one frozen 19-DO LFM2-1.2B spine with a 1.367 us/tok drift critic, CLI, HTTP API, and Streamable HTTP MCP server. Mint and compose cartridges in ~13 ms without waking other model pools.</p>
+    <p>Stackable 33 KiB adapter cartridges on a shared Durable Object model spine that load and combine in ~13 ms.</p>
     <p class="ev">Live at lobe.customer0.dev, /mcp, and spore.customer0.dev/acoyfellow/lobe: 19 DOs vs 1,532-DO swarm (80.6x fewer), 7.88x cheaper 3-prompt E2E ($0.00004715 vs $0.00037132, 3/3 verified), 1.367 us/tok live DO critic (731x under &lt;1 ms), -2,343 ms (-15.5%) early-abort savings, and verified multi-cartridge stacking (strict-json + code-regex).</p>
     <p class="links"><a href="https://github.com/acoyfellow/lobe">source</a> · <a href="https://lobe.customer0.dev/llms.txt">llms.txt</a></p>
   </div>
@@ -561,7 +561,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
       <h2><span class="num">36</span><a href="https://catalog.customer0.dev">edge-model-catalog</a></h2>
       <span class="num">2026-12-21</span>
     </div>
-    <p>Fifty-one open-weight models sized to fit Cloudflare Durable Objects with zero containers and zero GPUs. Click or swipe any pleated fold to inspect its spec and compare side by side.</p>
+    <p>Fifty-one open-weight models sized to fit inside Cloudflare Durable Objects with no containers and no GPUs.</p>
     <p class="ev">Live at catalog.customer0.dev: 51 checkpoints modelled at 30 MiB/DO plus measured receipts (Nemotron 30B 397 ms/tok best median step across 1,489 DOs, 28x RpcTarget billing cut, 25.6x Petals recovery, 2.06x chunked chaining, 0 OOMs in 80 warm runs).</p>
     <p class="links"><a href="https://github.com/acoyfellow/edge-model-catalog">source</a> · <a href="https://catalog.customer0.dev/llms.txt">llms.txt</a></p>
   </div>
@@ -573,7 +573,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
       <h2><span class="num">35</span><a href="https://cap-os.customer0.dev">cap-os</a></h2>
       <span class="num">2026-12-21</span>
     </div>
-    <p>A 699-byte capability microkernel for AI agents. Touch /mnt/secrets and a sticky host latch returns -EPERM on every /mnt/net read or write.</p>
+    <p>A 699-byte capability microkernel for agents: once a process reads /mnt/secrets, a sticky latch blocks every /mnt/net call.</p>
     <p class="ev">Live at cap-os.customer0.dev and spore.customer0.dev/acoyfellow/cap-os: 699 B C and 707 B Zig Wasm kernels (2,553x smaller than Linux 7.3), 64 B verified ARM64 gate leaf, 121/121 tests pass.</p>
     <p class="links"><a href="https://spore.customer0.dev/acoyfellow/cap-os">source</a> · <a href="https://cap-os.customer0.dev/llms.txt">llms.txt</a></p>
   </div>
@@ -585,7 +585,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
       <h2><span class="num">34</span><a href="https://pixel-stego-app.customer0.dev">pixel-stego-app</a></h2>
       <span class="num">2026-12-21</span>
     </div>
-    <p>Hides a tiny working app inside the pixels of a normal PNG image without changing how it looks. Drag the X-ray slider to reveal the hidden bits or drop any PNG to run it.</p>
+    <p>Hides a tiny working app inside the pixels of a normal PNG image without changing how it looks. Drag the X-ray slider to see the hidden bits.</p>
     <p class="ev">Live at pixel-stego-app.customer0.dev and spore.customer0.dev/acoyfellow/pixel-stego-app: pure-JS PNG LSB encoder/decoder for deflated Cosmic specs, bit-plane X-ray slider, and drag-and-drop PNG boot.</p>
     <p class="links"><a href="https://spore.customer0.dev/acoyfellow/pixel-stego-app">source</a> · <a href="https://pixel-stego-app.customer0.dev/llms.txt">llms.txt</a></p>
   </div>
@@ -597,7 +597,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
       <h2><span class="num">33</span><a href="https://qr-airgap-handoff.customer0.dev">qr-airgap-handoff</a></h2>
       <span class="num">2026-12-21</span>
     </div>
-    <p>Sends data between two screens using flashing color blocks with no Wi-Fi, no Bluetooth, and no cables. Toggle dropped frames or noise to test recovery.</p>
+    <p>Sends data between two screens using flashing color blocks with no Wi-Fi, no Bluetooth, and no cables.</p>
     <p class="ev">Live at qr-airgap-handoff.customer0.dev and spore.customer0.dev/acoyfellow/qr-airgap-handoff: Luby Transform fountain encoder and pixel-sampling decoder at 15 fps with drop/noise controls and CRC-32 check.</p>
     <p class="links"><a href="https://spore.customer0.dev/acoyfellow/qr-airgap-handoff">source</a> · <a href="https://qr-airgap-handoff.customer0.dev/llms.txt">llms.txt</a></p>
   </div>
@@ -609,7 +609,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
       <h2><span class="num">32</span><a href="https://shader-vm.customer0.dev">shader-vm</a></h2>
       <span class="num">2026-12-21</span>
     </div>
-    <p>Uses your graphics card to store an AI brain inside a green image and run the math every frame, double-checked against regular JavaScript.</p>
+    <p>Stores an AI brain inside a green image on your graphics card and runs the math every frame, double-checked against JavaScript.</p>
     <p class="ev">Live at shader-vm.customer0.dev and spore.customer0.dev/acoyfellow/shader-vm: 262,144 int8 weights in an RGBA8 texture, GLSL matvec readback verified against CPU reference, plus live GPU weight mutation.</p>
     <p class="links"><a href="https://spore.customer0.dev/acoyfellow/shader-vm">source</a> · <a href="https://shader-vm.customer0.dev/llms.txt">llms.txt</a></p>
   </div>
@@ -621,7 +621,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
       <h2><span class="num">31</span><a href="https://do-brain-xray.customer0.dev">do-brain-xray</a></h2>
       <span class="num">2026-12-21</span>
     </div>
-    <p>See an AI model split across 48 tiny servers in 6 cities. Hit Play tour or click any server to turn it off and watch traffic route around it.</p>
+    <p>Visualizes an AI model split across 48 tiny servers in 6 cities. Hit Play tour or click any server to turn it off and watch traffic reroute.</p>
     <p class="ev">Live at do-brain-xray.customer0.dev and spore.customer0.dev/acoyfellow/do-brain-xray: WebGL2 cluster across SJC, ORD, IAD, LHR, FRA, and NRT with click-to-hibernate shards and live noise injection.</p>
     <p class="links"><a href="https://spore.customer0.dev/acoyfellow/do-brain-xray">source</a> · <a href="https://do-brain-xray.customer0.dev/llms.txt">llms.txt</a></p>
   </div>
@@ -645,7 +645,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
       <h2><span class="num">29</span><a href="https://s0-voice.customer0.dev">s0-voice</a></h2>
       <span class="num">2026-12-20</span>
     </div>
-    <p>Zero-GPU System 0 Voice for constrained environments: offline PWAs, local agent CLIs, Workers, and low-RAM ARM64. 53 KB SHA-256 cartridges speak arbitrary English in &lt;25 ms at $0, escalating to cloud TTS (S2) only when needed.</p>
+    <p>Offline zero-GPU English speech synthesizer in a 53 KB cartridge that speaks in under 25 ms in a browser, CLI, or Worker.</p>
     <p class="ev">Live at s0-voice.customer0.dev (/mcp, /llms.txt, /status.json) and spore.customer0.dev/apps/acoyfellow/s0-voice/: 2,290-word offline G2P + stream_ids (&lt;25 ms Chrome / 1.6 ms Node first chunk, $0, 0 GPU), plus 91 KB static ARM64 C runtime verified at 12.7x RT (30 KB RAM arena).</p>
     <p class="links"><a href="https://github.com/acoyfellow/s0-voice">source</a> · <a href="https://s0-voice.customer0.dev/llms.txt">llms.txt</a></p>
   </div>
@@ -657,7 +657,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
       <h2><span class="num">28</span><a href="https://maxwell.customer0.dev">maxwell</a></h2>
       <span class="num">2026-12-20</span>
     </div>
-    <p>Counterfactual physics testbench for &lt;1 KB System 0 gatekeepers. Calibrated from physical ARM64 R36S thermal and battery runs, with 4-way fork comparison and evolutionary synthesis of 591 B sealed demons.</p>
+    <p>Testbench for tiny (&lt;1 KB) local gatekeepers, calibrated against real ARM64 handheld thermal and battery runs.</p>
     <p class="ev">Live at maxwell.customer0.dev (/mcp, /llms.txt, /status.json): 4/4 proof/gate.sh PASS; 591 B S0 demon evolved on edge, verified SHA-256 offline on airgapped physical R36S (45.8 us p50 in Node v20), catching live 78.1 C ABORT and 62.1 C ALLOW_S0.</p>
     <p class="links"><a href="https://github.com/acoyfellow/maxwell">source</a> · <a href="https://maxwell.customer0.dev/llms.txt">llms.txt</a></p>
   </div>
@@ -669,7 +669,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
       <h2><span class="num">27</span><a href="https://coi.customer0.dev">coi</a></h2>
       <span class="num">2026-12-20</span>
     </div>
-    <p>System 0 (S0) below Tinker (S1) and Frontier LLMs (S2). Distill recurring decisions into &lt;5 KB SHA-256 sealed artifacts that run offline in &lt;1 ms at 0 tokens, and abstain cleanly when out of scope.</p>
+    <p>Distills recurring agent decisions into tiny SHA-256 sealed kernels (&lt;5 KB) that run offline in under 1 ms at zero token cost.</p>
     <p class="ev">Live at coi.customer0.dev (/mcp, /llms.txt, /status.json): 6/6 proof/gate.sh PASS; 6/6 live edge MCP checks in 180 ms; 360/360 unseen parity across x86_64 Node/Bun, isolated Recipient B, and physical ARM64 R36S.</p>
     <p class="links"><a href="https://github.com/acoyfellow/coi">source</a> · <a href="https://coi.customer0.dev/llms.txt">llms.txt</a></p>
   </div>
@@ -681,7 +681,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
       <h2><span class="num">26</span><a href="https://cosmic.customer0.dev">cosmic</a></h2>
       <span class="num">2026-12-19</span>
     </div>
-    <p>Spatial canvas interfaces that still feel like the web. Zoom out to 2,400 live morphing nodes, tap into native text and inputs, and let agents drive the same surface via ARIA + WebMCP.</p>
+    <p>A 60 FPS canvas UI engine with native text and inputs, keyboard accessibility, SEO, and WebMCP tool controls.</p>
     <p class="ev">Live PWA at cosmic.customer0.dev (28/28 tests pass, 0 browser errors): 2,400-node Float32Array SoA spring step measured at 0.006-0.015 ms with viewport frustum culling, 23-module SINK view, portrait-mobile auto-stacking, and 2-way sr-only ARIA + window.__cosmic mirror.</p>
     <p class="links"><a href="https://github.com/acoyfellow/cosmic">source</a> · <a href="https://cosmic.customer0.dev/llms.txt">llms.txt</a></p>
   </div>
@@ -693,7 +693,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
       <h2><span class="num">25</span><a href="https://tsrs.customer0.dev">tsrs</a></h2>
       <span class="num">2026-12-19</span>
     </div>
-    <p>Full TypeScript type-checking in 5 ms inside a Cloudflare Worker or an offline browser tab — Oxc @tsrs/wasm@7.1.0, zero containers. Catches agent Code Mode arg/type mistakes before a single side effect runs.</p>
+    <p>Runs full TypeScript type-checking in 5 ms inside a Cloudflare Worker or offline browser tab via WebAssembly, with no containers.</p>
     <p class="ev">Live at tsrs.customer0.dev (3.0 MB gz Wasm, 0 OOMs): 5 ms median in Node (14.8x faster than legacy rust build), 5-7 ms in local workerd, 10/10 live edge checks (70-86 ms RT), 7-13 ms in Chromium online and 6-12 ms offline via Service Worker; load-bearing agent eval caught 5/5 real bugs (wrong arg count, typoed key, wrong type, unknown method, unnarrowed union) with 0/3 false positives.</p>
     <p class="links"><a href="https://github.com/acoyfellow/tsc-rs-worker">source</a> · <a href="https://tsrs.customer0.dev/llms.txt">llms.txt</a></p>
   </div>
@@ -705,7 +705,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
       <h2><span class="num">24</span><a href="https://firstlight.customer0.dev">firstlight</a></h2>
       <span class="num">2026-12-18</span>
     </div>
-    <p>Before you trust a score, check the referee. Every test runs blind with secret planted mistakes inside fresh zero-egress env.LOADER V8 isolates, and a SQLite Durable Object seals every attempt into an Ed25519 hash-chained notebook nobody can erase.</p>
+    <p>Runs agent benchmarks inside fresh network-isolated V8 isolates with planted edge cases and signs every result with Ed25519.</p>
     <p class="ev">Live at firstlight.customer0.dev on SQLite AttestorDO + env.LOADER (globalOutbound: null): 9/9 live edge red-team cheats defeated (unkeyed forgery, Dieselgate counter, all-BLOCKED laundering, stage-reorder conservation bypass, outbound fetch(), node:fs host side-channel, middle deletion, tail truncation, 19-fail/1-pass p-hacking); 15/15 kernel/red-team tests, 8/8 Spock --no-cache models, 27/27 Alchemy Domain Z3 tests; dogfood proof on cloudterm (5.60x tui-session, 4.27x shader-60hz, 3.43x many-1000, 18/18 VT, maxReg 0.75%, pure DOM).</p>
     <p class="links"><a href="https://github.com/acoyfellow/firstlight">source</a> · <a href="https://firstlight.customer0.dev/llms.txt">llms.txt</a></p>
   </div>
@@ -717,7 +717,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
       <h2><span class="num">23</span><a href="https://baro.customer0.dev">baro</a></h2>
       <span class="num">2026-12-11</span>
     </div>
-    <p>Stop 3am runaway agent loops before they burn $400 on Opus. A zero-dependency 6-&gt;6-&gt;4 handwired neural circuit wired to Cloudflare Alerts routes easy work to fast models and sheds runaway retries in ~1 us.</p>
+    <p>Catches runaway coding-agent retry loops in microseconds using a tiny hand-wired circuit hooked into Cloudflare Alerts.</p>
     <p class="ev">24-case synthetic eval: 100% accuracy (24/24), 100% runaway retry loops shed (5/5), 84% simulated cost saved vs always-heavy. Node v22.23.4 bench (10,000 runs): p50 0.8-1.7 us, p95 3.1-3.6 us, &gt;420k decisions/sec. Live SQLite Durable Object playground at baro.customer0.dev; default weights are handwired, not yet fitted to live traces.</p>
     <p class="links"><a href="https://github.com/acoyfellow/baro">source</a> · <a href="https://baro.customer0.dev/llms.txt">llms.txt</a></p>
   </div>
@@ -729,7 +729,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
       <h2><span class="num">22</span><a href="https://contracts.customer0.dev">effect-contracts</a></h2>
       <span class="num">2026-12-09</span>
     </div>
-    <p>Your agent only touches what you allow. List the files, env bindings, SQL tables, hosts, and commands a task may touch; the check reads the real git diff, names every change outside that list, and signs the result.</p>
+    <p>Lists the exact files, tables, hosts, and commands an agent is allowed to touch, then checks the real git diff against that list.</p>
     <p class="ev">300/300 violations caught across 10 cases, 0/200 safe billing edits blocked, 0.018 ms median per check (0.113 ms p99); 100/100 signed receipts replay to the same hash and 100/100 one-byte tampers rejected; live gpt-oss-20b run: clean edit passed, auth edit during a billing task caught. Ships as a git CLI, a Claude Code PreToolUse hook, and a Pi extension.</p>
     <p class="links"><a href="https://github.com/acoyfellow/effect-contracts">source</a> · <a href="https://contracts.customer0.dev/llms.txt">llms.txt</a></p>
   </div>
@@ -741,7 +741,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
       <h2><span class="num">21</span><a href="https://assay.customer0.dev">assay</a></h2>
       <span class="num">2026-12-05</span>
     </div>
-    <p>Coding agents checked by tests they never see, driven by locked contracts and a Durable Object Alarm heartbeat. Key-isolated relay, Imprint repo maps, Accrete isolate tools, Sundog Warden, and forked Spore grading in one Worker.</p>
+    <p>Grades coding agents against hidden tests in isolated worktrees on a Durable Object schedule, returning one verified branch.</p>
     <p class="ev">Live single-Worker DO + Assets at assay.customer0.dev: real DO alarm() heartbeat drives locked Cloud Terraloops end to end (Accrete built-tool at 0 container-seconds, 3 forked airgapped Spore Linux 7.3 DOs with Sundog Warden BLOCK_EXFIL, unified sha256 chain digest, mechanical alarm stop on gate pass); local runner gates pass (25/25 runner tests, 14/14 domain tests, 0px overflow across 14 routes).</p>
     <p class="links"><a href="https://github.com/acoyfellow/assay">source</a> · <a href="https://assay.customer0.dev/llms.txt">llms.txt</a></p>
   </div>
@@ -753,7 +753,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
       <h2><span class="num">20</span><a href="https://pop.customer0.dev">pop</a></h2>
       <span class="num">2026-12-04</span>
     </div>
-    <p>A Cloudflare PoP on a $15 ESP32. Two sticks and one Worker share one policy and one state: DNS blocklist, agent egress rules, 1 byte per client.</p>
+    <p>Runs a mini Cloudflare-style edge node on a $15 ESP32 board sharing a DNS blocklist and agent egress policy with a Worker.</p>
     <p class="ev">454,305-domain blocklist on each stick, p50 89 µs decisions; PoP powered off mid-attack lost 0 of 629; an attack starting on a stick is blocked in the Worker, with bans crossing in 138-201 ms.</p>
     <p class="links"><a href="https://github.com/acoyfellow/bitproof/tree/main/pop">source</a> · <a href="https://pop.customer0.dev/llms.txt">llms.txt</a></p>
   </div>
@@ -765,7 +765,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
       <h2><span class="num">19</span><a href="https://bitproof.customer0.dev">bitproof</a></h2>
       <span class="num">2026-12-03</span>
     </div>
-    <p>Block agent tool calls by capability, with 8 bytes of history per session. Deny rules proven with DPLL and compiled to WebAssembly.</p>
+    <p>Blocks disallowed agent tool calls using proven deny rules compiled to WebAssembly with 8 bytes of state per session.</p>
     <p class="ev">Live on Durable Objects: 3 deny rules proven UNSAT (plus 2 denyAfter rules tested, not proven), 63 bytes of Wasm, 0 wrong of 256 inputs; read_secret then net_egress in one session is allowed then blocked by no_secret_egress.</p>
     <p class="links"><a href="https://github.com/acoyfellow/bitproof">source</a> · <a href="https://bitproof.customer0.dev/llms.txt">llms.txt</a></p>
   </div>
@@ -851,7 +851,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
       <h2><span class="num">18</span><a href="https://sundog.customer0.dev">sundog</a></h2>
       <span class="num">2026-11-30</span>
     </div>
-    <p>Small owned weights beat cloud AI on Cloudflare work (Rev 0.7): 18/18 (100%) official Docker blind cf-build-bench on one 19 MB local LoRA ($0/task, 18/18 strict tsc), 11/12 live cf CLI (0.0% hallucination), 36/40 cf-field-bench (+60 pts vs FP8, PASS_ZERO_LEAK), 60.5 KB self-training TriageDO (-90% cloud LLM triage @ 92.2% acc, 2.6 us/head, 0 GPU), and 16.6 KB self-healing DO Warden (39 ms med).</p>
+    <p>Trains small local LoRA weights and tiny Durable Object classifiers that beat cloud LLMs on routine Cloudflare tasks at $0 per run.</p>
     <p class="ev">32/32 zero-mock receipts verified: Sundog 0.7 Runtime hits 18/18 (100.0%) on unmodified official cf-build-bench Docker with a single 19 MB LoRA (0 cloud LLMs, 0 swaps) and holds 11/12 (91.7%, 0.0% hallucination, 0 leftovers) on live cf CLI; zero-leak distilled Sundog 0.7-Field (19 MB LoRA) hits 24/40 raw and 36/40 (90.0%) with Gotcha Shield vs 12/40 Workers AI FP8; 60.53 KB INT8 TriageDO self-trains inside live workerd across 4 waves in 411 ms eliminating 89.98% of cloud LLM triage calls at 92.2% theme accuracy (2.6 us/head); 16.63 KB INT8 Warden holds 0/15,548 real-trace false denials across 15 red-team families; Workers AI PEFT exports verified (18.6-28.4 MB, r=16).</p>
     <p class="links"><a href="https://github.com/acoyfellow/sundog">source</a> · <a href="https://sundog.customer0.dev/llms.txt">llms.txt</a></p>
   </div>
@@ -863,7 +863,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
       <h2><span class="num">17</span><a href="https://scout.customer0.dev">scout</a></h2>
       <span class="num">2026-11-29</span>
     </div>
-    <p>Fuzz the state machine, not the pixels. Turns preview deploys into a fuzzable WebMCP state graph with fault injection, delta-debugging shrinking, and main-vs-PR lockstep diffing.</p>
+    <p>Tests preview deploys by exploring their real app state graph, injecting faults, and shrinking failing steps down to a minimal repro.</p>
     <p class="ev">Live headless CLI against scout.customer0.dev: scout hunt explored 7 stateHash nodes across 10 transitions + 2 injected faults (140ms race delay, HTTP 500) and delta-debug shrunk all 4 unique bugs (silent billing drift, stale-response race, swallowed 500, double-submit) to 1-2 step repros; scout diff ran main (?mode=clean) vs pr-42 in lockstep in 952 ms with zero custom assertions and shrunk first divergence (5 -&gt; 1 step).</p>
     <p class="links"><a href="https://github.com/acoyfellow/scout">source</a> · <a href="https://scout.customer0.dev/llms.txt">llms.txt</a></p>
   </div>
@@ -875,7 +875,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
       <h2><span class="num">16</span><a href="https://blank.customer0.dev">blank</a></h2>
       <span class="num">2026-11-29</span>
     </div>
-    <p>One Cloudflare Durable Object for parallel coding agents. Starts blank; agents post tasks, claim work with leases, ask you only when stuck, and close every task with a receipt.</p>
+    <p>A shared Durable Object board where parallel coding agents post tasks, claim work, ask when stuck, and log results.</p>
     <p class="ev">Effect 4 end to end (@effect/sql-sqlite-do + @effect/ui + @effect/ui-kit, 210 KB gz, 26 ms startup, 0 model calls). 6/6 Vitest invariants pass (claim races, DO alarm lease expiry, dependency auto-unlock, Access JWT checks, input bounds); live Playwright checks pass with 0 console errors; installable Pi MCP extension included.</p>
     <p class="links"><a href="https://github.com/acoyfellow/blank">source</a> · <a href="https://blank.customer0.dev/llms.txt">llms.txt</a></p>
   </div>
@@ -915,7 +915,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
       <h2><span class="num">15</span><a href="https://spore.customer0.dev">spore</a></h2>
       <span class="num">2026-11-28</span>
     </div>
-    <p>Real Linux 7.x running warm inside a Cloudflare Durable Object via unkernel (Wasm + JSPI), with no containers.</p>
+    <p>Runs Linux inside a Cloudflare Durable Object via WebAssembly with no containers.</p>
     <p class="ev">Live on the edge: boots Linux 7.3.4+ (aarch64, 64 MiB, jit: false) inside one SQLite Durable Object from a 4.7 MB gzipped Wasm bundle, persists /tmp files across HTTP requests, and serves a live web terminal at /.</p>
     <p class="links"><a href="https://spore.customer0.dev/llms.txt">llms.txt</a></p>
   </div>
@@ -927,7 +927,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
       <h2><span class="num">14</span><a href="https://train.customer0.dev">train</a></h2>
       <span class="num">2026-11-28</span>
     </div>
-    <p>Train small AI models without renting GPUs, using CPUs, browser WebGPU tabs, and one Cloudflare Durable Object.</p>
+    <p>Trains small models using spare CPUs, browser WebGPU tabs, and one Durable Object instead of renting cloud GPUs.</p>
     <p class="ev">Frozen 200-case command-safety eval: DO seed-swarm 92.5% (+73 pts, 2328x less wire traffic at 1M params, survives SIGKILL rejoin); 4 Chrome WebGPU tabs 92.5% in 2.3 s (3,330 evals/s); 8.1 KB ternary {-1,0,+1} model beat Float32 at 96.0% (29/29 traps, 0 multiplies, 14 us on CPU). On Qwen3.5-4B LoRA, backprop-free ES climbed 36% to 87% under 3.2 GB RAM and trained through DeltaNet custom kernels where autograd crashed, though backprop still beat it where autograd works (98% in 1.5 s).</p>
     <p class="links"><a href="https://github.com/acoyfellow/train">source</a> · <a href="https://train.customer0.dev/llms.txt">llms.txt</a></p>
   </div>
@@ -939,7 +939,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
       <h2><span class="num">13</span><a href="https://rail.customer0.dev">rail</a></h2>
       <span class="num">2026-11-27</span>
     </div>
-    <p>Minimal trunk-based CI/CD entirely on Cloudflare primitives. Push to an Artifacts repo; one Workflow runs R2 lockfile cache, 4 parallel Sandbox checks, a network-isolated Worker Loader preview gate, atomic DO promotion, and emits human + JSON receipts.</p>
+    <p>Simple CI/CD built on Cloudflare: push code, run parallel sandbox checks, preview in an isolated Worker, and promote atomically.</p>
     <p class="ev">Verified live with 4 real git pushes to Artifacts: cold cache PASS (dep_0001, 17.3s), warm R2 cache HIT PASS (dep_0002, 8.3s), broken test FAIL CLOSED (deploy refused, /app stayed on dep_0002), and rollback push PASS (dep_0003). Zero external CI, zero containers on the control path, MCP + JSON receipts verified in Chromium at 1280 and 390 px.</p>
     <p class="links"><a href="https://github.com/acoyfellow/rail">source</a> · <a href="https://rail.customer0.dev/llms.txt">llms.txt</a></p>
   </div>
@@ -951,7 +951,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
       <h2><span class="num">12</span><a href="https://cloudterm.customer0.dev">cloudterm</a></h2>
       <span class="num">2026-11-26</span>
     </div>
-    <p>Tiny DOM web terminal on @chenglou/pretext: selectable text, 0 ms agent readability, no WASM.</p>
+    <p>A lightweight web terminal built in plain DOM with selectable text, instant agent reading, and no WebAssembly.</p>
     <p class="ev">termlab.coey.dev (13 terminals, 5 arms, 120x40, cloudterm@0.0.17): 18/18 VT conformance (tied #1), 10/10 usability (#1), 11/11 innerText / 10/11 a11y / 8/8 input (226 tokens, #1), #1 scroll flood (35.7 ms CPU) &amp; full redraw (20.2 ms), #2 SGR (26.8 ms), TUI (29.6 ms) &amp; Unicode+24-bit (59.2 ms), #4 resize reflow (30.2 ms) &amp; paced stream (109.5 ms, fastest pure-DOM), 31 KB gz incl. pretext, 0 WASM.</p>
     <p class="links"><a href="https://github.com/acoyfellow/cloudterm">source</a> · <a href="https://cloudterm.customer0.dev/llms.txt">llms.txt</a></p>
   </div>
@@ -963,7 +963,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
       <h2><span class="num">11</span><a href="https://trees.customer0.dev">trees</a></h2>
       <span class="num">2026-11-25</span>
     </div>
-    <p>One Intent UI document, six UI trees. A small IAP host built from the spec renders it through HTML and terminal bindings; build a view once from an intent, then every tree reuses it.</p>
+    <p>Write one UI description and render it to both HTML and terminal views without rebuilding the layout.</p>
     <p class="ev">The host passes 28 of 28 IAP v0.1 conformance fixtures, written from the spec and fixtures alone. Two bindings are real (HTML, terminal); the other four trees are CSS skins. The model call is simulated and the data is a recorded tool call. Checked in Chromium at 1280 and 390 px: one model call, then alias replays.</p>
     <p class="links"><a href="https://github.com/acoyfellow/trees">source</a> · <a href="https://trees.customer0.dev/llms.txt">llms.txt</a></p>
   </div>
@@ -975,7 +975,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
       <h2><span class="num">10</span><a href="https://trust.customer0.dev">mcp-trust</a></h2>
       <span class="num">2026-11-23</span>
     </div>
-    <p>An MCP gateway that lets an agent write only to the places you named in your own prompt, and call only the provider you named.</p>
+    <p>An MCP proxy that only lets an agent write to the exact targets and providers you named in your prompt.</p>
     <p class="ev">Real Workers AI agent, real KV writes: fence off, 20 to 30% of injected writes landed; fence on, 7 of 7 blocked, 0 of 20 clean tasks blocked, about 3 ms a decision. A lookalike provider won 34 of 50 picks; pinning the named provider let it reach 0 of 50.</p>
     <p class="links"><a href="https://github.com/acoyfellow/mcp-trust">source</a> · <a href="https://trust.customer0.dev/llms.txt">llms.txt</a></p>
   </div>
@@ -987,7 +987,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
       <h2><span class="num">09</span><a href="https://radar.customer0.dev">radar</a></h2>
       <span class="num">2026-11-18</span>
     </div>
-    <p>Reads new arXiv papers each day, scores them for agent work, and hands the best to my-ax as tools.</p>
+    <p>Reads new arXiv papers every day, scores them for practical agent work, and exposes the best ones as tools.</p>
     <p class="ev">Live for Cloudflare staff (sign-in required). 537 stored papers and runs moved here; my-ax calls it through radar__top and radar__paper.</p>
     <p class="links"><a href="https://radar.customer0.dev/llms.txt">llms.txt</a></p>
   </div>
@@ -999,7 +999,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
       <h2><span class="num">08</span><a href="https://ghost.customer0.dev">ghost</a></h2>
       <span class="num">2026-11-11</span>
     </div>
-    <p>Before an agent clicks, will the click land? A model that writes the rule beats a model that looks at the page.</p>
+    <p>Predicts whether an agent click will actually work before clicking, by generating a small check rule instead of staring at pixels.</p>
     <p class="ev">Frozen eval, 193 real Browser Run pages labelled by a real click: one elementFromPoint call F1 0.883 for free; Workers AI llama-4-scout 0.662; SmolVLM-256M on WebGPU 0.349. A rule Fable 5.2 wrote from dev frames only tied the hand-written rule on every holdout page. Gym of 500 generated pages, scored on 5 unseen families: Fable's rule 0.737, the hand-written rule 0.647, Workers AI vision 0.444. It got 1.0 on an unseen mechanism, but missed the pre-registered 0.90 because some pages change after the agent looks.</p>
     <p class="links"><a href="https://github.com/acoyfellow/ghost">source</a> · <a href="https://ghost.customer0.dev/llms.txt">llms.txt</a></p>
   </div>
@@ -1011,7 +1011,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
       <h2><span class="num">07</span><a href="https://teeth.customer0.dev">teeth</a></h2>
       <span class="num">2026-10-31</span>
     </div>
-    <p>Plants small bugs in changed TypeScript files, runs the real tests against each, and reports the share the tests catch.</p>
+    <p>Plants small bugs in changed TypeScript files, runs your real test suite against each one, and reports how many bugs your tests catch.</p>
     <p class="ev">Disproven: putting the mutation check in the agent loop; over 34 Haiku 4.5 seats per arm, off passed 25 hidden tests at $17.80, a free placebo nudge 29 at $15.60, and teeth on 31 at $21.09.</p>
     <p class="links"><a href="https://github.com/acoyfellow/teeth">source</a> · <a href="https://teeth.customer0.dev/llms.txt">llms.txt</a></p>
   </div>
@@ -1029,7 +1029,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
       <h2><span class="num">06</span><a href="https://hand.coey.dev">hand</a></h2>
       <span class="num">2026-10-31</span>
     </div>
-    <p>Computer use without pixel guessing. The device lists what can be clicked, Clef picks one with a probability, a writer is called only for new text.</p>
+    <p>Controls a computer by reading the real list of clickable elements instead of guessing coordinates from screenshots.</p>
     <p class="ev">30 bench tasks, 3 repeats: relay 30/30 at $0.0016 a task; Opus with screenshots 22.7/30 at $0.029. No unrequested destructive action in any run.</p>
     <p class="links"><a href="https://github.com/acoyfellow/hand">source</a> · <a href="https://hand.coey.dev/llms.txt">llms.txt</a></p>
   </div>
@@ -1041,7 +1041,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
       <h2><span class="num">05</span><a href="https://accrete.customer0.dev">accrete</a></h2>
       <span class="num">2026-10-29</span>
     </div>
-    <p>Build each npm CLI your agent calls once in a container, check it against the real tool, then run the saved copy in an isolate with no container boot.</p>
+    <p>Builds an npm CLI once in a container, checks it against the real tool, and runs the saved copy inside a fast Worker isolate.</p>
     <p class="ev">Sealed receipts on 6 workflows: repeat calls 3 to 18 times faster than npx, same output, 0 container-seconds. Only 4 of 17 candidate tools lift; native binaries and eval stay in the container.</p>
     <p class="links"><a href="https://github.com/acoyfellow/accrete">source</a> · <a href="https://accrete.customer0.dev/llms.txt">llms.txt</a></p>
   </div>
@@ -1053,7 +1053,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
       <h2><span class="num">04</span><a href="https://amber.customer0.dev">amber</a></h2>
       <span class="num">2026-10-29</span>
     </div>
-    <p>Pause code your agent wrote. A script stops at tool() until a human answers, then resumes mid-loop with no replay.</p>
+    <p>Pauses JavaScript an agent wrote whenever it hits a human approval step, then resumes right where it left off with no replay.</p>
     <p class="ev">Kill fuzz: 210 runs, 1,044 injected crashes, 0 wrong outcomes. In production, replay finished an agent-written script on the wrong result; amber did not.</p>
     <p class="links"><a href="https://github.com/acoyfellow/amber">source</a> · <a href="https://amber.customer0.dev/llms.txt">llms.txt</a></p>
   </div>
@@ -1065,7 +1065,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
       <h2><span class="num">03</span><a href="https://marionette.customer0.dev">marionette</a></h2>
       <span class="num">2026-10-29</span>
     </div>
-    <p>Hard ideas you can poke: autoscaling, PID, interlocks, sync. Each page is a tiny neural network wired by hand, with no ifs.</p>
+    <p>Interactive demos of autoscaling, PID controllers, interlocks, and sync, each wired as a tiny hand-built neural net with no if statements.</p>
     <p class="ev">Every page replays bit for bit from its inputs alone; the tests and the 3-viewport Playwright gate pass on every page.</p>
     <p class="links"><a href="https://github.com/acoyfellow/marionette">source</a> · <a href="https://marionette.customer0.dev/llms.txt">llms.txt</a></p>
   </div>
@@ -1077,7 +1077,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
       <h2><span class="num">02</span><a href="https://port.customer0.dev">port</a></h2>
       <span class="num">2026-10-29</span>
     </div>
-    <p>Install agent infra on your own Cloudflare account. Preview it, keep it, or tear it down.</p>
+    <p>Installs agent tools on your own Cloudflare account so you can preview, keep, or delete them.</p>
     <p class="ev">Directory and Sign in with Cloudflare are live. The first installable entry, the agent fleet, is being built.</p>
     <p class="links"><a href="https://github.com/acoyfellow/port">source</a> · <a href="https://port.customer0.dev/llms.txt">llms.txt</a></p>
   </div>
@@ -1089,7 +1089,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
       <h2><span class="num">01</span><a href="https://tether.customer0.dev">tether</a></h2>
       <span class="num">2026-10-28</span>
     </div>
-    <p>Check what an agent says it did against the output it did it with.</p>
+    <p>Checks whether what an agent claims it did actually matches the command output it got back.</p>
     <p class="ev">Frozen eval, 120 real claim/output pairs: tether recall 1.0, precision 0.776; a regex matched it (1.0 / 0.95).</p>
     <p class="links"><a href="https://github.com/acoyfellow/tether">source</a> · <a href="https://tether.customer0.dev/llms.txt">llms.txt</a></p>
   </div>

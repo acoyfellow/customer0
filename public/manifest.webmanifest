@@ -3,7 +3,7 @@
  "short_name": "customer0",
  "start_url": "/",
  "display": "standalone",
- "description": "Small experiments on Cloudflare. Use the platform first, hit every sharp edge, and ship what works.",
+ "description": "Small experiments built on Cloudflare Workers and Durable Objects. Try things directly on the platform and keep what works.",
  "background_color": "#0a0a0a",
  "theme_color": "#0a0a0a",
  "icons": [
