@@ -60,6 +60,7 @@ const STYLES: Record<string, StyleSpec> = {
   maxwell:            { screen: "stipple", frame: "elevation", stamp: "591 B · 45.8 US", contrast: 2.1 },
   "cap-os":           { screen: "crosshatch", frame: "elevation", stamp: "699 B · 5 SYSCALLS", contrast: 2.1 },
   "edge-model-catalog": { screen: "bars", frame: "elevation", stamp: "51 MODELS · 397MS", contrast: 2.1 },
+  lobe:               { screen: "crosshatch", frame: "elevation", stamp: "19 DOS · 1.3 US · MCP", contrast: 2.1 },
   "s0-voice":         { screen: "stochastic", frame: "swiss", stamp: "53 KB · 1.56MS · $0", contrast: 2.1 },
 };
 

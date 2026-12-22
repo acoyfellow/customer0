@@ -358,5 +358,15 @@
   "verdict": "proven",
   "evidence": "Live at catalog.customer0.dev: 51 checkpoints modelled at 30 MiB/DO plus measured receipts (Nemotron 30B 397 ms/tok best median step across 1,489 DOs, 28x RpcTarget billing cut, 25.6x Petals recovery, 2.06x chunked chaining, 0 OOMs in 80 warm runs).",
   "shipped": "2026-12-21"
+ },
+ {
+  "n": 37,
+  "name": "lobe",
+  "line": "Stackable 33 KiB binary .lobe adapter cartridges on one frozen 19-DO LFM2-1.2B spine with a 1.367 us/tok drift critic, CLI, HTTP API, and Streamable HTTP MCP server. Mint and compose cartridges in ~13 ms without waking other model pools.",
+  "url": "https://lobe.customer0.dev",
+  "repo": "https://github.com/acoyfellow/lobe",
+  "verdict": "proven",
+  "evidence": "Live at lobe.customer0.dev, /mcp, and spore.customer0.dev/acoyfellow/lobe: 19 DOs vs 1,532-DO swarm (80.6x fewer), 7.88x cheaper 3-prompt E2E ($0.00004715 vs $0.00037132, 3/3 verified), 1.367 us/tok live DO critic (731x under <1 ms), -2,343 ms (-15.5%) early-abort savings, and verified multi-cartridge stacking (strict-json + code-regex).",
+  "shipped": "2026-12-22"
  }
 ]

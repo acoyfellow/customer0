@@ -6,7 +6,14 @@
 <atom:link href="https://customer0.dev/rss.xml" rel="self" type="application/rss+xml"/>
 <description>Small experiments on Cloudflare. Use the platform first, hit every sharp edge, and ship what works.</description>
 <language>en-us</language>
-<lastBuildDate>Mon, 21 Dec 2026 12:00:00 GMT</lastBuildDate>
+<lastBuildDate>Tue, 22 Dec 2026 12:00:00 GMT</lastBuildDate>
+<item>
+<title>37 lobe</title>
+<link>https://lobe.customer0.dev</link>
+<guid isPermaLink="true">https://lobe.customer0.dev</guid>
+<pubDate>Tue, 22 Dec 2026 12:00:00 GMT</pubDate>
+<description>Stackable 33 KiB binary .lobe adapter cartridges on one frozen 19-DO LFM2-1.2B spine with a 1.367 us/tok drift critic, CLI, HTTP API, and Streamable HTTP MCP server. Mint and compose cartridges in ~13 ms without waking other model pools. Live at lobe.customer0.dev, /mcp, and spore.customer0.dev/acoyfellow/lobe: 19 DOs vs 1,532-DO swarm (80.6x fewer), 7.88x cheaper 3-prompt E2E ($0.00004715 vs $0.00037132, 3/3 verified), 1.367 us/tok live DO critic (731x under &lt;1 ms), -2,343 ms (-15.5%) early-abort savings, and verified multi-cartridge stacking (strict-json + code-regex). Source: https://github.com/acoyfellow/lobe</description>
+</item>
 <item>
 <title>36 edge-model-catalog</title>
 <link>https://catalog.customer0.dev</link>
