@@ -8,6 +8,20 @@
 <language>en-us</language>
 <lastBuildDate>Tue, 22 Dec 2026 12:00:00 GMT</lastBuildDate>
 <item>
+<title>39 s0-seed</title>
+<link>https://s0-seed.customer0.dev</link>
+<guid isPermaLink="true">https://s0-seed.customer0.dev</guid>
+<pubDate>Tue, 22 Dec 2026 12:00:00 GMT</pubDate>
+<description>Fused &lt;100 KB System 0 stack: 53 KB offline voice, 17 KB stateful INT8 Airgap WAF 2.0, and Zero-App OS headless iOS skills. Live at s0-seed.customer0.dev (/mcp, /llms.txt, /status.json, /seed/bundle.json): 84,817 B / 102,400 B total Seed budget, HTTP 403 BLOCK_EXFIL on stateful h[32] taint at $0 GPU, 19/19 proof/gate.sh PASS, and Airgap-guarded ios-fleet verified on iPadOS 26.3.1. Source: https://github.com/acoyfellow/s0-seed</description>
+</item>
+<item>
+<title>38 s0-guard</title>
+<link>https://s0-guard.customer0.dev</link>
+<guid isPermaLink="true">https://s0-guard.customer0.dev</guid>
+<pubDate>Tue, 22 Dec 2026 12:00:00 GMT</pubDate>
+<description>Zero-GPU System 0 guardrails for autonomous agents: boundary lock, progress watchdog, distill lock, and SHA-256 receipt chain. Live at s0-guard.customer0.dev (/mcp, /llms.txt, /status.json): pure src/domain/ (zero node: imports), 31/31 proof/gate.sh PASS on Node and Bun, paired with local s0-hook (17 KB INT8 warden_gen1.bin, 0.835 ms on Apple Silicon). Source: https://github.com/acoyfellow/s0-guard</description>
+</item>
+<item>
 <title>37 lobe</title>
 <link>https://lobe.customer0.dev</link>
 <guid isPermaLink="true">https://lobe.customer0.dev</guid>

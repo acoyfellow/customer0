@@ -4,6 +4,8 @@
 
 ## Projects
 
+- [s0-seed](https://s0-seed.customer0.dev/llms.txt): Fused <100 KB System 0 stack: 53 KB offline voice, 17 KB stateful INT8 Airgap WAF 2.0, and Zero-App OS headless iOS skills.
+- [s0-guard](https://s0-guard.customer0.dev/llms.txt): Zero-GPU System 0 guardrails for autonomous agents: boundary lock, progress watchdog, distill lock, and SHA-256 receipt chain.
 - [lobe](https://lobe.customer0.dev/llms.txt): Stackable 33 KiB adapter cartridges on a shared Durable Object model spine that load and combine in ~13 ms.
 - [edge-model-catalog](https://catalog.customer0.dev/llms.txt): Fifty-one open-weight models sized to fit inside Cloudflare Durable Objects with no containers and no GPUs.
 - [cap-os](https://cap-os.customer0.dev/llms.txt): A 699-byte capability microkernel for agents: once a process reads /mnt/secrets, a sticky latch blocks every /mnt/net call.

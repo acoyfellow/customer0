@@ -62,6 +62,8 @@ const STYLES: Record<string, StyleSpec> = {
   "edge-model-catalog": { screen: "bars", frame: "elevation", stamp: "51 MODELS · 397MS", contrast: 2.1 },
   lobe:               { screen: "crosshatch", frame: "elevation", stamp: "19 DOS · 1.3 US · MCP", contrast: 2.1 },
   "s0-voice":         { screen: "stochastic", frame: "swiss", stamp: "53 KB · 1.56MS · $0", contrast: 2.1 },
+  "s0-guard":         { screen: "stipple", frame: "elevation", stamp: "17 KB · 0.84MS · 31/31", contrast: 2.1 },
+  "s0-seed":          { screen: "stochastic", frame: "swiss", stamp: "82.8 KB · 403 · 0 GPU", contrast: 2.1 },
 };
 
 function hashStr(str: string): number {
