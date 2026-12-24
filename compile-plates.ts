@@ -64,6 +64,9 @@ const STYLES: Record<string, StyleSpec> = {
   "s0-voice":         { screen: "stochastic", frame: "swiss", stamp: "53 KB · 1.56MS · $0", contrast: 2.1 },
   "s0-guard":         { screen: "stipple", frame: "elevation", stamp: "17 KB · 0.84MS · 31/31", contrast: 2.1 },
   "s0-seed":          { screen: "stochastic", frame: "swiss", stamp: "82.8 KB · 403 · 0 GPU", contrast: 2.1 },
+  "cosm-ui":          { screen: "engraving", frame: "elevation", stamp: "212 KB · 22 US", contrast: 2.1 },
+  cosm:               { screen: "bars", frame: "swiss", stamp: "203 B · 1 LINE", contrast: 2.1 },
+  prove:              { screen: "crosshatch", frame: "botanical", stamp: "6/6 CAUGHT", contrast: 2.1 },
 };
 
 function hashStr(str: string): number {

@@ -388,5 +388,37 @@
   "verdict": "proven",
   "evidence": "Live at s0-seed.customer0.dev (/mcp, /llms.txt, /status.json, /seed/bundle.json): 84,817 B / 102,400 B total Seed budget, HTTP 403 BLOCK_EXFIL on stateful h[32] taint at $0 GPU, 19/19 proof/gate.sh PASS, and Airgap-guarded ios-fleet verified on iPadOS 26.3.1.",
   "shipped": "2026-12-22"
+ },
+ {
+  "n": 40,
+  "name": "cosm-ui",
+  "line": "Draws a COSM screen on the GPU. Edit a line of text and the next frame is ready in microseconds, with no reload or build step.",
+  "url": "https://cosm-ui.customer0.dev",
+  "repo": "https://github.com/acoyfellow/cosm-ui",
+  "verdict": "building",
+  "evidence": "Written in Blood. Its README reports a 212 KB gzipped WebAssembly file with 0 imports and a 22 µs median change in headless Chromium on an AMD EPYC 9965. Not yet measured on the R36S handheld.",
+  "shipped": "2026-12-23"
+ },
+ {
+  "n": 41,
+  "name": "cosm",
+  "line": "A working screen in 203 bytes of text. The same line draws in a chat, a terminal, a browser, a 3D stage and a small VM.",
+  "url": "https://cosm.customer0.dev",
+  "repo": "https://github.com/acoyfellow/cosm-computer",
+  "llms": "",
+  "verdict": "building",
+  "evidence": "The COSM/2 parser is 2,471 bytes with no dependencies. The text has no word for a script, a style or a link, and a line with anything else in it is refused.",
+  "shipped": "2026-12-23"
+ },
+ {
+  "n": 42,
+  "name": "prove",
+  "line": "Checks a fix against the old code and deliberately broken copies, then gives you a permanent link anyone can inspect or challenge.",
+  "url": "https://prove.customer0.dev",
+  "repo": "https://github.com/acoyfellow/prove",
+  "llms": "https://prove.customer0.dev/spec.md",
+  "verdict": "proven",
+  "evidence": "Firstlight planted 6 defects in the prove engine, caught all 6 and signed the result with Ed25519 (claim c715b0c798a38f4034422385). Individual receipts carry a SHA-256 digest, not a signature.",
+  "shipped": "2026-12-24"
  }
 ]

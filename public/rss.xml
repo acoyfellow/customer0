@@ -6,7 +6,28 @@
 <atom:link href="https://customer0.dev/rss.xml" rel="self" type="application/rss+xml"/>
 <description>Small experiments built on Cloudflare Workers and Durable Objects. Try things directly on the platform and keep what works.</description>
 <language>en-us</language>
-<lastBuildDate>Tue, 22 Dec 2026 12:00:00 GMT</lastBuildDate>
+<lastBuildDate>Thu, 24 Dec 2026 12:00:00 GMT</lastBuildDate>
+<item>
+<title>42 prove</title>
+<link>https://prove.customer0.dev</link>
+<guid isPermaLink="true">https://prove.customer0.dev</guid>
+<pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
+<description>Checks a fix against the old code and deliberately broken copies, then gives you a permanent link anyone can inspect or challenge. Firstlight planted 6 defects in the prove engine, caught all 6 and signed the result with Ed25519 (claim c715b0c798a38f4034422385). Individual receipts carry a SHA-256 digest, not a signature. Source: https://github.com/acoyfellow/prove</description>
+</item>
+<item>
+<title>41 cosm</title>
+<link>https://cosm.customer0.dev</link>
+<guid isPermaLink="true">https://cosm.customer0.dev</guid>
+<pubDate>Wed, 23 Dec 2026 12:00:00 GMT</pubDate>
+<description>A working screen in 203 bytes of text. The same line draws in a chat, a terminal, a browser, a 3D stage and a small VM. The COSM/2 parser is 2,471 bytes with no dependencies. The text has no word for a script, a style or a link, and a line with anything else in it is refused. Source: https://github.com/acoyfellow/cosm-computer</description>
+</item>
+<item>
+<title>40 cosm-ui</title>
+<link>https://cosm-ui.customer0.dev</link>
+<guid isPermaLink="true">https://cosm-ui.customer0.dev</guid>
+<pubDate>Wed, 23 Dec 2026 12:00:00 GMT</pubDate>
+<description>Draws a COSM screen on the GPU. Edit a line of text and the next frame is ready in microseconds, with no reload or build step. Written in Blood. Its README reports a 212 KB gzipped WebAssembly file with 0 imports and a 22 µs median change in headless Chromium on an AMD EPYC 9965. Not yet measured on the R36S handheld. Source: https://github.com/acoyfellow/cosm-ui</description>
+</item>
 <item>
 <title>39 s0-seed</title>
 <link>https://s0-seed.customer0.dev</link>

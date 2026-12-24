@@ -4,6 +4,9 @@
 
 ## Projects
 
+- [prove](https://prove.customer0.dev/spec.md): Checks a fix against the old code and deliberately broken copies, then gives you a permanent link anyone can inspect or challenge.
+- [cosm](https://cosm.customer0.dev): A working screen in 203 bytes of text. The same line draws in a chat, a terminal, a browser, a 3D stage and a small VM.
+- [cosm-ui](https://cosm-ui.customer0.dev/llms.txt): Draws a COSM screen on the GPU. Edit a line of text and the next frame is ready in microseconds, with no reload or build step.
 - [s0-seed](https://s0-seed.customer0.dev/llms.txt): Fused <100 KB System 0 stack: 53 KB offline voice, 17 KB stateful INT8 Airgap WAF 2.0, and Zero-App OS headless iOS skills.
 - [s0-guard](https://s0-guard.customer0.dev/llms.txt): Zero-GPU System 0 guardrails for autonomous agents: boundary lock, progress watchdog, distill lock, and SHA-256 receipt chain.
 - [lobe](https://lobe.customer0.dev/llms.txt): Stackable 33 KiB adapter cartridges on a shared Durable Object model spine that load and combine in ~13 ms.
@@ -43,6 +46,15 @@
 - [marionette](https://marionette.customer0.dev/llms.txt): Interactive demos of autoscaling, PID controllers, interlocks, and sync, each wired as a tiny hand-built neural net with no if statements.
 - [port](https://port.customer0.dev/llms.txt): Installs agent tools on your own Cloudflare account so you can preview, keep, or delete them.
 - [tether](https://tether.customer0.dev/llms.txt): Checks whether what an agent claims it did actually matches the command output it got back.
+
+## Verified by prove
+
+Each receipt's evidence matches its SHA-256 digest. Receipts are not signed. Firstlight's test of the prove engine is signed with Ed25519.
+
+- [cosmic: cache header fix](https://prove.customer0.dev/r/pr-cosmic-7-2e7c99d77d)
+- [prove: C ledger on 1,000 rv32i computers](https://prove.customer0.dev/r/fleet-rv32i-c-1000-10-7-74767d9618)
+- [prove: Blood ledger on an Apple M4 Pro](https://prove.customer0.dev/r/fleet-blood-native-arm64-16-7-92d0f7ba40)
+- [Firstlight: test of the prove engine](https://firstlight.customer0.dev/api/ledger?ledger=prove-mvp)
 
 ## Data
 

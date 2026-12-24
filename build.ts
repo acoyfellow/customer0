@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { buildAnimatedPlate, compileAllPlates, compileAstronaut } from "./compile-plates";
+import { LEDGER_URL, receiptUrl, verifyProofs } from "./verify-receipts.mjs";
 
 type Spike = {
   n: number;
@@ -9,6 +10,7 @@ type Spike = {
   line: string;
   url: string;
   repo: string;
+  llms?: string;
   verdict: string;
   evidence: string;
   shipped: string;
@@ -17,6 +19,8 @@ type Spike = {
 const root = import.meta.dir;
 const out = join(root, "public");
 const spikes: Spike[] = JSON.parse(readFileSync(join(root, "spikes.json"), "utf8"));
+// Throws, and stops the build, if any receipt or signature does not check out.
+const proofs = verifyProofs(JSON.parse(readFileSync(join(root, "proofs.json"), "utf8")));
 const site = ["https:", "", "customer0.dev"].join("/");
 const subtitle = "Small experiments built on Cloudflare Workers and Durable Objects. Try things directly on the platform and keep what works.";
 
@@ -89,6 +93,21 @@ const ssrFeaturedCard = (s: Spike) => `<a class="feat-card" href="${escape(s.url
   <p class="feat-line">${escape(s.line)}</p>
 </a>`;
 
+const llmsOf = (s: Spike) => s.llms ?? `${s.url}/llms.txt`;
+const rowLinks = (s: Spike) =>
+  [
+    s.repo && `<a href="${escape(s.repo)}">source</a>`,
+    llmsOf(s) && `<a href="${escape(llmsOf(s))}">${escape(llmsOf(s).split("/").at(-1)!)}</a>`,
+    proofs.receipts.some((r) => r.project === s.name) && `<a href="#proofs">receipts</a>`,
+  ].filter(Boolean).join(" · ");
+
+const proofRow = (href: string, label: string, caught: string, kind: string) =>
+  `<li><a href="${escape(href)}">${escape(label)}</a><span>${caught} · <b>✓</b> ${kind}</span></li>`;
+const proofRows = [
+  ...proofs.receipts.map((r) => proofRow(receiptUrl(r.id), r.label, `${r.caught}/${r.caught} broken copies caught`, "SHA-256")),
+  proofRow(LEDGER_URL, "Firstlight: test of the prove engine", `${proofs.engine.caught}/${proofs.engine.caught} planted defects caught`, "Ed25519"),
+];
+
 const ssrLedgerRow = (s: Spike) => `<li>
   <a class="thumb" href="${escape(s.url)}">${plateOf(s, "row")}</a>
   <div>
@@ -98,7 +117,7 @@ const ssrLedgerRow = (s: Spike) => `<li>
     </div>
     <p>${escape(s.line)}</p>
     <p class="ev">${escape(s.evidence)}</p>
-    <p class="links">${s.repo ? `<a href="${escape(s.repo)}">source</a> · ` : ""}<a href="${escape(s.url)}/llms.txt">llms.txt</a></p>
+    <p class="links">${rowLinks(s)}</p>
   </div>
 </li>`;
 
@@ -150,6 +169,7 @@ try {
   --text: #0a0a0a;
   --dim: #5c5c5c;
   --faint: #8f8f8f;
+  --good: #15803d;
   --sans: "Obel Mono", ui-monospace, monospace;
   --mono: "Obel Mono", ui-monospace, monospace;
 }
@@ -162,6 +182,7 @@ html[data-theme="dark"] {
   --text: #fafafa;
   --dim: #a0a0a0;
   --faint: #666666;
+  --good: #4ade80;
 }
 * { box-sizing: border-box; }
 body {
@@ -339,7 +360,7 @@ ol.ledger { list-style: none; padding: 0; margin: 0; }
 }
 .row-top h2 a { text-decoration: none; }
 .row-top h2 a:hover { text-decoration: underline; }
-.ledger p { margin: 5px 0 0; font-size: 13.5px; color: var(--dim); }
+.ledger p { margin: 5px 0 0; font-size: 13.5px; color: var(--dim); overflow-wrap: anywhere; }
 .ledger p.ev { font-size: 12.5px; color: var(--dim); opacity: 0.9; }
 .links {
   margin-top: 7px;
@@ -348,6 +369,21 @@ ol.ledger { list-style: none; padding: 0; margin: 0; }
 }
 .links a { color: var(--dim); text-decoration: none; }
 .links a:hover { text-decoration: underline; }
+.proofs p { margin: 0; font-size: 13.5px; color: var(--dim); }
+.proofs ul { list-style: none; padding: 0; margin: 14px 0 0; border-top: 1px solid var(--line); }
+.proofs li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 18px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 12.5px;
+}
+.proofs li a { text-decoration: none; }
+.proofs li a:hover { text-decoration: underline; }
+.proofs li span { color: var(--dim); }
+.proofs b { color: var(--good); }
 footer {
   position: relative;
   margin-top: 156px;
@@ -479,7 +515,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
 @media (max-width: 780px) {
   header { flex-wrap: wrap; }
   .featured { grid-template-columns: 1fr; }
-  .ledger li { grid-template-columns: 96px 1fr; gap: 12px; }
+  .ledger li { grid-template-columns: 96px minmax(0, 1fr); gap: 12px; }
   .thumb { width: 96px; }
 }
 </style>
@@ -517,6 +553,18 @@ ${featured.map(ssrFeaturedCard).join("\n")}
   <ol class="ledger" id="ledger">
 ${ordered.map(ssrLedgerRow).join("\n")}
   </ol>
+
+  <section class="proofs" id="proofs">
+    <div class="section-bar">
+      <span>Verified by prove</span>
+      <span>Open one to inspect or challenge it</span>
+    </div>
+    <p>prove runs working code next to deliberately broken copies. A receipt passes only if every broken copy is caught.</p>
+    <p><b>✓</b> SHA-256: the evidence matches its receipt. <b>✓</b> Ed25519: Firstlight signed its test of prove itself. Receipts are not signed.</p>
+    <ul>
+${proofRows.join("\n")}
+    </ul>
+  </section>
 
   <footer>
     <div class="peek" aria-hidden="true">
@@ -562,7 +610,14 @@ const llms = `# customer0
 
 ## Projects
 
-${ordered.map((spike) => `- [${spike.name}](${spike.url}/llms.txt): ${spike.line}`).join("\n")}
+${ordered.map((spike) => `- [${spike.name}](${llmsOf(spike) || spike.url}): ${spike.line}`).join("\n")}
+
+## Verified by prove
+
+Each receipt's evidence matches its SHA-256 digest. Receipts are not signed. Firstlight's test of the prove engine is signed with Ed25519.
+
+${proofs.receipts.map((r) => `- [${r.label}](${receiptUrl(r.id)})`).join("\n")}
+- [Firstlight: test of the prove engine](${LEDGER_URL})
 
 ## Data
 

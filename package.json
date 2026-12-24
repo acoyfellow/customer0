@@ -4,7 +4,9 @@
   "description": "Text-only index of spikes at [customer0.dev](https://customer0.dev). Installable as a PWA, works offline.",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "bun build.ts",
+    "test": "node --test verify-receipts.test.mjs",
+    "verify": "node verify-receipts.mjs --live"
   },
   "keywords": [],
   "author": "",

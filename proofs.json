@@ -1,0 +1,407 @@
+{
+ "engineClaim": {
+  "seq": 3,
+  "prevHash": "23a9ee24bef74f084c0fb10b6256c0f820a3a5247e4cbf963c5dfa75f3d57c48",
+  "claimId": "c715b0c798a38f4034422385",
+  "keyId": "75d8a8205b4acf30",
+  "instrumentId": "prove-engine",
+  "harnessHash": "46cffcd399cadc856526987da7551987078d162e00a9a38142f8b8205760167c",
+  "subjectId": "prove",
+  "subjectSha": "f7a93459b66ecc3f41aa783e7900b38a6ae1e72a1b75093baa81e63b6016cb72",
+  "subjectDirty": false,
+  "calibration": {
+   "instrumentId": "prove-engine",
+   "harnessHash": "46cffcd399cadc856526987da7551987078d162e00a9a38142f8b8205760167c",
+   "blindOrder": [
+    "defect:hidden_challenge",
+    "defect:shared_memory",
+    "defect:unfixed_cookie",
+    "defect:no_time_limit",
+    "candidate",
+    "control",
+    "defect:edited_receipt",
+    "defect:no_overdraft_check"
+   ],
+   "isolateRuntime": "cloudflare-worker-loader",
+   "globalOutbound": null,
+   "controlPassed": true,
+   "defects": [
+    {
+     "id": "unfixed_cookie",
+     "caught": true,
+     "outcomeSummary": "found UNFIXED_COOKIE",
+     "durationMs": 0
+    },
+    {
+     "id": "shared_memory",
+     "caught": true,
+     "outcomeSummary": "found SHARED_MEMORY, SHARED_MEMORY",
+     "durationMs": 0
+    },
+    {
+     "id": "no_time_limit",
+     "caught": true,
+     "outcomeSummary": "found NO_TIME_LIMIT, NO_TIME_LIMIT",
+     "durationMs": 0
+    },
+    {
+     "id": "no_overdraft_check",
+     "caught": true,
+     "outcomeSummary": "found NO_OVERDRAFT_CHECK, NO_OVERDRAFT_CHECK",
+     "durationMs": 0
+    },
+    {
+     "id": "edited_receipt",
+     "caught": true,
+     "outcomeSummary": "found EDITED_RECEIPT",
+     "durationMs": 0
+    },
+    {
+     "id": "hidden_challenge",
+     "caught": true,
+     "outcomeSummary": "found HIDDEN_CHALLENGE",
+     "durationMs": 0
+    }
+   ],
+   "passed": true,
+   "timestamp": "2026-12-24T15:00:34.161Z"
+  },
+  "outcome": {
+   "passed": true,
+   "defectsDetected": [],
+   "metrics": {
+    "cardBytes": 156,
+    "largestGuestCard": 91
+   },
+   "summary": "both lanes, receipts and challenges behave"
+  },
+  "conservation": {
+   "checked": false,
+   "displacedDebt": false,
+   "netRegressed": false,
+   "localDeltaMs": 0,
+   "downstreamDeltaMs": 0,
+   "netDeltaMs": 0
+  },
+  "numericMetricsCount": 2,
+  "blockedMetrics": [],
+  "verdict": "VERIFIED",
+  "rejectionReasons": [],
+  "timestamp": "2026-12-24T15:00:34.161Z",
+  "entryHash": "acca99d25ef31a2fad003bff9701acd19ea82e273ac8aca03a56b7d389e182c1",
+  "signature": "MtVrCalZgO5UM0/S8THZFbzheHWowBge1xpEOs7oHM1ynW+beMGNeat6cmqRytCky+NLXnyF6zYWKEIy0xuQBA=="
+ },
+ "receipts": [
+  {
+   "project": "cosmic",
+   "label": "cosmic: cache header fix",
+   "receipt": {
+    "schema": "prove.receipt.v1",
+    "id": "pr-cosmic-7-2e7c99d77d",
+    "lane": "pr",
+    "status": "PASS",
+    "target": {
+     "name": "acoyfellow/cosmic 05b0790..134d97f",
+     "kind": "repo",
+     "repo": "user/cosmic",
+     "base": "05b07901b07abd99a3276cfe7017f864ba1e4fba",
+     "head": "134d97fa02e3d2efeb50d95b12346164268283b2",
+     "commitSubject": "fix: restore immutable 1-year cache-control header on /favicon.svg",
+     "changedFiles": [
+      "src/index.js"
+     ],
+     "check": "bun test test/cosmic.test.mjs -t \"static assets are immutable\""
+    },
+    "baseResult": {
+     "label": "Before: 05b0790",
+     "verdict": "FAIL",
+     "exitCode": 1,
+     "durationMs": 54,
+     "outputTail": "m>/test/cosmic.test.mjs:1024:70)\n(fail) flip 5: real LCP, non-blocking fonts, cache headers, agentic signals > static assets are immutable for a year; the manifest and unversioned files stay short-lived [1.75ms]\n\n 0 pass\n 175 filtered out\n 1 fail\n 1 expect() calls\nRan 1 test across 1 file. [50.00ms]"
+    },
+    "headResult": {
+     "label": "After: 134d97f",
+     "verdict": "PASS",
+     "exitCode": 0,
+     "durationMs": 68,
+     "outputTail": "fee6c8)\n\ntest/cosmic.test.mjs:\n(pass) flip 5: real LCP, non-blocking fonts, cache headers, agentic signals > static assets are immutable for a year; the manifest and unversioned files stay short-lived [10.78ms]\n\n 1 pass\n 175 filtered out\n 0 fail\n 13 expect() calls\nRan 1 test across 1 file. [62.00ms]"
+    },
+    "blindedControls": [
+     {
+      "id": "copy-1",
+      "strategy": "negate-condition",
+      "file": "src/index.js",
+      "line": 850,
+      "defect": "auto-mutated [negate-condition]: flipped === to !== at src/index.js:850",
+      "caught": true,
+      "exitCode": 1
+     },
+     {
+      "id": "copy-4",
+      "strategy": "return-early",
+      "file": "src/index.js",
+      "line": 850,
+      "defect": "auto-mutated [return-early]: replaced return with \"return undefined;\" at src/index.js:850",
+      "caught": true,
+      "exitCode": 1
+     },
+     {
+      "id": "copy-5",
+      "strategy": "revert-hunk",
+      "file": "src/index.js",
+      "line": 850,
+      "defect": "auto-mutated [revert-hunk]: reverted src/index.js to base",
+      "caught": true,
+      "exitCode": 1
+     }
+    ],
+    "cosm2Wire": "c[r[h \"acoyfellow/cosmic 05b0790..134d97f\";m Status PASS];r[m Before FAIL;m After PASS];r[m Controls 3/3;m Challenges 0];b #challenge \"Challenge this result\" s]",
+    "seed": 7,
+    "claim": "user/cosmic (05b0790..134d97f): \"fix: restore immutable 1-year cache-control header on /favicon.svg\". The check fails on base, passes on head, and catches all 3 auto-mutated blinded broken controls.",
+    "tested": [
+     "\"bun test test/cosmic.test.mjs -t \"static assets are immutable\"\" executed in 5 isolated, unlabelled temp rooms (base, head, and 3 auto-mutated broken controls) in shuffled order (seed 7)",
+     "Auto-mutated broken controls applied directly to changed source files (src/index.js) on head: revert-hunk, negate-condition, return-early"
+    ],
+    "limitations": [
+     "Anything the check command does not assert (edge cases, performance, or unrelated modules outside the repro).",
+     "Other runtimes, OSes, or production Cloudflare Workers isolates — executed once on one runner.",
+     "Failure root cause — any non-zero exit code on base or a broken control counts as caught, including syntax/runtime crashes.",
+     "Offline replay — prove verify validates the cryptographic digest, COSM/2 card, and invariants without re-cloning the external repo."
+    ],
+    "digest": "2e7c99d77ddb1832adc162ad426dea7793763069863bf1c76063e2671f23847c",
+    "engine": {
+     "name": "prove",
+     "sha256": "f7a93459b66ecc3f41aa783e7900b38a6ae1e72a1b75093baa81e63b6016cb72"
+    },
+    "firstlight": {
+     "claimId": "c715b0c798a38f4034422385",
+     "status": "VERIFIED",
+     "ledger": "prove-mvp",
+     "scope": "the engine that made this receipt, not this one result"
+    },
+    "challenges": [],
+    "created_at": "2026-12-24T18:25:40.920Z",
+    "persisted": true
+   }
+  },
+  {
+   "project": "prove",
+   "label": "prove: C ledger on 1,000 rv32i computers",
+   "receipt": {
+    "schema": "prove.receipt.v1",
+    "id": "fleet-rv32i-c-1000-10-7-74767d9618",
+    "lane": "fleet",
+    "status": "PASS",
+    "target": {
+     "name": "C ledger (rv32i 1k)",
+     "laneKind": "rv32i-dense-fleet",
+     "lang": "c",
+     "isa": "rv32i",
+     "vms": 1000,
+     "spinnersPercent": 10,
+     "ticks": 8,
+     "imageBytes": 957,
+     "imageSha256": "db57567e0cb93f8c2d76afed07862d2a1b503a95c0c8f1787df65e7ac539f4d1",
+     "sourceSha256": "1e1f5329cb672a682feea636050987ba28481fa01e16635d407b1b63854abb00"
+    },
+    "baseResult": {
+     "label": "No hostile neighbours",
+     "verdict": "PASS",
+     "healthy": 1000,
+     "correct": 1000,
+     "spinners": 0,
+     "spinnersCutOff": 0,
+     "largestCardBytes": 87,
+     "instructions": 42427434,
+     "bootMs": 11.11,
+     "tickMs": 393.53
+    },
+    "headResult": {
+     "label": "100 hostile neighbours",
+     "verdict": "PASS",
+     "healthy": 900,
+     "correct": 900,
+     "spinners": 100,
+     "spinnersCutOff": 100,
+     "largestCardBytes": 87,
+     "instructions": 54180857,
+     "bootMs": 12.4,
+     "tickMs": 489.14,
+     "sameAsQuiet": true
+    },
+    "blindedControls": [
+     {
+      "id": "copy-a",
+      "defect": "neighbours share one memory",
+      "caught": true
+     },
+     {
+      "id": "copy-b",
+      "defect": "the overdraft check is patched out of the program",
+      "caught": true
+     },
+     {
+      "id": "copy-c",
+      "defect": "the last byte of every card is lost",
+      "caught": true
+     },
+     {
+      "id": "copy-d",
+      "defect": "nothing cuts off a computer that loops forever",
+      "caught": true
+     }
+    ],
+    "cosm2Wire": "c[r[h \"C ledger (rv32i 1k)\";m Status PASS];r[m Right 900/900;m Looping 100];r[m Controls 4/4;m Challenges 0];b #challenge \"Challenge this result\" s]",
+    "seed": 7,
+    "claim": "1000 isolated rv32i computers ran the compiled C ledger for 8 ticks (100 hostile spinners cut off at 20,000 instr/tick); all 900 healthy VMs matched quiet output and streamed <= 220 B COSM/2.",
+    "tested": [
+     "1000 isolated 16 KB rv32i computers for 8 ticks (boot 12.4 ms, ticks 489.14 ms, avg 61.14 ms/tick, fairness 1)",
+     "Every healthy VM COSM/2 card (max 87 B <= 220 B) verified against independent JS oracle and 2,471 B parseCOSM",
+     "100 hostile spinners (10%) cut off after 20,000 instructions/tick with zero interference (sameAsQuiet=true)",
+     "4 blinded broken fleets (shared-memory, no-limit, no-guard, cut-card) evaluated in seeded-shuffled order"
+    ],
+    "limitations": [
+     "This is the dense rv32i lane (C and Blood). Native targets like zerolang and Rattle run on the separate native-linux-x86_64 lane so compiler proofs stay intact without recompilation to rv32i.",
+     "Compiled with Clang 20 at -Oz for rv32i; other C compilers or optimization flags were not tested in this run.",
+     "Emulated rv32i in JavaScript rather than bare-metal RISC-V silicon."
+    ],
+    "metrics": {
+     "bootMs": 12.4,
+     "tickMs": 489.14,
+     "avgTickMs": 61.14,
+     "perTickMs": [
+      85.5,
+      57.96,
+      54.41,
+      64.74,
+      60.2,
+      55.91,
+      53.48,
+      56.94
+     ],
+     "totalMs": 501.96,
+     "fairnessRatio": 1,
+     "sampleCardBytes": 87,
+     "sampleCard": "c[r[h \"Ledger 0000\";m Lang C];r[m Balance 1330;m Refused 16];t \"Tick 8. No overdraft.\"]"
+    },
+    "digest": "74767d961848d21275b5b05ea3dbf2143f1579828a1e8db6c7b6a5b630c67b53",
+    "engine": {
+     "name": "prove",
+     "sha256": "f7a93459b66ecc3f41aa783e7900b38a6ae1e72a1b75093baa81e63b6016cb72"
+    },
+    "firstlight": {
+     "claimId": "c715b0c798a38f4034422385",
+     "status": "VERIFIED",
+     "ledger": "prove-mvp",
+     "scope": "the engine that made this receipt, not this one result"
+    },
+    "challenges": [],
+    "created_at": "2026-12-24T16:46:35.695Z",
+    "persisted": true
+   }
+  },
+  {
+   "project": "prove",
+   "label": "prove: Blood ledger on an Apple M4 Pro",
+   "receipt": {
+    "schema": "prove.receipt.v1",
+    "id": "fleet-blood-native-arm64-16-7-92d0f7ba40",
+    "lane": "fleet",
+    "status": "PASS",
+    "target": {
+     "name": "Blood 0.0.19 Native Ledger",
+     "laneKind": "native-blood-arm64-macos",
+     "lang": "blood",
+     "isa": "arm64-apple-darwin",
+     "binaryFormat": "Mach-O 64-bit executable arm64",
+     "compiler": "blood 0.0.19 (#54f5e63e, store vintage #c0ae8ad1)",
+     "host": "macOS arm64 (work, Apple M4 Pro; blood compiler was not installed on air)",
+     "compileFlags": "blood build --release",
+     "compileMs": 312.4,
+     "runs": 16,
+     "spinners": 0,
+     "ticks": 16,
+     "imageBytes": 169008,
+     "imageSha256": "4a55eaa4696fc5b2bb5877773ce1ad2779192e1ad1286ebd69786e498d172aaf",
+     "sourceSha256": "924dc2be55f8580c68dfe2b48f0f1eeb6a83d53e9863ad763649d91f67ddaded",
+     "expectedOutput": "bal=280 rej=4 chk=15893415839757531227"
+    },
+    "baseResult": {
+     "label": "Cold-start 16 native Blood runs",
+     "verdict": "PASS",
+     "healthy": 16,
+     "correct": 16,
+     "spinners": 0,
+     "spinnersCutOff": 0,
+     "largestCardBytes": 151,
+     "execMs": 154.16,
+     "avgRunMs": 9.55,
+     "medianRunMs": 3.196,
+     "minRunMs": 2.346,
+     "p95RunMs": 86.644
+    },
+    "headResult": {
+     "label": "Warm steady-state 16 native Blood runs",
+     "verdict": "PASS",
+     "healthy": 16,
+     "correct": 16,
+     "spinners": 0,
+     "spinnersCutOff": 0,
+     "largestCardBytes": 151,
+     "sameAsQuiet": true,
+     "execMs": 37.06,
+     "avgRunMs": 2.29,
+     "medianRunMs": 2.271,
+     "minRunMs": 1.855,
+     "p95RunMs": 2.858
+    },
+    "blindedControls": [
+     {
+      "id": "copy-a",
+      "defect": "Blood binary drops closing ] of COSM/2 card (malformed COSM/2)",
+      "caught": true
+     },
+     {
+      "id": "copy-b",
+      "defect": "Blood binary removes overdraft guard (bal=-1205 rej=3 chk=7741675790036014894 != expected)",
+      "caught": true
+     },
+     {
+      "id": "copy-c",
+      "defect": "Blood binary exits with non-zero status code (exit 2)",
+      "caught": true
+     }
+    ],
+    "cosm2Wire": "c[r[h \"Blood 0.0.19 Native Ledger\";m Status PASS];r[m Right 16/16;m Looping 0];r[m Controls 3/3;m Challenges 0];b #challenge \"Challenge this result\" s]",
+    "seed": 7,
+    "claim": "Real Blood 0.0.19 (.blood) native arm64 Mach-O binary (169,008 B, compiled in 312.4 ms with --release) ran 16+16 deterministic ledger runs (2.27 ms warm median, 16/16 exact checksum bal=280 rej=4 chk=15893415839757531227), emitted a 151 B COSM/2 card verified by the pinned 2,471 B parser, and caught 3/3 blinded broken Blood-compiled controls.",
+    "tested": [
+     "Real Blood 0.0.19 (#54f5e63e) compilation of /tmp/prove-blood/main.blood with --release (312.4 ms, 169,008 B Mach-O 64-bit arm64 binary)",
+     "32 total native executions (16 cold-start + 16 warm steady-state) with 100% deterministic balance/rejection/FNV-1a checksum parity (bal=280 rej=4 chk=15893415839757531227)",
+     "Direct stdout emission of a 151-byte COSM/2 receipt card parsed and validated by the pinned 2,471-byte parseCOSM parser",
+     "3 blinded broken .blood variants compiled with blood 0.0.19 and evaluated in shuffled anonymous paths (seed 7): malformed COSM/2, removed overdraft guard, and non-zero exit (3/3 caught)"
+    ],
+    "limitations": [
+     "Ran natively on macOS arm64 (work, Apple M4 Pro) because blood 0.0.19 was installed on work and not on air; not executed inside a 1,000-VM rv32i fleet or Linux container sandbox.",
+     "No hostile infinite-spinner or RLIMIT_AS/memory-cap stress was run in this native macOS pass (spinners=0).",
+     "Single deterministic 16-tick ledger workload; does not test Blood async/tasks, networking, or cross-compilation to wasm32/rv32i.",
+     "Offline prove verify --quick verifies schema, digest, id, controls, limitations, and COSM/2 card integrity, but cannot re-execute the native macOS arm64 binary on non-macOS hosts."
+    ],
+    "digest": "92d0f7ba402dc3b7e7327034b67da17497960fd9c8ce0f154a1d944d05042dc1",
+    "engine": {
+     "name": "prove",
+     "sha256": "f7a93459b66ecc3f41aa783e7900b38a6ae1e72a1b75093baa81e63b6016cb72"
+    },
+    "firstlight": {
+     "claimId": "c715b0c798a38f4034422385",
+     "status": "VERIFIED",
+     "ledger": "prove-mvp",
+     "scope": "the engine that made this receipt, not this one result"
+    },
+    "challenges": [],
+    "created_at": "2026-12-24T18:27:08.268Z",
+    "persisted": true
+   }
+  }
+ ]
+}
