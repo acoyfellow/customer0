@@ -196,7 +196,7 @@
     "url": "https://pop.customer0.dev",
     "repo": "https://github.com/acoyfellow/bitproof/tree/main/pop",
     "verdict": "proven",
-    "evidence": "454,305-domain blocklist on each stick, p50 89 µs decisions; PoP powered off mid-attack lost 0 of 629; an attack starting on a stick is blocked in the Worker, with bans crossing in 138-201 ms.",
+    "evidence": "454,305-domain blocklist on each stick, p50 89 \u00b5s decisions; PoP powered off mid-attack lost 0 of 629; an attack starting on a stick is blocked in the Worker, with bans crossing in 138-201 ms.",
     "shipped": "2026-12-04"
   },
   {
@@ -367,6 +367,26 @@
     "repo": "https://github.com/acoyfellow/lobe",
     "verdict": "proven",
     "evidence": "Live at lobe.customer0.dev, /mcp, and spore.customer0.dev/acoyfellow/lobe: 19 DOs vs 1,532-DO swarm (80.6x fewer), 7.88x cheaper 3-prompt E2E ($0.00004715 vs $0.00037132, 3/3 verified), 1.367 us/tok live DO critic (731x under <1 ms), -2,343 ms (-15.5%) early-abort savings, and verified multi-cartridge stacking (strict-json + code-regex).",
+    "shipped": "2026-12-22"
+  },
+  {
+    "n": 38,
+    "name": "s0-guard",
+    "line": "Zero-GPU System 0 guardrails for autonomous agents: boundary lock, progress watchdog, distill lock, and SHA-256 receipt chain.",
+    "url": "https://s0-guard.customer0.dev",
+    "repo": "https://github.com/acoyfellow/s0-guard",
+    "verdict": "proven",
+    "evidence": "Live at s0-guard.customer0.dev (/mcp, /llms.txt, /status.json): pure src/domain/ (zero node: imports), 31/31 proof/gate.sh PASS on Node and Bun, paired with local s0-hook (17 KB INT8 warden_gen1.bin, 0.835 ms on Apple Silicon).",
+    "shipped": "2026-12-22"
+  },
+  {
+    "n": 39,
+    "name": "s0-seed",
+    "line": "Fused <100 KB System 0 stack: 53 KB offline voice, 17 KB stateful INT8 Airgap WAF 2.0, and Zero-App OS headless iOS skills.",
+    "url": "https://s0-seed.customer0.dev",
+    "repo": "https://github.com/acoyfellow/s0-seed",
+    "verdict": "proven",
+    "evidence": "Live at s0-seed.customer0.dev (/mcp, /llms.txt, /status.json, /seed/bundle.json): 84,817 B / 102,400 B total Seed budget, HTTP 403 BLOCK_EXFIL on stateful h[32] taint at $0 GPU, 19/19 proof/gate.sh PASS, and Airgap-guarded ios-fleet verified on iPadOS 26.3.1.",
     "shipped": "2026-12-22"
   }
 ]
